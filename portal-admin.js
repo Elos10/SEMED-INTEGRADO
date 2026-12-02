@@ -28,6 +28,7 @@ const normalizedArea = (value) => USER_AREAS.includes(value) ? value : LEGACY_AR
 const ACCESS_KITS = [
   { code: "PRONTUARIO_CONSULTA", name: "Prontuário — Consulta", description: "Consulta individual de alunos no alcance informado, preservando o acesso de cada sistema de origem.", profiles: ["PRONTUARIO_CONSULTA"], roles: {}, scope: "UNIT" },
   { code: "BUSCA_ATIVA_REGISTRO", name: "Busca Ativa — Registro", description: "Registra frequência escolar e justificativas.", profiles: ["BUSCA_ATIVA_REGISTRO"], roles: {}, scope: "OWN" },
+  { code: "BUSCA_ATIVA_ACOMPANHAMENTO", name: "Busca Ativa — Acompanhamento DAEB/CREI", description: "Consulta solicitações enviadas, devolutivas e impressão, sem gestão ou notas internas SAE.", profiles: ["BUSCA_ATIVA_ACOMPANHAMENTO"], roles: {}, scope: "ALL" },
   { code: "SAE_REGISTRO", name: "Atendimentos SAE — Registro", description: "Cadastra e acompanha atendimentos SAE.", profiles: ["SAE_REGISTRO"], roles: {}, scope: "ALL" },
   { code: "SAE_RELATORIOS", name: "Atendimentos SAE — Relatórios", description: "Consulta indicadores e relatórios de atendimentos.", profiles: ["SAE_RELATORIOS"], roles: {}, scope: "ALL" },
   { code: "PROFESSOR_UNIDADE", name: "Professor de unidade", description: "Avaliações somente no contexto da unidade vinculada.", profiles: ["AVALIACOES_PROFESSOR"], roles: { avaliacoes: "PROFESSOR" }, scope: "UNIT" },
