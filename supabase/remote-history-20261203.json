@@ -1,0 +1,226 @@
+{
+  "project": "mqzaaelyiskwshqjwaxy",
+  "verified_on": "2026-12-03",
+  "migrations": [
+    {
+      "version": "20260814140515",
+      "name": "monitor_votacao_secured_core"
+    },
+    {
+      "version": "20260817201500",
+      "name": "create_os_supabase_storage"
+    },
+    {
+      "version": "20260817201819",
+      "name": "harden_os_rls_and_indexes_v2"
+    },
+    {
+      "version": "20260818175437",
+      "name": "unify_avaliacoes_inscricoes_storage"
+    },
+    {
+      "version": "20260818184005",
+      "name": "enforce_central_module_permissions"
+    },
+    {
+      "version": "20260818190458",
+      "name": "central_identity_audit"
+    },
+    {
+      "version": "20260820133621",
+      "name": "harden_privileged_functions_rls"
+    },
+    {
+      "version": "20260820133638",
+      "name": "json_state_concurrency"
+    },
+    {
+      "version": "20260820134117",
+      "name": "optimize_rls_policies"
+    },
+    {
+      "version": "20260820165904",
+      "name": "central_user_profiles"
+    },
+    {
+      "version": "20260820170328",
+      "name": "index_user_module_role_manager"
+    },
+    {
+      "version": "20260821165852",
+      "name": "remove_registration_module"
+    },
+    {
+      "version": "20260821202104",
+      "name": "monitor_directed_movement_history"
+    },
+    {
+      "version": "20260821202330",
+      "name": "monitor_backfill_directed_snapshots"
+    },
+    {
+      "version": "20260821205816",
+      "name": "expand_institutional_areas"
+    },
+    {
+      "version": "20260826091544",
+      "name": "avaliacoes_fast_summary"
+    },
+    {
+      "version": "20260917105928",
+      "name": "monitor_admin_event_management"
+    },
+    {
+      "version": "20260918120602",
+      "name": "monitor_financial_management"
+    },
+    {
+      "version": "20261008111419",
+      "name": "integrate_gestao_avaliacoes"
+    },
+    {
+      "version": "20261008111644",
+      "name": "optimize_gestao_avaliacoes"
+    },
+    {
+      "version": "20261008111720",
+      "name": "route_gestao_avaliacoes"
+    },
+    {
+      "version": "20261008112849",
+      "name": "register_communication_module"
+    },
+    {
+      "version": "20261008113458",
+      "name": "fix_communication_public_route"
+    },
+    {
+      "version": "20261008114308",
+      "name": "fix_assessment_public_route"
+    },
+    {
+      "version": "20261008170000",
+      "name": "retire_os_and_access_governance"
+    },
+    {
+      "version": "20261008190000",
+      "name": "identity_access_governance_v2"
+    },
+    {
+      "version": "20261009100000",
+      "name": "unify_portal_module_routes"
+    },
+    {
+      "version": "20261014134231",
+      "name": "institutional_hierarchy_catalog"
+    },
+    {
+      "version": "20261014185133",
+      "name": "protected_communication_access_profiles"
+    },
+    {
+      "version": "20261014185309",
+      "name": "reset_legacy_protected_overrides"
+    },
+    {
+      "version": "20261014185930",
+      "name": "admin_full_communication_access"
+    },
+    {
+      "version": "20261015173110",
+      "name": "create_secure_tenant_bound_avaliacoes_backend_v2"
+    },
+    {
+      "version": "20261015173222",
+      "name": "fix_avaliacoes_backend_session_role_lookup"
+    },
+    {
+      "version": "20261016181301",
+      "name": "register_school_incident_access"
+    },
+    {
+      "version": "20261020203626",
+      "name": "create_management_intelligence_center"
+    },
+    {
+      "version": "20261020203721",
+      "name": "optimize_management_intelligence_metrics"
+    },
+    {
+      "version": "20261103202313",
+      "name": "central_reference_catalogs"
+    },
+    {
+      "version": "20261103203511",
+      "name": "shared_catalog_admin"
+    },
+    {
+      "version": "20261103203804",
+      "name": "allow_system_catalog_history"
+    },
+    {
+      "version": "20261103204010",
+      "name": "consolidate_catalog_policies"
+    },
+    {
+      "version": "20261106165145",
+      "name": "retire_voting_module"
+    },
+    {
+      "version": "20261106213237",
+      "name": "unify_shared_organizational_catalogs"
+    },
+    {
+      "version": "20261106214022",
+      "name": "validate_shared_hierarchy"
+    },
+    {
+      "version": "20261109182055",
+      "name": "add_assessment_distractor_analysis"
+    },
+    {
+      "version": "20261110204133",
+      "name": "unify_user_institutional_links"
+    },
+    {
+      "version": "20261110204242",
+      "name": "harden_user_institutional_links"
+    },
+    {
+      "version": "20261111195104",
+      "name": "create_shared_tables_registry"
+    },
+    {
+      "version": "20261118190703",
+      "name": "create_integrated_student_dossier"
+    },
+    {
+      "version": "20261119231411",
+      "name": "protect_student_dossier_index_and_enrollment_history"
+    },
+    {
+      "version": "20261119231752",
+      "name": "audit_student_dossier_links_atomically"
+    },
+    {
+      "version": "20261119232337",
+      "name": "restrict_student_dossier_audit_operations"
+    },
+    {
+      "version": "20261119232540",
+      "name": "honor_effective_student_source_permissions"
+    },
+    {
+      "version": "20261120030708",
+      "name": "add_student_report_unit_filters"
+    },
+    {
+      "version": "20261120040442",
+      "name": "group_student_report_by_unit"
+    },
+    {
+      "version": "20261202152801",
+      "name": "active_search_monitor_profile"
+    }
+  ]
+}

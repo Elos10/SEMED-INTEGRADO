@@ -34,8 +34,8 @@ const overlay = document.createElement("section");
 overlay.className = "portal-auth";
 overlay.innerHTML = `
   <section class="portal-auth-brand" aria-label="Identidade da Secretaria Municipal de Educação">
-    <div class="portal-auth-brand-head"><span class="portal-auth-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 9.5A10 10 0 0 1 24.5 16 10 10 0 0 1 10 25l-5 2 1.7-5.2A10 10 0 0 1 7 9.5Z"/></svg></span><span class="portal-auth-brand-name"><strong>SEMED Integra</strong><span>Portal de Sistemas Unificados</span></span></div>
-    <div class="portal-auth-intro"><span class="portal-auth-kicker">Conecte. Acompanhe. Resolva.</span><h1>Gestão educacional integrada, segura e eficiente.</h1><p>Informações, serviços e decisões da Secretaria Municipal de Educação em um único ambiente protegido.</p></div>
+    <div class="portal-auth-logo" role="img" aria-label="SEMED Integra — Portal de Sistemas para Gestão"></div>
+    <div class="portal-auth-intro"><span class="portal-auth-kicker">Conecte. Acompanhe. Resolva.</span><h1>Gestão educacional integrada, segura e <em>eficiente.</em></h1><p>Informações, serviços e decisões da Secretaria Municipal de Educação em um único ambiente protegido.</p></div>
     <small class="portal-auth-trust">Dados protegidos por controle de acesso e rastreabilidade.</small>
   </section>
   <section class="portal-auth-access" aria-label="Autenticação do portal">
