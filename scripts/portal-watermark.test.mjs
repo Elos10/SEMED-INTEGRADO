@@ -9,7 +9,11 @@ test('approved watermark stays behind opaque application cards without intercept
  assert.ok(css.includes('pointer-events:none'));
  assert.ok(css.includes('.systems-section>.systems-wrap{position:relative;z-index:1}'));
  assert.ok(css.includes('.system-card{background:#fff!important}'));
- assert.ok(!css.includes('.hero'));assert.ok(!css.includes('.footer'));assert.ok(!css.includes('.portal-login'));
+ assert.ok(css.includes('.hero .hero-content,body .hero .slogan,body .hero::after{display:none!important}'));
+ assert.ok(css.includes('padding-top:32px!important'));
+ assert.ok(css.includes('min-height:232px!important'));
+ assert.ok(!css.includes('.topbar{display:none'));assert.ok(!css.includes('.portal-user{display:none'));
+ assert.ok(!css.includes('.footer'));assert.ok(!css.includes('.portal-login'));
  assert.ok(css.includes('@media(max-width:650px)'));assert.ok(css.includes('@media print'));
  const html=read('index.html');
  assert.ok(html.indexOf('portal-watermark.css')>html.indexOf('portal-modern.css'));

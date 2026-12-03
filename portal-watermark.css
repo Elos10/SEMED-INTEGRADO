@@ -1,4 +1,10 @@
 /* Artwork approved in preview: background only, never part of a card/link. */
+/* Remove only the presentation banner; account/access controls stay available. */
+body .hero{min-height:0!important;height:auto!important;background:#101729!important}
+body .hero .hero-content,body .hero .slogan,body .hero::after{display:none!important}
+body .systems-section{padding-top:32px!important;padding-bottom:42px!important}
+@media(min-width:1100px){body .systems-section .system-card,body .systems-section .systems-grid.filtered .system-card:nth-child(n){min-height:232px!important;padding-top:22px!important;padding-bottom:22px!important}}
+@media(max-width:650px){body .systems-section{padding-top:24px!important}}
 body .systems-section{isolation:isolate;background:#f6f8fb!important}
 body .systems-section::before{content:"";position:absolute;inset:0;z-index:0;background-image:url('./assets/portal-watermark.png');background-repeat:no-repeat;background-position:center;background-size:100% 100%;opacity:.3;pointer-events:none}
 body .systems-section>.systems-wrap{position:relative;z-index:1}
