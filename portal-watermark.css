@@ -1,0 +1,9 @@
+/* Artwork approved in preview: background only, never part of a card/link. */
+body .systems-section{isolation:isolate;background:#f6f8fb!important}
+body .systems-section::before{content:"";position:absolute;inset:0;z-index:0;background-image:url('./assets/portal-watermark.png');background-repeat:no-repeat;background-position:center;background-size:100% 100%;opacity:.3;pointer-events:none}
+body .systems-section>.systems-wrap{position:relative;z-index:1}
+body .systems-section .system-card{background:#fff!important}
+body .systems-section .systems-heading{position:relative;z-index:1}
+@media(max-width:650px){body .systems-section::before{background-size:auto 100%;background-position:top center;opacity:.2}}
+@media(prefers-reduced-transparency:reduce){body .systems-section::before{opacity:.12}}
+@media print{body .systems-section::before{display:none!important}}
