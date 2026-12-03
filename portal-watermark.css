@@ -2,13 +2,25 @@
 /* Remove only the presentation banner; account/access controls stay available. */
 body .hero{min-height:0!important;height:auto!important;background:#101729!important}
 body .hero .hero-content,body .hero .slogan,body .hero::after{display:none!important}
-body .systems-section{padding-top:32px!important;padding-bottom:42px!important}
+body .systems-section{display:flex!important;align-items:center!important;justify-content:center!important;padding-top:52px!important;padding-bottom:76px!important}
 @media(min-width:1100px){body .systems-section .system-card,body .systems-section .systems-grid.filtered .system-card:nth-child(n){min-height:232px!important;padding-top:22px!important;padding-bottom:22px!important}}
 @media(max-width:650px){body .systems-section{padding-top:24px!important}}
 body .systems-section{isolation:isolate;background:#f6f8fb!important}
 body .systems-section::before{content:"";position:absolute;inset:0;z-index:0;background-image:url('./assets/portal-watermark.png');background-repeat:no-repeat;background-position:center;background-size:100% 100%;opacity:.3;pointer-events:none}
 body .systems-section>.systems-wrap{position:relative;z-index:1}
 body .systems-section .system-card{background:#fff!important}
+/* Presentation only: authorization and destination handling remain unchanged. */
+body .systems-section .systems-grid,body .systems-section .systems-grid.filtered{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;gap:22px!important}
+body .systems-section .system-card,body .systems-section .systems-grid.filtered .system-card:nth-child(n){box-sizing:border-box;flex:0 1 calc((100% - 44px)/3);min-width:0;min-height:232px!important;border:2px solid #3657b7!important;border-top:6px solid #284ca5!important;box-shadow:0 10px 24px #142e6a26!important;--accent:#284ca5;--tint:#eaf0ff}
+body .systems-section .system-card[hidden]{display:none!important}
+body .systems-section .card-icon{color:#284ca5!important;background:#eaf0ff!important}
+body .systems-section .card-label{color:#284ca5!important}
+body .systems-section .card-access-summary,body .systems-section .card-access-chip,body .systems-section .card-access-expiry{display:none!important}
+body .systems-section .system-card p{padding-bottom:36px!important;color:#344866!important}
+body .systems-section .access{background:#284ca5!important;border-color:#284ca5!important;color:#fff!important;font-weight:700;min-height:36px!important;padding:8px 14px!important}
+body .systems-section .access:hover{background:#193981!important;border-color:#193981!important}
+@media(max-width:1050px){body .systems-section .system-card,body .systems-section .systems-grid.filtered .system-card:nth-child(n){flex-basis:calc((100% - 22px)/2)}}
+@media(max-width:650px){body .systems-section .system-card,body .systems-section .systems-grid.filtered .system-card:nth-child(n){flex-basis:100%}body .systems-section{padding-bottom:32px!important}}
 body .systems-section .systems-heading{position:relative;z-index:1}
 @media(max-width:650px){body .systems-section::before{background-size:auto 100%;background-position:top center;opacity:.2}}
 @media(prefers-reduced-transparency:reduce){body .systems-section::before{opacity:.12}}
