@@ -7,6 +7,7 @@ test('reference design applies to boot and real forms, with responsive behavior'
  assert.ok(html.includes('portal-login-reference.css'));
  for(const source of [html,auth]){assert.ok(source.includes('class="portal-auth-logo"'));assert.ok(source.includes('<em>eficiente.</em>'));}
  assert.ok(css.includes('@media(max-width:760px)'));assert.ok(css.includes('body .portal-auth-boot'));
+ assert.ok(css.includes('flex-shrink:0'));
  for(const asset of ['semed-integra-reference.png','login-classroom.svg','login-waves.svg'])assert.ok(existsSync(new URL('../assets/'+asset,import.meta.url)));
  for(const name of ['login','recovery','update'])assert.ok(auth.includes(`data-auth-view="${name}"`));
  for(const field of ['autocomplete="username"','autocomplete="current-password"','data-toggle-password','data-forgot','data-back-login','captcha-slot'])assert.ok(auth.includes(field));
