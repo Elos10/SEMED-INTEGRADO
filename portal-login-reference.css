@@ -1,4 +1,5 @@
 /* Shared visual layer for the static boot and the functional login. */
+body:has(>.portal-auth:not([hidden])){overflow:hidden!important}
 @media(max-width:760px){body .portal-auth-brand,body .portal-auth-boot-brand,body .portal-auth-access,body .portal-auth-boot-access{flex-shrink:0}}
 body .portal-login,body .portal-auth-boot-card{position:relative;z-index:2}
 body .portal-auth,body .portal-auth-boot{--auth-navy:#051752;--auth-line:#aebed6;--auth-blue:#0051e2;--auth-muted:#263d70;display:grid;grid-template-columns:minmax(0,58%) minmax(0,42%);padding:0;background:linear-gradient(110deg,#f5f9ff 25%,#eef7ff 53%,#a4d8f5 100%);color:#061950;isolation:isolate;overflow:auto;font-family:Inter,"Segoe UI",Arial,sans-serif}
