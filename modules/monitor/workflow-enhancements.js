@@ -212,12 +212,12 @@ function generalNotifications(){return state.events.filter(e=>!e.assignedTo&&e.u
 function availableNotifications(){return[...assignedEvents().filter(e=>!e.receivedAt).map(e=>({kind:'assigned',event:e,title:'Andamento direcionado',text:`${e.objectId} · ${e.productDelivery||e.text||e.type}`})),...generalNotifications().map(e=>({kind:'general',event:e,title:'Nova Etapa',text:`${e.objectId} · ${e.text||e.type}`})),...senderReceipts().map(e=>({kind:'receipt',event:e,title:'Recebimento confirmado',text:`${e.assignedToName} recebeu ${e.objectId}`}))]}
 
 function setupNotificationBell(){
-  const buttons=document.querySelectorAll('.top-actions .icon-btn'),bell=buttons[1];if(!bell)return;const notifications=availableNotifications();
+  const bell=document.querySelector('[data-monitor-notifications]');if(!bell)return;const notifications=availableNotifications();
   bell.innerHTML=`●${notifications.length?` <span class="pill red">${notifications.length}</span>`:''}`;bell.title='Notificações';bell.onclick=openNotificationCenter;bell.onmouseenter=showNotificationDropdown;bell.onmouseleave=()=>setTimeout(hideNotificationDropdown,180);
 }
 
 function showNotificationDropdown(){
-  hideNotificationDropdown();const bell=document.querySelectorAll('.top-actions .icon-btn')[1],items=availableNotifications().slice(0,6);if(!bell)return;
+  hideNotificationDropdown();const bell=document.querySelector('[data-monitor-notifications]'),items=availableNotifications().slice(0,6);if(!bell)return;
   bell.insertAdjacentHTML('afterend',`<div class="notification-dropdown" id="notificationDropdown" onmouseenter="this.dataset.hover='1'" onmouseleave="this.remove()"><strong>Notificações</strong>${items.map(n=>`<button type="button" class="notification-dropdown-item" onclick="openNotification('${n.event.id}','${n.kind}')"><span class="pill ${n.kind==='assigned'?'amber':n.kind==='receipt'?'green':'blue'}">${n.kind==='assigned'?'Para você':'Informação'}</span><p>${esc(n.text)}</p></button>`).join('')||'<p class="empty-mini">Nenhuma notificação disponível.</p>'}<button class="btn block" onclick="openNotificationCenter()">Ver todas</button></div>`)
 }
 function hideNotificationDropdown(){const box=document.getElementById('notificationDropdown');if(box&&!box.dataset.hover)box.remove()}
