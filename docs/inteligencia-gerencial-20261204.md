@@ -22,6 +22,6 @@ A referência de 30 dias sem atualização é informativa, não prazo legal. Ret
 
 Executar `node --test scripts/*.test.mjs` e `node scripts/build-portal.mjs`. O serviço `crei-decision-metrics` precisa receber os três arquivos de sua pasta, antes do frontend. Sua configuração existente usa verify_jwt=false, com validação explícita por auth.getUser(token) e verificação de permissões no código.
 
-Em 04/12/2026, a revisão automática bloqueou a substituição desse serviço por requerer autorização específica para manter essa configuração. Não houve implantação do backend nem publicação do frontend desta atualização. A cópia da função anterior está preservada em tmp/crei-decision-metrics-rollback-v2.json. Após autorização e implantação, testar rejeição de chamadas sem sessão e conferir os fluxos autenticados.
+Em 04/12/2026, a revisão automática inicialmente bloqueou a substituição desse serviço por requerer autorização específica para manter essa configuração. Após autorização expressa do usuário, a função foi implantada na versão 3 e o frontend e580163 foi publicado. Confirmado: POST sem sessão e com token inválido retorna 401; GET retorna 405. A cópia da função anterior está preservada em tmp/crei-decision-metrics-rollback-v2.json. Permanecem necessárias conferências autenticadas por perfil e unidade em produção.
 
 Não concluir homologação de produção apenas com testes locais: a validação visual realizada até aqui usou dados fictícios.
