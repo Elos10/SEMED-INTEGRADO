@@ -32,6 +32,6 @@ test('safe HTML retains all four modules, denominators and escaping',()=>{
 });
 test('gateway checks central and source permissions and reads only via user RLS with full pagination',async()=>{
  const code=await readFile(new URL('../supabase/functions/crei-decision-metrics/index.ts',import.meta.url),'utf8');
- assert.match(code,/auth.getUser\(token\)/);assert.match(code,/m.code==='inteligencia'&&m.permissions\?\.view/);assert.match(code,/profile.incident_reports/);assert.match(code,/profile.sae_reports/);assert.match(code,/range\(offset,offset\+499\)/);
+ assert.match(code,/auth.getUser\(token\)/);assert.match(code,/m.code==='inteligencia'&&m.permissions\?\.view/);assert.match(code,/profile.incident_reports/);assert.match(code,/profile.sae_reports/);assert.match(code,/order\('id'\).limit\(500\)/);assert.match(code,/query.gt\('id',cursor\)/);
  assert.doesNotMatch(code,/SUPABASE_SERVICE_ROLE_KEY|student_name|full_name|objective_description/);
 });
