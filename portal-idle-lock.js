@@ -166,7 +166,10 @@ export function installIdleLock({ client, url, key, fetcher = globalThis.fetch.b
     const nextUser = session?.user;
     if (nextUser?.id === user?.id) return;
     if (user && nextUser) { lock(); location.replace('/?select=1'); return; }
-    if (!nextUser && user) { user = null; restore(); location.replace('/?select=1'); return; }
+    if (!nextUser && user) {
+      try { if (read()?.userId === user.id) localStorage.removeItem(storageKey); } catch {}
+      user = null; restore(); location.replace('/?select=1'); return;
+    }
     user = nextUser; if (!user) return;
     const saved = read();
     state = saved?.userId === user.id && Number.isFinite(saved.lastActivity) ? saved : { userId: user.id, lastActivity: Date.now(), locked: false };

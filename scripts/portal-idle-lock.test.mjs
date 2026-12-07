@@ -23,7 +23,7 @@ function harness(saved, {authOk=true,credentialUser='a'}={}) {
  const document={body,activeElement:content,createElement:element,dispatchEvent(e){events[e.type]?.(e);},addEventListener(k,f){events[k]=f;}};
  const window={addEventListener(k,f){events[k]=f;}};
  const client={auth:{onAuthStateChange(f){callback=f;},getSession:async()=>({data:{session:{user:{id:'a',email:'a@example.test'}}}}),getUser:async()=>({data:{user:{id:'a'}}}),setSession:async()=>({data:{session:{user:{id:'a'}}}})}};
- const context=vm.createContext({document,window,location:{origin:'https://portal.test',replace(){}},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
+ const context=vm.createContext({document,window,location:{origin:'https://portal.test',replace(){}},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
   Date:class extends Date{static now(){return now;}},setInterval:f=>{interval=f;},queueMicrotask,MutationObserver:class{observe(){}},CustomEvent:class{constructor(type){this.type=type;}},
   fetch:async()=>{sent++;return {ok:authOk,json:async()=>({user:{id:credentialUser},access_token:'synthetic'})};},URL,console});
  vm.runInContext(source,context);
@@ -73,4 +73,8 @@ test('incorrect password does not release content or retain password',async()=>{
 test('credentials for a different identity do not release the lock',async()=>{
  const h=harness(null,{credentialUser:'b'});await h.flush();h.advance(120000);
  const form=h.body.children.at(-1).querySelector('form');await form.listeners.submit({preventDefault(){}});assert.equal(h.api.locked,true);
+});
+test('signing out removes the previous lock so a new login does not ask for the password twice',async()=>{
+ const h=harness();await h.flush();h.advance(120000);h.session(null);await h.flush();assert.equal(h.store.has('semed.privacy-lock.v1'),false);
+ h.session({user:{id:'a',email:'a@example.test'}});await h.flush();assert.equal(h.api.locked,false);
 });
