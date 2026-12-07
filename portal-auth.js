@@ -1,5 +1,6 @@
 import { getPortalClient, getAccessContext, invalidateAccessContext, moduleAccess, moduleCodeFromHref, signOutPortal } from "/portal-runtime.js";
 import { safePortalReturn } from "/portal-access-policy.js";
+import { initializePortalEntry } from "/portal-entry-state.js";
 
 const supabase = getPortalClient();
 const moduleByHref = {
@@ -32,6 +33,7 @@ document.head.append(style);
 document.body.classList.add("portal-auth-pending");
 
 const overlay = document.createElement("section");
+overlay.hidden = true;
 overlay.className = "portal-auth";
 overlay.innerHTML = `
   <section class="portal-auth-brand" aria-label="Identidade da Secretaria Municipal de Educação">
@@ -64,7 +66,6 @@ overlay.innerHTML = `
     </form>
   </section>`;
 document.body.append(overlay);
-document.getElementById("portalAuthBoot")?.remove();
 
 overlay.querySelectorAll("[data-toggle-password]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -96,6 +97,7 @@ function ensureCaptchas() {
 }
 
 function showAuthView(name) {
+  document.getElementById("portalAuthBoot")?.remove();
   overlay.hidden = false;
   overlay.querySelectorAll("[data-auth-view]").forEach((form) => { form.hidden = form.dataset.authView !== name; });
 }
@@ -298,6 +300,7 @@ async function revealPortal(session, forceRefresh = false) {
       .catch(() => {});
   }
   overlay.hidden = true;
+  document.getElementById("portalAuthBoot")?.remove();
   document.body.classList.remove("portal-auth-pending");
 
   const parameters = new URLSearchParams(location.search);
@@ -326,13 +329,17 @@ async function recoverPortalAccess(session) {
     await revealPortal(session, true);
     retryAccessButton.hidden = true;
   } catch (error) {
+    showAccessFailure(error);
+  }
+}
+function showAccessFailure(error) {
     // A failed permissions request is not a logout. Do not ask for the password again.
     loginForm.querySelector("h2").textContent = "Não foi possível carregar seu acesso";
     loginForm.querySelector("p").textContent = "Sua sessão foi preservada. Tente carregar as permissões novamente.";
     loginForm.querySelectorAll('label, [data-forgot], button[type="submit"], .captcha-slot').forEach(element => { element.hidden = true; element.style.display = 'none'; });
     loginForm.querySelector(".auth-error").textContent = error.message || "Acesso indisponível.";
     retryAccessButton.hidden = false;
-  }
+    showAuthView("login");
 }
 retryAccessButton.addEventListener("click", async () => {
   retryAccessButton.disabled = true;
@@ -435,16 +442,18 @@ supabase.auth.onAuthStateChange((event, authSession) => {
 const parameters = new URLSearchParams(location.search);
 const hashParameters = new URLSearchParams(location.hash.replace(/^#/, ""));
 const recoveryRequested = parameters.get("recovery") === "1" || parameters.has("code") || hashParameters.get("type") === "recovery";
-const recoverySession = recoveryRequested ? await establishRecoverySession() : null;
-const { data: { session } } = recoverySession ? { data: { session: recoverySession } } : await supabase.auth.getSession();
-if (session) {
-  if (recoveryRequested) showAuthView("update");
-  else await recoverPortalAccess(session);
-} else if (recoveryRequested) {
-  recoveryForm.querySelector(".auth-error").textContent = "O link de recuperação é inválido ou expirou. Informe seu e-mail para receber um novo link.";
-  showAuthView("recovery");
-} else if ("requestIdleCallback" in window) {
-  window.requestIdleCallback(() => ensureCaptchas(), { timeout: 1200 });
-} else {
-  setTimeout(() => ensureCaptchas(), 300);
-}
+await initializePortalEntry({
+  recoveryRequested, establishRecoverySession,
+  readSession: () => supabase.auth.getSession(), reveal: recoverPortalAccess,
+  showUpdate: () => showAuthView("update"),
+  showRecovery: () => {
+    recoveryForm.querySelector(".auth-error").textContent = "O link de recuperação é inválido ou expirou. Informe seu e-mail para receber um novo link.";
+    showAuthView("recovery");
+  },
+  showLogin: () => {
+    showAuthView("login");
+    if ("requestIdleCallback" in window) window.requestIdleCallback(() => ensureCaptchas(), { timeout: 1200 });
+    else setTimeout(() => ensureCaptchas(), 300);
+  },
+  showFailure: showAccessFailure,
+});

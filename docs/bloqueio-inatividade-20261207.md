@@ -14,6 +14,8 @@ Comunicação Protegida limpa os dados desmascarados ao bloquear. O desbloqueio 
 
 Os links usam `/?select=1`, sem logout e sem retorno automático para um módulo. Falha transitória na consulta de permissões não apaga mais a sessão e apresenta tentativa de recarga de acesso, não uma nova solicitação de senha. Cache de permissões é vinculado à identidade, descartado em mudança de conta e não substitui validação pelo servidor.
 
+A inicialização HTML mostra somente uma mensagem neutra de carregamento. O formulário real começa oculto e só aparece após confirmar ausência de sessão, ou por solicitação explícita de recuperação de senha. Isso elimina a passagem visual pelo login em retornos autenticados, sem exibir os aplicativos antes da validação de acesso.
+
 ## Validação
 
 Testes de relógio, atividade real/sintética, bloqueio persistido, requisições HTTP, concorrência entre abas, verificação de senha e identidade. Testes existentes das três aplicações e builds locais. Conferência autenticada em produção depende da conta de teste disponível e deve ser reportada separadamente.

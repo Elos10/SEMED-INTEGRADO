@@ -1,4 +1,5 @@
 html,body{margin:0;min-height:100%;background:#f1f4fa}
+.portal-session-loading{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#f1f4fa;color:#142d65;text-align:center;font:16px/1.5 "Segoe UI",Arial,sans-serif}.portal-session-loading strong{font-size:25px}.portal-session-loading p{margin:12px 0 4px}.portal-session-loading small{color:#526481}
 body.portal-auth-pending{overflow:hidden}
 body.portal-auth-pending>.hero,body.portal-auth-pending>.systems-section,body.portal-auth-pending>.footer{visibility:hidden}
 .portal-auth-boot{position:fixed;inset:0;z-index:99;display:grid;grid-template-columns:minmax(520px,58.5fr) minmax(420px,41.5fr);gap:0;padding:16px 0 16px 16px;background:#f1f4fa;color:#101a33;font-family:Inter,"Segoe UI",Arial,sans-serif}

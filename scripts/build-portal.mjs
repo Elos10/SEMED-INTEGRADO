@@ -19,6 +19,7 @@ const rootFiles = [
   "portal-watermark.css",
   "portal-runtime.js",
   "portal-idle-lock.js",
+  "portal-entry-state.js",
   "portal-access-policy.js",
   "shared-runtime.js",
   "suggestion-lists.js",
