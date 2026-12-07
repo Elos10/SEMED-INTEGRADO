@@ -1,4 +1,5 @@
-import { ACCESS_CACHE_KEY, getPortalClient, getAccessContext, moduleAccess, moduleCodeFromHref, signOutPortal } from "/portal-runtime.js";
+import { getPortalClient, getAccessContext, invalidateAccessContext, moduleAccess, moduleCodeFromHref, signOutPortal } from "/portal-runtime.js";
+import { safePortalReturn } from "/portal-access-policy.js";
 
 const supabase = getPortalClient();
 const moduleByHref = {
@@ -303,7 +304,7 @@ async function revealPortal(session, forceRefresh = false) {
   const selectionRequested = parameters.get("select") === "1";
   const target = selectionRequested ? "" : parameters.get("return");
   if (target) {
-    const decoded = decodeURIComponent(target);
+    const decoded = safePortalReturn(target, location.origin);
     const moduleCode = moduleCodeFromHref(decoded) || Object.entries(moduleByHref).find(([href]) => decoded.includes(href.replace("./", "/")))?.[1];
     if (moduleCode && codes.has(moduleCode)) location.assign(decoded);
   }
@@ -314,6 +315,38 @@ async function revealPortal(session, forceRefresh = false) {
     history.replaceState({}, "", cleanUrl);
   }
 }
+
+const retryAccessButton = document.createElement("button");
+retryAccessButton.type = "button";
+retryAccessButton.textContent = "Tentar carregar meu acesso novamente";
+retryAccessButton.hidden = true;
+loginForm.append(retryAccessButton);
+async function recoverPortalAccess(session) {
+  try {
+    await revealPortal(session, true);
+    retryAccessButton.hidden = true;
+  } catch (error) {
+    // A failed permissions request is not a logout. Do not ask for the password again.
+    loginForm.querySelector("h2").textContent = "Não foi possível carregar seu acesso";
+    loginForm.querySelector("p").textContent = "Sua sessão foi preservada. Tente carregar as permissões novamente.";
+    loginForm.querySelectorAll('label, [data-forgot], button[type="submit"], .captcha-slot').forEach(element => { element.hidden = true; element.style.display = 'none'; });
+    loginForm.querySelector(".auth-error").textContent = error.message || "Acesso indisponível.";
+    retryAccessButton.hidden = false;
+  }
+}
+retryAccessButton.addEventListener("click", async () => {
+  retryAccessButton.disabled = true;
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error || !data.session) {
+      location.reload();
+      return;
+    }
+    await recoverPortalAccess(data.session);
+  } catch {
+    loginForm.querySelector(".auth-error").textContent = "Não foi possível consultar a sessão. Tente novamente.";
+  } finally { retryAccessButton.disabled = false; }
+});
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -331,7 +364,7 @@ loginForm.addEventListener("submit", async (event) => {
   });
   loginCaptcha.reset();
   if (error || !data.session) { errorBox.textContent = "Não foi possível entrar. Confira suas credenciais e a confirmação de segurança."; return; }
-  try { await revealPortal(data.session, true); } catch (accessError) { await supabase.auth.signOut(); errorBox.textContent = accessError.message || "Acesso indisponível."; }
+  await recoverPortalAccess(data.session);
 });
 
 loginForm.querySelector("[data-forgot]").addEventListener("click", () => {
@@ -391,8 +424,11 @@ updateForm.addEventListener("submit", async (event) => {
   showAuthView("login");
 });
 
+let observedUserId;
 supabase.auth.onAuthStateChange((event, authSession) => {
-  if (event === "SIGNED_OUT") sessionStorage.removeItem(ACCESS_CACHE_KEY);
+  const userId = authSession?.user?.id || null;
+  if (event === "SIGNED_OUT" || (observedUserId !== undefined && observedUserId !== userId)) invalidateAccessContext();
+  observedUserId = userId;
   if (event === "PASSWORD_RECOVERY" && authSession) showAuthView("update");
 });
 
@@ -403,7 +439,7 @@ const recoverySession = recoveryRequested ? await establishRecoverySession() : n
 const { data: { session } } = recoverySession ? { data: { session: recoverySession } } : await supabase.auth.getSession();
 if (session) {
   if (recoveryRequested) showAuthView("update");
-  else try { await revealPortal(session); } catch (error) { await supabase.auth.signOut(); loginForm.querySelector(".auth-error").textContent = error.message || "Acesso indisponível."; }
+  else await recoverPortalAccess(session);
 } else if (recoveryRequested) {
   recoveryForm.querySelector(".auth-error").textContent = "O link de recuperação é inválido ou expirou. Informe seu e-mail para receber um novo link.";
   showAuthView("recovery");

@@ -18,6 +18,8 @@ const rootFiles = [
   "portal-modern.css",
   "portal-watermark.css",
   "portal-runtime.js",
+  "portal-idle-lock.js",
+  "portal-access-policy.js",
   "shared-runtime.js",
   "suggestion-lists.js",
   "supabase-config.js",

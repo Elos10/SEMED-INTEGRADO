@@ -1,6 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "/supabase-config.js";
 import { installSuggestionLists } from "/suggestion-lists.js";
+import { loadAccessContext } from "/portal-access-policy.js";
+import { installIdleLock } from "/portal-idle-lock.js";
 
 if (document.body) installSuggestionLists();
 else document.addEventListener("DOMContentLoaded", () => installSuggestionLists(), { once: true });
@@ -18,12 +20,22 @@ export const MODULE_ROUTES = Object.freeze({
 
 const routeEntries = Object.entries(MODULE_ROUTES);
 let contextRequest;
+let contextRequestUser;
+let contextGeneration = 0;
 const referenceCatalogCache = new Map();
 
 export function getPortalClient() {
   if (!globalThis[CLIENT_KEY]) {
     globalThis[CLIENT_KEY] = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      global: { fetch: (...args) => globalThis.fetch(...args) },
+    });
+    installIdleLock({ client: globalThis[CLIENT_KEY], url: SUPABASE_URL, key: SUPABASE_PUBLISHABLE_KEY });
+    let observedUserId;
+    globalThis[CLIENT_KEY].auth.onAuthStateChange((event, session) => {
+      const userId = session?.user?.id || null;
+      if (event === "SIGNED_OUT" || (observedUserId !== undefined && userId !== observedUserId)) invalidateAccessContext();
+      observedUserId = userId;
     });
   }
   return globalThis[CLIENT_KEY];
@@ -39,11 +51,11 @@ export function moduleCodeFromHref(href = "") {
   catch { return ""; }
 }
 
-function readCache(userId, allowStale = false) {
+function readCache(userId) {
   try {
     const cached = JSON.parse(sessionStorage.getItem(ACCESS_CACHE_KEY) || "null");
-    if (cached?.userId !== userId || !cached.context?.user?.active) return null;
-    if (!allowStale && Date.now() - cached.storedAt >= ACCESS_CACHE_TTL) return null;
+    if (cached?.userId !== userId || cached.context?.user?.id !== userId || cached.context?.user?.active !== true) return null;
+    if (!Number.isFinite(cached.storedAt) || cached.storedAt > Date.now() || Date.now() - cached.storedAt >= ACCESS_CACHE_TTL) return null;
     return cached.context;
   } catch { return null; }
 }
@@ -54,7 +66,9 @@ function writeCache(session, context) {
 }
 
 export function invalidateAccessContext() {
+  contextGeneration++;
   contextRequest = undefined;
+  contextRequestUser = undefined;
   referenceCatalogCache.clear();
   try { sessionStorage.removeItem(ACCESS_CACHE_KEY); } catch {}
 }
@@ -81,21 +95,31 @@ export async function getAccessContext(session, { force = false, retry = true } 
   if (!force) {
     const cached = readCache(session.user.id);
     if (cached) return cached;
-    if (contextRequest) return contextRequest;
+    if (contextRequest && contextRequestUser === session.user.id) return contextRequest;
   }
-  contextRequest = (async () => {
+  const generation = contextGeneration;
+  const request = (async () => {
     const client = getPortalClient();
-    let result = await client.rpc("get_my_access_context");
-    if (retry && (result.error || !result.data?.user?.active)) {
-      await new Promise((resolve) => setTimeout(resolve, 250));
-      result = await client.rpc("get_my_access_context");
+    let context;
+    try {
+      context = await loadAccessContext(client, { retry, expectedUserId: session.user.id });
+    } catch (error) {
+      // Never retain a previously successful context after a fresh denial/failure.
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(ACCESS_CACHE_KEY) || "null");
+        if (cached?.userId === session.user.id) sessionStorage.removeItem(ACCESS_CACHE_KEY);
+      } catch {}
+      throw error;
     }
-    const context = result.data || readCache(session.user.id, true);
-    if (!context?.user?.active) throw result.error || new Error("Usuário corporativo inativo.");
+    if (generation !== contextGeneration) throw new Error("A sessão mudou. Valide seu acesso novamente.");
     writeCache(session, context);
     return context;
-  })().finally(() => { contextRequest = undefined; });
-  return contextRequest;
+  })().finally(() => {
+    if (contextRequest === request) { contextRequest = undefined; contextRequestUser = undefined; }
+  });
+  contextRequestUser = session.user.id;
+  contextRequest = request;
+  return request;
 }
 
 export function moduleAccess(context, code) {
