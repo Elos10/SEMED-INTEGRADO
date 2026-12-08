@@ -1,3 +1,6 @@
+import { installResponsiveNavigation } from './responsive-navigation.js';
+if(document.body) installResponsiveNavigation();
+else document.addEventListener('DOMContentLoaded',installResponsiveNavigation,{once:true});
 const style = document.createElement("style");
 style.textContent = `
   .semed-global-status{position:fixed;right:18px;bottom:18px;z-index:10000;max-width:min(420px,calc(100vw - 36px));padding:13px 16px;border-radius:10px;background:#062b78;color:#fff;box-shadow:0 12px 35px #00164055;font:600 14px/1.4 system-ui}

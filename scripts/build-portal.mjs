@@ -22,6 +22,8 @@ const rootFiles = [
   "portal-entry-state.js",
   "portal-access-policy.js",
   "shared-runtime.js",
+  "responsive-workspace.css",
+  "responsive-navigation.js",
   "suggestion-lists.js",
   "supabase-config.js",
 ];

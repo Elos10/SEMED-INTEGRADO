@@ -1,0 +1,56 @@
+/* Presentation only. Printing and data access remain unchanged. */
+@media screen and (max-width:1023px){
+ body[data-portal-app]{min-width:0}
+ body[data-portal-app] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-width:0;max-width:100%;font-size:16px}
+ body[data-portal-app] :is(button,.btn,.icon-button,.module-portal-switch,.module-menu-back){min-height:44px}
+ body[data-portal-app] :is(.content,.main,.panel,.field,.filters,.top-actions){min-width:0}
+ body[data-portal-app] :is(.table-wrap,div:has(>table)){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ body[data-portal-app] table:has(th:nth-child(4)){min-width:640px}
+ body[data-portal-app] :is(.top-actions,.actions,.tabs,.page-head){flex-wrap:wrap}
+ body[data-portal-app] :is(h1,h2,h3,.metric strong,.kpi strong){overflow-wrap:anywhere}
+ body[data-portal-app=portal]{height:auto!important;min-height:100svh;overflow:auto!important;grid-template-rows:auto minmax(0,1fr) auto!important}
+ body[data-portal-app=portal] .topbar{height:auto!important;min-height:64px;flex-wrap:wrap;gap:12px;padding:12px 16px}
+ body[data-portal-app=portal] :is(.top-actions,.portal-user){flex-wrap:wrap;max-width:100%}
+ body[data-portal-app=portal] .systems-wrap{height:auto!important}
+ body[data-portal-app=portal] .systems-heading{flex-wrap:wrap;gap:16px}
+ body[data-portal-app=portal] .system-search{width:100%;max-width:100%}
+ body[data-portal-app=portal] .system-card h2{margin:12px 0!important}
+ body[data-portal-app=portal] .card-label{position:static!important;display:block;margin-top:12px}
+ body[data-portal-app=portal] .card-head{height:auto!important;min-height:56px;flex-wrap:wrap}
+ body[data-portal-app=portal] .system-card p{padding-bottom:12px!important}
+ body[data-portal-app=monitor] .shell{display:block}
+ body[data-portal-app=monitor] .sidebar{position:fixed;inset:0 auto 0 0;z-index:50;width:min(280px,85vw);height:100dvh;overflow-y:auto;transform:translateX(-100%);visibility:hidden}
+ body[data-portal-app=monitor] .sidebar.open{transform:none;visibility:visible}
+ body[data-portal-app=monitor] .mobile-menu{display:block;min-width:44px}
+ body[data-portal-app=monitor] .top{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 14px;gap:8px}
+ body[data-portal-app=monitor] .top .search{display:none}
+ body[data-portal-app=monitor] .top-actions{margin-left:auto}
+ body[data-portal-app=monitor] .top-actions :is(.module-portal-switch,.module-menu-back){display:inline-flex!important;align-items:center}
+ body[data-portal-app=inteligencia] .shell{display:block}
+ body[data-portal-app=inteligencia] .sidebar{position:relative;width:100%;height:auto;padding:14px}
+ body[data-portal-app=inteligencia] .sidebar .brand{padding-bottom:10px}
+ body[data-portal-app=inteligencia] .sidebar .nav{display:none;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-portal-app=inteligencia] .sidebar.responsive-nav-open .nav{display:grid}
+ body[data-portal-app=inteligencia] .main::before{left:0;background-position:right top;opacity:.16}
+ body[data-portal-app=inteligencia] .main>.topbar{min-height:0;padding:16px;gap:16px}
+ body[data-portal-app=inteligencia] .topbar>div:first-child{max-width:100%;text-align:left}
+ body[data-portal-app=inteligencia] .top-actions{margin-left:0;width:100%;justify-content:flex-end}
+ body[data-portal-app=inteligencia] .top-actions .icon-button:first-child{display:inline-flex}
+ body[data-portal-app=inteligencia] .sidebar-note{display:none}
+ .responsive-nav-toggle{display:block;min-height:44px;width:100%;margin-top:10px;border:1px solid #ffffff80;border-radius:8px;background:#ffffff12;color:#fff;font:600 15px system-ui}
+ body[data-portal-app] .modal-bg{padding:8px}
+ body[data-portal-app] .modal{max-height:calc(100dvh - 16px);max-width:100%;padding:16px}
+}
+@media screen and (min-width:1024px){.responsive-nav-toggle{display:none}}
+@media screen and (max-width:600px){
+ body[data-portal-app] :is(.form-grid,.report-grid,.metrics,.kpis,.decision-form){grid-template-columns:minmax(0,1fr)}
+ body[data-portal-app] .span2{grid-column:auto}
+ body[data-portal-app] :is(.content,.panel){padding:14px}
+ body[data-portal-app] :is(.top-actions,.filters){gap:8px}
+ body[data-portal-app] .filters label{width:100%}
+ body[data-portal-app] .filters :is(input,select){width:100%}
+ body[data-portal-app] .modal-head{align-items:flex-start;gap:12px}
+ body[data-portal-app=portal] .systems-section{padding:22px 14px!important}
+ body[data-portal-app=portal] .system-card{flex-basis:100%!important;padding:18px!important}
+ body[data-portal-app=portal] .footer-inner{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:auto}
+}

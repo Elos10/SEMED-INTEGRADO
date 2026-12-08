@@ -70,6 +70,7 @@ export function installIdleLock({ client, url, key, fetcher = globalThis.fetch.b
       } catch { busy = false; exit.disabled = false; panel.querySelector('[data-error]').textContent = 'Não foi possível encerrar a sessão. Tente novamente.'; }
     });
     panel.querySelector('form').append(exit);
+    for(const control of panel.querySelectorAll('input,button')){control.style.font='inherit';control.style.minHeight='44px';}
     document.dispatchEvent(new CustomEvent('semed:privacy-lock'));
     const form = panel.querySelector('form');
     let captcha;
