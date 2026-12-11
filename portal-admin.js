@@ -1,4 +1,5 @@
 const MODULE_ROLES = {
+  tecnoinventario: ["ADMINISTRADOR", "OPERADOR DE UNIDADE", "CONSULTA"],
   avaliacoes: ["ADMINISTRADOR", "GESTOR DA REDE", "GESTOR DE UNIDADE", "PROFESSOR", "OPERADOR", "CONSULTA"],
   monitor: ["administrador", "gabinete", "assessoria", "diretoria", "departamento", "secao", "servidor"],
   comunicacao: ["administrador", "gestor", "emissor", "destinatario", "auditoria", "publicador"],
@@ -234,7 +235,7 @@ export function initPortalAdmin({ supabase, context }) {
             const roles = MODULE_ROLES[module.code] || [];
             const scope = override?.scope || current?.scope || {};
             const scopeValue = scope.value || scope.unit_id || scope.unidade || scope.area || "";
-            const scopeMode = scope.mode || (scope.unit_id || scope.unidade ? "UNIT" : scope.area ? "AREA" : "ALL");
+            const scopeMode = scope.mode || (module.code === "tecnoinventario" || scope.unit_id || scope.unidade ? "UNIT" : scope.area ? "AREA" : "ALL");
             const baseline = (catalog.profilePermissions || []).filter((permission) => permission.module_id === module.id && assignedProfileIds.has(permission.profile_id));
             const allowed = (key) => override && typeof override[key] === "boolean" ? override[key] : baseline.some((permission) => permission[key]);
             const sensitiveLabel = module.code === "comunicacao" ? "Acessar Comunicação Protegida" : "Ver dados sensíveis";

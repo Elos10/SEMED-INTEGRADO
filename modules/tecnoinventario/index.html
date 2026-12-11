@@ -1,0 +1,2879 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>TecnoInventário | SEMED Uberaba</title>
+<style>
+:root{--ink:#17243b;--muted:#71809a;--line:#e5eaf2;--bg:#f5f7fb;--paper:#fff;--blue:#365ee8;--blue-dark:#2548c8;--blue-pale:#eef2ff;--green:#16845b;--green-pale:#e9f7f0;--amber:#a86008;--amber-pale:#fff4df;--red:#c23b48;--red-pale:#fff0f0;--shadow:0 8px 24px rgba(27,44,77,.055);--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:254px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:0 9px 27px}.brand-mark{width:40px;height:40px;background:linear-gradient(145deg,#5276ff,#294ed2);color:white;border-radius:12px;display:grid;place-items:center;box-shadow:0 6px 14px #365ee833}.brand-mark svg{width:23px;height:23px}.brand-name{font-size:15px;font-weight:750;letter-spacing:-.2px}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}.nav-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#9aa5b7;font-weight:700;padding:13px 11px 8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#66748c;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 12px;border-radius:10px;font-weight:600;font-size:13px}.nav button:hover{background:#f6f8fc;color:var(--ink)}.nav button.active{color:var(--blue);background:var(--blue-pale)}.nav svg{width:18px;height:18px;flex:none}.side-bottom{margin-top:auto}.storage-card{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:13px}.storage-card strong{font-size:12px}.storage-card p{margin:5px 0 0;font-size:11px;color:var(--muted);line-height:1.45}.main{margin-left:254px;min-height:100vh}.topbar{height:72px;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:650}.top-actions{display:flex;align-items:center;gap:11px}.top-date{font-size:12px;color:var(--muted)}.user-chip{width:34px;height:34px;border-radius:50%;background:#e9efff;color:var(--blue);font-weight:750;display:grid;place-items:center;font-size:12px}.content{max-width:1440px;margin:auto;padding:32px 34px 52px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:25px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:750;color:var(--blue);margin-bottom:6px}.page-head h1{font-size:25px;letter-spacing:-.7px;margin:0;font-weight:760}.page-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.head-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#33415c;border-radius:9px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:12px;transition:.15s}.btn:hover{border-color:#bcc9dc;background:#fafbfe}.btn svg{width:15px;height:15px}.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 9px #365ee825}.btn-primary:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:white}.btn-quiet{background:transparent}.btn-danger{color:var(--red);border-color:#f0c8cb}.btn-sm{padding:6px 9px;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:18px}.stat-card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat-card{padding:18px 19px;min-height:120px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:12px}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--blue-pale);color:var(--blue);display:grid;place-items:center}.stat-icon svg{width:18px;height:18px}.stat-value{font-size:27px;font-weight:760;letter-spacing:-.8px;margin-top:12px}.stat-note{font-size:11px;color:var(--muted);margin-top:1px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:16px;margin-bottom:17px}.panel{padding:19px 20px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.panel-title{font-weight:730;font-size:14px}.panel-sub{font-size:11px;color:var(--muted);margin-top:3px}.type-list{display:grid;gap:17px;padding:4px 0 2px}.type-row{display:grid;grid-template-columns:92px 1fr 35px;gap:12px;align-items:center;font-size:12px}.type-name{color:#5d6b81}.bar-track{height:8px;background:#edf1f7;border-radius:9px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#5575f5,#355ce2);border-radius:9px;min-width:0;transition:width .25s}.type-number{text-align:right;font-weight:700;color:#33415c}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary-tile{border:1px solid var(--line);border-radius:12px;padding:14px}.summary-tile .label{font-size:11px;color:var(--muted)}.summary-tile .value{font-size:20px;font-weight:750;margin-top:5px}.summary-tile .hint{font-size:10px;color:#96a1b2;margin-top:2px}.table-panel{padding:0;overflow:hidden}.table-toolbar{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.table-toolbar h2{font-size:14px;margin:0}.toolbar-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{position:relative}.search svg{width:15px;height:15px;position:absolute;left:10px;top:9px;color:#8793a5}.search input{width:205px;padding-left:32px}.field-control,.search input{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:0 10px;outline:none;font-size:12px}.field-control:focus,.search input:focus,.form-control:focus{border-color:#8ca3f4;box-shadow:0 0 0 3px #365ee815}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}thead th{text-align:left;background:#fafbfd;color:#8792a4;font-size:10px;text-transform:uppercase;letter-spacing:.65px;font-weight:700;padding:11px 15px;border-bottom:1px solid var(--line)}tbody td{padding:13px 15px;border-bottom:1px solid #edf0f5;font-size:12px;color:#53627a}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcfe}.asset-name{font-weight:680;color:#25334b}.asset-sub{font-size:10px;color:#98a2b2;margin-top:2px}.tag{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:700;background:#eff2f7;color:#65728a}.tag-ok{background:var(--green-pale);color:var(--green)}.tag-maint{background:var(--amber-pale);color:var(--amber)}.tag-retired{background:#f0f1f4;color:#737e8e}.action-buttons{display:flex;gap:5px}.icon-btn{width:28px;height:28px;display:grid;place-items:center;border:1px solid transparent;border-radius:7px;background:transparent;color:#78869b}.icon-btn:hover{background:#f0f3fa;color:var(--blue)}.icon-btn svg{width:15px;height:15px}.empty{padding:42px 20px;text-align:center;color:var(--muted)}.empty-icon{margin:0 auto 10px;width:42px;height:42px;border-radius:13px;background:#f1f4fa;display:grid;place-items:center;color:#7a8aa5}.empty-icon svg{width:21px;height:21px}.empty b{display:block;color:#374760;font-size:13px;margin-bottom:3px}.empty span{font-size:11px}.page-view{display:none}.page-view.active{display:block}.report-summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.report-summary .tag{font-size:11px}.unit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.unit-card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow)}.unit-card-head{display:flex;justify-content:space-between;align-items:flex-start}.unit-card h3{margin:0;font-size:14px}.unit-card p{margin:5px 0 14px;color:var(--muted);font-size:11px}.unit-card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:11px}.unit-count{font-size:18px;color:var(--ink);font-weight:750}.helper{font-size:11px;color:var(--muted);margin-top:12px}.overlay{position:fixed;inset:0;background:#12213a70;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.overlay.open{display:flex}.modal{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 80px #10234b38}.modal-head{padding:20px 22px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;background:#fff;z-index:1}.modal-head h2{font-size:17px;margin:0}.modal-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.modal-body{padding:18px 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-field{display:grid;gap:6px}.form-field.full{grid-column:1/-1}.form-field label{font-size:11px;color:#45536b;font-weight:700}.form-control{width:100%;height:39px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;outline:none;color:var(--ink);font-size:12px}.form-control::placeholder{color:#a5afbf}.section-caption{grid-column:1/-1;margin:5px 0 -4px;padding-top:5px;font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#8995a8;font-weight:750}.modal-foot{border-top:1px solid var(--line);padding:14px 22px;display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;bottom:22px;right:22px;background:#20314f;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 28px #18284640;z-index:40;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}.footer-note{font-size:10px;color:#9aa5b6;padding:14px 3px 0}.report-filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.report-filterbar label{font-size:11px;color:var(--muted);font-weight:650}.report-table td{font-size:11px}.report-table thead th{font-size:9px}
+@media(max-width:1100px){.sidebar{width:220px}.main{margin-left:220px}.content{padding-left:24px;padding-right:24px}.cards{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr 1fr}.unit-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{width:254px;transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 30px #16274718}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:62px;padding:0 16px}.mobile-menu{display:grid;width:34px;height:34px;place-items:center;border:1px solid var(--line);background:white;border-radius:8px;color:var(--ink);margin-right:10px}.crumb-wrap{display:flex;align-items:center}.content{padding:24px 16px 40px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:22px}.head-actions{width:100%}.dashboard-grid{grid-template-columns:1fr}.cards{gap:10px}.stat-card{padding:14px;min-height:108px}.stat-value{font-size:23px}.table-toolbar{align-items:flex-start;flex-direction:column}.toolbar-controls{width:100%}.search,.search input{width:100%}.unit-grid{grid-template-columns:1fr}.top-date{display:none}.form-grid{grid-template-columns:1fr}.form-field.full,.section-caption{grid-column:1}.modal{max-height:94vh}.modal-body{padding:16px}.modal-head,.modal-foot{padding-left:16px;padding-right:16px}}
+@media(max-width:390px){.cards{grid-template-columns:1fr 1fr}.stat-top{font-size:10px}.stat-icon{width:29px;height:29px}.page-head .btn{font-size:11px;padding:8px 10px}}
+@media print{.sidebar,.topbar,.head-actions,.report-filterbar,.table-toolbar .toolbar-controls,.action-buttons,.footer-note,.helper{display:none!important}.main{margin:0}.content{padding:0;max-width:none}.page-view{display:none!important}#view-report{display:block!important}.page-head{margin-bottom:14px}.panel,.unit-card{box-shadow:none}.table-panel{border:1px solid #ccc}.print-only{display:block!important}.print-meta{font-size:10px;color:#555;margin:0 0 10px;padding:8px 10px;border:1px solid #ddd}.table-toolbar{padding:8px 10px}.report-table th,.report-table td{padding:6px 7px;font-size:9px}}
+
+#view-check form { max-width: 720px; }
+#view-check textarea { height: auto; padding: 9px 10px; resize: vertical; }
+#view-check .check-action { margin-top: 14px; }
+#view-check .check-inline { display: flex; align-items: center; gap: 8px; }
+#checkFeedback { color: var(--ink); }
+.divergence-panel { margin-top: 16px; }
+.divergence-panel td:last-child { white-space: normal; min-width: 180px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .divergence-panel .table-toolbar { align-items: flex-start; flex-direction: column; }
+}
+
+.catalog-panel { margin-bottom: 16px; }
+.catalog-actions { margin-top: 14px; }
+#catalogLink .btn { justify-self: start; }
+#catalogNav[hidden], #catalogCancel[hidden], #catalogLink[hidden] { display: none; }
+.catalog-csv-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.catalog-csv-controls input { max-width: 100%; height: auto; padding: 6px 10px; }
+.catalog-csv-results .table-wrap { max-height: 30rem; margin-top: 12px; }
+.catalog-csv-results thead { position: sticky; top: 0; }
+.catalog-csv-results td { white-space: normal; overflow-wrap: anywhere; }
+</style>
+<style>.print-only{display:none}</style>
+<style>
+#equipmentModal .modal{width:min(1040px,100%);max-height:94vh}
+#equipmentForm .form-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+#equipmentForm .form-field.full{grid-column:auto}
+#equipmentForm .section-caption{grid-column:1/-1}
+#equipmentForm .equipment-stepper,#equipmentForm .equipment-step-nav,#equipmentForm #equipmentSave{display:none}
+#equipmentForm .equipment-step{display:contents}
+#equipmentForm .equipment-step[hidden],#equipmentForm .step-indicator[hidden],#equipmentForm .printer-specs-notice[hidden]{display:none!important}
+#equipmentForm #equipmentSaveDesktop{display:inline-flex}
+#equipmentForm .modal-foot{justify-content:space-between}
+#equipmentForm .equipment-step-nav{align-items:center;gap:7px}
+#equipmentForm .equipment-stepper{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:2px}
+#equipmentForm .step-indicator{padding:6px 8px;border-radius:8px;background:#f1f4f9;color:#758198;text-align:center;font-size:11px;font-weight:700}
+#equipmentForm .step-indicator.active{background:#eef2ff;color:#365ee8}
+#equipmentForm .step-indicator.done{background:#e9f7f0;color:#16845b}
+#equipmentForm .btn[hidden]{display:none!important}
+@media(max-width:760px),(max-height:620px){
+ #equipmentModal .modal{height:calc(100dvh - 8px);max-height:calc(100dvh - 8px);overflow:hidden;display:flex;flex-direction:column}
+ #equipmentModal .modal-head{flex:none;padding:10px 14px 8px}
+ #equipmentModal .modal-head p{display:none}
+ #equipmentModal .modal-body{flex:1;min-height:0;overflow:hidden;padding:8px 12px}
+ #equipmentForm .form-grid{grid-template-columns:1fr;gap:0}
+ #equipmentForm .equipment-stepper{display:grid}
+ #equipmentForm .equipment-step{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 8px;align-content:start}
+ #equipmentForm .equipment-step.active{display:grid}
+ #equipmentForm .form-field{gap:3px;min-width:0}
+ #equipmentForm .form-field label{font-size:9px;line-height:1.15}
+ #equipmentForm .form-control{height:32px;font-size:11px;padding:0 7px;min-width:0}
+ #equipmentForm .section-caption{font-size:9px;margin:0;padding:1px 0;line-height:1.2}
+ #equipmentForm .modal-foot{flex:none;padding:8px 12px;gap:6px}
+ #equipmentForm .equipment-step-nav{display:flex}
+ #equipmentForm #equipmentSaveDesktop{display:none}
+ #equipmentForm #equipmentSave{display:inline-flex}
+ #equipmentForm #equipmentSave[hidden]{display:none!important}
+ #equipmentForm .btn{padding:7px 10px;font-size:11px}
+}
+@media(max-width:420px){
+ #equipmentForm .equipment-step{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 7px}
+ #equipmentForm .equipment-stepper{gap:4px}
+ #equipmentForm .step-indicator{font-size:9px;padding:5px 3px}
+ #equipmentForm .form-control{height:30px;font-size:10px}
+ #equipmentForm .modal-head h2{font-size:15px}
+ #equipmentForm .modal-foot{padding:6px 8px}
+}
+</style>
+<style>
+#view-labels .label-filter-row{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+#view-labels .label-filter-row .form-field{min-width:240px}
+#view-labels .label-filter-row .label-year-field{min-width:130px;max-width:160px}
+#view-labels .label-filter-row .field-control{height:38px}
+#view-labels .label-filter-row .btn{height:38px}
+#view-labels .label-help{margin:10px 0 0}
+#view-labels .label-list-panel{margin-top:16px}
+#view-labels .label-equipment-list{display:grid}
+#view-labels .label-equipment-row{display:grid;grid-template-columns:36px minmax(200px,1.5fr) minmax(150px,1fr) minmax(195px,1.1fr);gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #edf0f5}
+#view-labels .label-equipment-row:last-child{border-bottom:0}
+#view-labels .label-eq-main{font-weight:700;color:#25334b;font-size:12px}
+#view-labels .label-eq-sub{color:#8290a5;font-size:10px;margin-top:3px}
+#view-labels .label-number-chip{font:700 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#365ee8;overflow-wrap:anywhere}
+#view-labels .label-check{width:17px;height:17px;accent-color:#365ee8}
+#view-labels .label-stock-row{grid-template-columns:36px minmax(220px,1fr) 140px}
+#view-labels .label-secondary-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+#labelPrintArea{display:none}
+.label-print-card{width:50mm;height:30mm;border:.25mm solid #aab2bf;border-radius:1mm;padding:1.2mm;overflow:hidden;display:flex;flex-direction:column;gap:.6mm;color:#111;background:white;font-family:Arial,sans-serif;break-inside:avoid;page-break-inside:avoid}
+.label-print-number{font-size:6.2pt;line-height:1.1;font-weight:700;white-space:nowrap;letter-spacing:-.12pt}
+.label-print-body{display:grid;grid-template-columns:18mm 1fr;gap:1.1mm;align-items:center;min-height:0;flex:1}
+.label-print-qr{width:18mm;height:18mm;display:grid;place-items:center;overflow:hidden;flex:none}
+.label-print-qr svg{display:block;width:18mm!important;height:18mm!important}
+.label-print-info{min-width:0;max-height:18mm;overflow:hidden;display:flex;flex-direction:column;gap:.45mm;font-size:5pt;line-height:1.08;overflow-wrap:anywhere}
+.label-print-info strong{font-size:5.5pt;line-height:1.05}
+.label-print-info span{display:block}
+@page labelsPage{size:A4 landscape;margin:10mm}
+@media(max-width:760px){#view-labels .label-filter-row{align-items:stretch;display:grid;grid-template-columns:1fr 100px}#view-labels .label-filter-row .form-field{min-width:0}#view-labels .label-filter-row .label-year-field{min-width:0}#view-labels .label-filter-row .label-quantity-field{grid-column:1/-1}#view-labels .label-filter-row #createLabelBatch{grid-column:1/-1}#view-labels .label-equipment-row{grid-template-columns:28px 1fr;gap:7px 10px;padding:12px}#view-labels .label-equipment-row .label-number-wrap{grid-column:2}#view-labels .label-stock-row{grid-template-columns:28px 1fr 95px}#view-labels .label-secondary-action{align-items:flex-start;flex-direction:column}}
+@media print{
+ body.printing-labels{page:labelsPage}
+ body.printing-labels .sidebar,body.printing-labels .topbar,body.printing-labels .page-head,body.printing-labels .label-panel,body.printing-labels .label-list-panel,body.printing-labels .footer-note,body.printing-labels .toast{display:none!important}
+ body.printing-labels .main{margin:0!important}
+ body.printing-labels .content{padding:0!important;margin:0!important;max-width:none!important}
+ body.printing-labels .page-view{display:none!important}
+ body.printing-labels #view-dashboard,body.printing-labels #view-equipment,body.printing-labels #view-units,body.printing-labels #view-report{display:none!important}
+ body.printing-labels #view-labels{display:block!important}
+ body.printing-labels #labelPrintArea{display:grid!important;grid-template-columns:repeat(5,50mm);grid-auto-rows:30mm;gap:2mm;justify-content:space-between;align-content:start;page-break-inside:auto}
+ body.printing-labels .label-print-card{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+<style id="labelPreviewStyles">
+.label-preview-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(17,29,50,.68)}
+.label-preview-overlay.open{display:flex}
+body.label-preview-open{overflow:hidden}
+.label-preview-dialog{width:min(1200px,96vw);height:min(94vh,1000px);background:#f7f9fc;border:1px solid #dce3ed;border-radius:16px;box-shadow:0 24px 80px rgba(14,28,52,.32);display:flex;flex-direction:column;overflow:hidden}
+.label-preview-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:#fff;border-bottom:1px solid #e3e8f0}
+.label-preview-header h2{margin:0;font-size:17px;color:#17243b}
+.label-preview-header p{margin:4px 0 0;font-size:12px;color:#71809a}
+.label-preview-close{border:0;background:#f1f4f8;color:#53627a;width:34px;height:34px;border-radius:9px;font-size:24px;line-height:1;cursor:pointer}
+.label-preview-close:hover{background:#e7ecf4;color:#17243b}
+.label-preview-scroll{flex:1;min-height:0;overflow:auto;padding:24px;background:#e9edf4;overscroll-behavior:contain}
+#labelPreviewOverlay #labelPrintArea{display:flex!important;flex-direction:column;align-items:center;gap:18px;margin:0 auto;width:max-content}
+.label-preview-page{box-sizing:border-box;width:297mm;height:210mm;min-height:210mm;padding:10mm;background:#fff;box-shadow:0 5px 22px rgba(20,35,60,.18);border:1px solid #d8dee8;overflow:hidden}
+.label-preview-grid{box-sizing:border-box;width:277mm;height:190mm;display:grid;grid-template-columns:repeat(5,50mm);grid-auto-rows:30mm;gap:2mm;justify-content:space-between;align-content:start;overflow:hidden}
+.label-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 20px;background:#fff;border-top:1px solid #e3e8f0;font-size:11px;color:#71809a}
+.label-preview-footer>div{display:flex;gap:8px;flex:none}
+@media(max-width:760px){.label-preview-overlay{padding:0}.label-preview-dialog{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.label-preview-header{padding:13px 14px}.label-preview-scroll{padding:14px 10px}.label-preview-footer{align-items:stretch;flex-direction:column;padding:12px 14px}.label-preview-footer>div{justify-content:flex-end}.label-preview-page{transform-origin:top left}}
+@media print{
+ body.printing-labels #labelPrintArea{display:block!important;grid-template-columns:none!important;grid-auto-rows:auto!important;gap:0!important;width:auto!important;margin:0!important}
+ body.printing-labels .label-preview-page{box-sizing:border-box;width:auto!important;height:190mm!important;min-height:190mm!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;break-inside:avoid;page-break-inside:avoid;break-after:page;page-break-after:always}
+ body.printing-labels .label-preview-grid{width:100%!important;height:189.5mm!important;grid-template-columns:repeat(5,50mm)!important;grid-template-rows:repeat(6,30mm)!important;grid-auto-rows:30mm!important;column-gap:2mm!important;row-gap:1.9mm!important;justify-content:space-between!important;align-content:start!important;overflow:hidden!important}
+ body.printing-labels .label-preview-page:last-child{break-after:auto!important;page-break-after:auto!important}
+}
+</style>
+<link rel="stylesheet" href="./portal-identity.css">
+</head>
+<body>
+<div class="app" inert>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 8h8M8 12h5"/></svg></div><div><div class="brand-name">TecnoInventário</div><div class="brand-sub">SEMED Uberaba</div></div></div>
+  <div class="nav-label">Gestão</div>
+  <nav class="nav" aria-label="Navegação principal">
+    <button class="active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</button>
+    <button data-view="equipment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 8h8"/></svg>Equipamentos</button>
+    <button data-view="units"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Unidades</button>
+    <button data-view="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h17M8 15v-4M13 15V7M18 15V4"/></svg>Relatórios</button>
+    <button data-view="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"/><path d="M16 4v5h4"/></svg>Etiquetas</button>
+
+    <button data-view="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4m-7-7 3 3 5-6"/></svg>Conferência</button>
+    <button id="catalogNav" data-view="catalog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Catálogo</button>
+  </nav>
+  <div class="side-bottom"><div class="storage-card"><strong id="operatorName">Usuário autenticado</strong><p>Sessão e permissões do SEMED Integra.</p><div style="display:flex;gap:6px;margin-top:10px"><button type="button" class="btn btn-sm" id="backupExport" style="flex:1">Exportar dados</button><button type="button" class="btn btn-sm" id="backupImport" hidden style="flex:1">Importar dados</button></div></div><div class="footer-note">SEMED Uberaba · Uso interno</div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="crumb-wrap"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">SEMED Integra <span style="padding:0 7px;color:#c2cad6">/</span> <b id="crumbLabel">Dashboard</b></div></div><div class="top-actions"><span class="top-date" id="todayLabel"></span><button type="button" class="btn preview-back" onclick="document.querySelector('.nav [data-view=dashboard]').click()">← Voltar</button><a href="/?select=1" class="btn btn-primary preview-back">⌂ Voltar ao Portal</a></div></header>
+  <div class="content">
+    <section class="page-view active" id="view-dashboard">
+      <div class="page-head"><div><div class="eyebrow">Visão geral</div><h1>Dashboard de equipamentos</h1><p>Acompanhe o parque tecnológico das unidades de ensino.</p></div><div class="head-actions"><button class="btn btn-primary" data-action="new-equipment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Novo equipamento</button></div></div>
+      <div class="cards">
+        <div class="stat-card"><div class="stat-top"><span>Total de equipamentos</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span></div><div class="stat-value" id="statTotal">0</div><div class="stat-note">Itens cadastrados no inventário</div></div>
+        <div class="stat-card"><div class="stat-top"><span>Desktops</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span></div><div class="stat-value" id="statDesktop">0</div><div class="stat-note">Computadores de mesa</div></div>
+        <div class="stat-card"><div class="stat-top"><span>Notebooks</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4V5.5ZM2 18h20l-1 2H3l-1-2Z"/></svg></span></div><div class="stat-value" id="statNotebook">0</div><div class="stat-note">Computadores portáteis</div></div>
+        <div class="stat-card"><div class="stat-top"><span>Tablets</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span></div><div class="stat-value" id="statTablet">0</div><div class="stat-note">Dispositivos móveis</div></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="panel"><div class="panel-head"><div><div class="panel-title">Equipamentos por tipo</div><div class="panel-sub">Distribuição dos itens cadastrados</div></div></div><div class="type-list" id="typeChart"></div></div>
+        <div class="panel"><div class="panel-head"><div><div class="panel-title">Condição do inventário</div><div class="panel-sub">Situação atual dos equipamentos</div></div></div><div class="summary-grid"><div class="summary-tile"><div class="label">Em uso</div><div class="value" id="statActive">0</div><div class="hint">Disponíveis para uso</div></div><div class="summary-tile"><div class="label">Em manutenção</div><div class="value" id="statMaintenance">0</div><div class="hint">Precisam de atenção</div></div><div class="summary-tile"><div class="label">Unidades atendidas</div><div class="value" id="statUnits">0</div><div class="hint">Com equipamentos registrados</div></div><div class="summary-tile"><div class="label">Sem unidade</div><div class="value" id="statUnassigned">0</div><div class="hint">Itens a serem alocados</div></div></div></div>
+      </div>
+      <div class="panel table-panel"><div class="table-toolbar"><div><h2>Equipamentos recentes</h2><div class="panel-sub">Últimos registros adicionados ao sistema</div></div><button class="btn btn-sm" data-view="equipment">Ver inventário completo</button></div><div id="recentTable"></div></div>
+    </section>
+    <section class="page-view" id="view-equipment">
+      <div class="page-head"><div><div class="eyebrow">Cadastro patrimonial</div><h1>Equipamentos</h1><p>Cadastre e consulte os equipamentos de tecnologia.</p></div><div class="head-actions"><button class="btn btn-primary" data-action="new-equipment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Novo equipamento</button></div></div>
+      <div class="panel table-panel"><div class="table-toolbar"><div><h2>Inventário completo</h2><div class="panel-sub" id="equipmentCountText">0 equipamentos</div></div><div class="toolbar-controls"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="equipmentSearch" placeholder="Buscar equipamento…" aria-label="Buscar equipamento"></label><select id="equipmentUnitFilter" class="field-control" aria-label="Filtrar por unidade"><option value="">Todas as unidades</option></select></div></div><div id="equipmentTable"></div></div>
+    </section>
+    <section class="page-view" id="view-units">
+      <div class="page-head"><div><div class="eyebrow">Organização</div><h1>Unidades</h1><p>Unidades compartilhadas do portal e códigos DETIC para etiquetas.</p></div><div class="head-actions"><button class="btn btn-primary" data-action="new-unit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Configurar código DETIC</button></div></div>
+      <div id="unitsGrid" class="unit-grid"></div><div class="helper">A remoção de uma unidade só é permitida quando não existem equipamentos vinculados.</div>
+    </section>
+    <section class="page-view" id="view-labels">
+      <div class="page-head"><div><div class="eyebrow">Identificação dos equipamentos</div><h1>Etiquetas</h1><p>Gere etiquetas SEMED em lote por quantidade, mesmo antes de cadastrar os equipamentos.</p></div><div class="head-actions"><button class="btn btn-primary" id="printLabels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 0-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Imprimir etiquetas</button></div></div>
+      <div class="panel label-panel"><div class="label-filter-row"><div class="form-field"><label for="labelUnitFilter">Unidade *</label><select id="labelUnitFilter" class="field-control"><option value="">Selecione uma unidade</option></select></div><div class="form-field label-year-field"><label for="labelYear">Ano *</label><input id="labelYear" class="field-control" type="number" min="1900" max="9999" step="1" inputmode="numeric"></div><div class="form-field label-quantity-field"><label for="labelQuantity">Quantidade de etiquetas *</label><input id="labelQuantity" class="field-control" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric"></div><button class="btn btn-primary" id="createLabelBatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M10 17v4"/></svg>Criar lote</button></div><p class="helper label-help">Crie etiquetas por quantidade, mesmo antes de cadastrar os equipamentos. Cada lote reserva números sequenciais para a unidade e o ano escolhidos. Ao clicar em Imprimir etiquetas, o sistema prepara o lote selecionado ou, se ainda não existir, cria a quantidade informada e mostra uma pré-visualização para confirmar antes de enviar à impressora. O QR das etiquetas em stock identifica o número e a unidade; para incluir dados completos do equipamento no QR, associe a etiqueta a um equipamento já cadastrado na lista abaixo e imprima-a novamente. A impressão usa A4 paisagem, margens de 1 cm e cinco etiquetas de 5 × 3 cm por linha; na janela de impressão, selecione escala de 100% e desative cabeçalhos e rodapés.</p><div class="label-secondary-action"><span class="helper">Opcional: atribuir etiquetas a equipamentos já cadastrados para imprimir QR codes com os respetivos dados.</span><button class="btn btn-sm" id="generateLabels">Atribuir etiquetas aos equipamentos selecionados</button></div></div>
+      <div class="panel table-panel label-list-panel"><div class="table-toolbar"><div><h2>Etiquetas em stock</h2><div class="panel-sub" id="labelStockCount">Selecione unidade, ano e crie um lote</div></div><button class="btn btn-sm" id="selectAllStockLabels">Selecionar disponíveis</button></div><div id="labelStockList"></div></div>
+      <div class="panel table-panel label-list-panel"><div class="table-toolbar"><div><h2>Equipamentos cadastrados (opcional)</h2><div class="panel-sub" id="labelCountText">Selecione uma unidade para ver os equipamentos</div></div><button class="btn btn-sm" id="selectAllLabels">Selecionar todos</button></div><div id="labelEquipmentList"></div></div>
+      <div id="labelPrintArea" class="print-only" aria-hidden="true"></div>
+    </section>
+    <section class="page-view" id="view-report">
+      <div class="page-head"><div><div class="eyebrow">Consulta e exportação</div><h1>Relatórios de equipamentos</h1><p>Filtre o inventário por unidade, tipo ou situação.</p></div><div class="head-actions"><button class="btn" id="exportCsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>Exportar CSV</button><button class="btn" id="exportExcel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 4v16M4 9h16M4 14h16"/></svg>Exportar Excel</button><button class="btn" id="printReport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Guardar como PDF</button></div></div>
+      <div class="panel table-panel"><div class="table-toolbar"><div><h2>Resultado do relatório</h2><div class="panel-sub" id="reportCountText">0 equipamentos</div></div><div class="report-filterbar"><label for="reportUnitFilter">Unidade</label><select id="reportUnitFilter" class="field-control"><option value="">Todas as unidades</option></select><label for="reportTypeFilter">Tipo</label><select id="reportTypeFilter" class="field-control"><option value="">Todos</option><option>Desktop</option><option>Notebook</option><option>Tablet</option><option>Impressora</option></select><label for="reportStatusFilter">Situação</label><select id="reportStatusFilter" class="field-control"><option value="">Todas</option><option>Em uso</option><option>Em manutenção</option><option>Baixado</option></select></div></div><div class="print-only print-meta" id="printReportMeta"></div><div id="reportTable"></div></div>
+      <div class="panel table-panel divergence-panel">
+        <div class="table-toolbar">
+          <div><h2>Divergências de conferência</h2><div class="panel-sub" id="divergenceCount" aria-live="polite"></div></div>
+          <div class="toolbar-controls">
+            <label for="divergenceUnit">Unidade</label>
+            <select class="field-control" id="divergenceUnit"></select>
+            <button class="btn" type="button" id="exportDivergences">Exportar CSV de divergências</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Equipamento</th><th>Unidade cadastrada</th><th>Unidade conferida</th><th>Situação cadastrada</th><th>Situação observada</th><th>Observações</th></tr></thead><tbody id="divergenceRows"></tbody></table></div>
+      </div>
+      <div class="helper">Exporte o resultado filtrado para CSV ou Excel (.xlsx). Para PDF, escolha “Salvar como PDF” na janela de impressão do navegador.</div>
+    </section>
+    <section class="page-view" id="view-catalog">
+      <div class="page-head"><div><div class="eyebrow">DETIC</div><h1>Catálogo de processadores</h1><p>Gerencie fabricantes, famílias e modelos usados no cadastro de equipamentos.</p></div></div>
+      <div class="panel table-panel catalog-panel">
+        <div class="table-toolbar"><div><h2>Modelos para revisão</h2><div class="panel-sub" id="catalogPendingCount" aria-live="polite"></div></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Fabricante informado</th><th>Família informada</th><th>Modelo informado</th><th>Equipamentos</th><th>Ações</th></tr></thead><tbody id="catalogPendingRows"></tbody></table></div>
+      </div>
+      <form class="panel catalog-panel" id="catalogForm">
+        <div class="panel-head"><div><div class="panel-title" id="catalogFormTitle">Adicionar modelo</div><div class="panel-sub" id="catalogReviewNote" aria-live="polite"></div></div></div>
+        <div class="form-grid">
+          <div class="form-field"><label for="catalog-maker">Fabricante</label><input class="form-control" id="catalog-maker" required maxlength="160"></div>
+          <div class="form-field"><label for="catalog-family">Família</label><input class="form-control" id="catalog-family" required maxlength="160"></div>
+          <div class="form-field full"><label for="catalog-model">Modelo</label><input class="form-control" id="catalog-model" required maxlength="160"></div>
+        </div>
+        <div class="head-actions catalog-actions">
+          <button class="btn btn-primary" type="submit">Publicar modelo</button>
+          <button class="btn" type="button" id="catalogCancel" hidden>Cancelar revisão</button>
+        </div>
+        <div class="form-field catalog-actions" id="catalogLink" hidden>
+          <label for="catalogTarget">Vincular a um modelo já publicado</label>
+          <select class="form-control" id="catalogTarget"></select>
+          <button class="btn" type="button" id="catalogLinkButton">Vincular equipamentos</button>
+        </div>
+      </form>
+      <section class="panel catalog-panel" aria-labelledby="catalogCsvTitle">
+        <div class="panel-head"><div><h2 class="panel-title" id="catalogCsvTitle">Importar modelos por CSV</h2>
+          <p class="panel-sub">Use um CSV UTF-8 com as colunas Fabricante, Família e Modelo. Separe por vírgula ou ponto e vírgula.</p></div></div>
+        <form id="catalogCsvForm" class="catalog-csv-controls">
+          <div class="form-field"><label for="catalogCsvFile">Arquivo CSV (até 1 MB, com 5.000 linhas de dados no máximo)</label>
+            <input class="form-control" id="catalogCsvFile" type="file" accept=".csv,text/csv" required>
+          </div>
+          <button class="btn" id="catalogCsvPreviewButton" type="submit">Gerar prévia</button>
+        </form>
+        <p id="catalogCsvMessage" class="panel-sub" role="status"></p>
+        <div id="catalogCsvResults" class="catalog-csv-results" hidden>
+          <div class="catalog-csv-controls">
+            <div class="form-field"><label for="catalogCsvFilter">Filtrar a prévia</label><select class="field-control" id="catalogCsvFilter">
+              <option value="">Todas as linhas</option><option value="new">Novos modelos</option>
+              <option value="duplicateCatalog">Já no catálogo</option><option value="duplicateFile">Duplicados no arquivo</option>
+              <option value="invalid">Linhas inválidas</option>
+            </select></div>
+            <button type="button" class="btn btn-primary" id="catalogCsvPublish">Publicar novos modelos</button>
+          </div>
+          <div class="table-wrap" tabindex="0" aria-label="Prévia da importação CSV">
+            <table><thead><tr><th>Linha</th><th>Fabricante</th><th>Família</th><th>Modelo</th><th>Resultado da revisão</th></tr></thead><tbody id="catalogCsvRows"></tbody></table>
+          </div>
+        </div>
+      </section>
+      <div class="panel table-panel catalog-panel">
+        <div class="table-toolbar"><div><h2>Modelos do catálogo</h2><div class="panel-sub" id="catalogCount" aria-live="polite"></div></div>
+          <div class="form-field"><label for="catalogSearch">Buscar no catálogo</label><input class="field-control" id="catalogSearch" type="search" placeholder="Fabricante, família ou modelo"></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Fabricante</th><th>Família</th><th>Modelo</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="catalogRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page-view" id="view-check">
+      <div class="page-head"><div><div class="eyebrow">SEMED Uberaba</div><h1>Conferência de equipamentos</h1><p>Abra o QR Code com a câmera do celular ou pesquise pela etiqueta.</p></div></div>
+      <form id="checkLookup" class="panel">
+        <div class="form-field"><label for="checkCode">Etiqueta DETIC, patrimônio ou texto do QR antigo</label><textarea class="form-control" id="checkCode" rows="2" required></textarea></div>
+        <button class="btn btn-primary check-action" type="submit">Localizar equipamento</button>
+      </form>
+      <p id="checkFeedback" role="status"></p>
+      <form id="checkForm" class="panel" hidden>
+        <div class="panel-head"><div><div class="panel-title" id="checkAsset"></div><div class="panel-sub" id="checkExpected"></div></div></div>
+        <div class="form-grid">
+          <div class="form-field"><label for="checkUnit">Unidade conferida</label><select class="form-control" id="checkUnit" required></select></div>
+          <div class="form-field"><label for="checkStatus">Situação observada</label><select class="form-control" id="checkStatus" required><option>Em uso</option><option>Em manutenção</option><option>Baixado</option><option>Não localizado</option></select></div>
+          <label class="form-field full check-inline"><input type="checkbox" id="checkOther"> Outra divergência, como número de série ou etiqueta ilegível</label>
+          <div class="form-field full"><label for="checkNote" id="checkNoteLabel">Observações da conferência</label><textarea class="form-control" id="checkNote" rows="3" maxlength="1000"></textarea></div>
+        </div>
+        <button class="btn btn-primary check-action" type="submit">Registrar conferência</button>
+      </form>
+    </section>
+  </div>
+</main>
+</div>
+<div class="overlay" id="equipmentModal" role="dialog" aria-modal="true" aria-labelledby="equipmentModalTitle"><form class="modal" id="equipmentForm" novalidate><div class="modal-head"><div><h2 id="equipmentModalTitle">Novo equipamento</h2><p>Preencha os dados do equipamento e suas especificações técnicas.</p></div><button type="button" class="icon-btn" data-close="equipmentModal" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="modal-body"><input type="hidden" id="equipmentId"><div class="form-grid"><div class="equipment-stepper" aria-label="Etapas do cadastro"><span class="step-indicator active" data-step-indicator="0">1 · Identificação</span><span class="step-indicator" data-step-indicator="1">2 · Processador</span><span class="step-indicator" data-step-indicator="2">3 · Memória</span></div><div class="equipment-step active" data-equipment-step="0"><div class="form-field"><label for="eqType">Tipo *</label><select class="form-control" id="eqType" required><option value="">Selecione</option><option>Desktop</option><option>Notebook</option><option>Tablet</option><option>Impressora</option></select></div><div class="form-field full printer-specs-notice" id="printerSpecsNotice" hidden><span class="helper">Para impressoras, processador, memória RAM e armazenamento não são necessários.</span></div><div class="form-field"><label for="eqTag">Etiqueta DETIC</label><input class="form-control" id="eqTag" placeholder="Gerada automaticamente ao salvar" maxlength="100"></div><div class="form-field"><label for="eqPatrimony">Etiqueta Patrimônio</label><input class="form-control" id="eqPatrimony" placeholder="Opcional" maxlength="60"></div><div class="form-field"><label for="eqUnit">Unidade *</label><select class="form-control" id="eqUnit" required><option value="">Selecione uma unidade</option></select></div><div class="form-field"><label for="eqStatus">Situação *</label><select class="form-control" id="eqStatus" required><option>Em uso</option><option>Em manutenção</option><option>Baixado</option></select></div><div class="form-field"><label for="eqBrand">Fabricante do equipamento</label><input class="form-control" id="eqBrand" placeholder="Ex.: Dell, Lenovo, Samsung" maxlength="80"></div><div class="form-field"><label for="eqModel">Modelo do equipamento</label><input class="form-control" id="eqModel" placeholder="Ex.: Latitude 5440" maxlength="100"></div><div class="form-field"><label for="eqSerial">Número de série</label><input class="form-control" id="eqSerial" placeholder="Opcional" maxlength="100"></div><div class="form-field"><label for="eqDate">Data de aquisição</label><input class="form-control" id="eqDate" type="date"></div></div><div class="equipment-step" data-equipment-step="1"><div class="section-caption">Processador</div><div class="form-field"><label for="cpuMaker">Fabricante *</label><select class="form-control" id="cpuMaker" required><option value="">Selecione o fabricante</option></select></div><div class="form-field" id="cpuMakerOtherWrap" style="display:none"><label for="cpuMakerOther">Fabricante do processador *</label><input class="form-control" id="cpuMakerOther" placeholder="Informe o fabricante" maxlength="80"></div><div class="form-field"><label for="cpuFamily">Família *</label><select class="form-control" id="cpuFamily" required disabled><option value="">Selecione primeiro o fabricante</option></select></div><div class="form-field" id="cpuFamilyOtherWrap" style="display:none"><label for="cpuFamilyOther">Família do processador *</label><input class="form-control" id="cpuFamilyOther" placeholder="Informe a família" maxlength="80"></div><div class="form-field"><label for="cpuModel">Modelo *</label><select class="form-control" id="cpuModel" required disabled><option value="">Selecione primeiro a família</option></select></div><div class="form-field" id="cpuModelOtherWrap" style="display:none"><label for="cpuModelOther">Modelo do processador *</label><input class="form-control" id="cpuModelOther" placeholder="Informe o modelo" maxlength="100"></div></div><div class="equipment-step" data-equipment-step="2"><div class="section-caption">Memória e armazenamento</div><div class="form-field"><label for="eqRam">Memória RAM *</label><select class="form-control" id="eqRam" required><option value="">Selecione</option><option>1 GB</option><option>2 GB</option><option>4 GB</option><option>8 GB</option><option>16 GB</option><option>32 GB</option><option>Acima de 32 GB</option></select></div><div class="form-field"><label for="eqStorageType">Tipo de armazenamento *</label><select class="form-control" id="eqStorageType" required><option value="">Selecione</option><option>HD</option><option>SSD</option><option>SSD NVMe</option><option>eMMC</option></select></div><div class="form-field"><label for="eqCapacity">Capacidade *</label><select class="form-control" id="eqCapacity" required><option value="">Selecione</option><option>120 GB ou 128 GB</option><option>240 GB ou 256 GB</option><option>480 GB ou 512 GB</option><option>Acima de 512 GB</option></select></div><div class="form-field"><label for="eqNotes">Observações</label><input class="form-control" id="eqNotes" placeholder="Informações adicionais (opcional)" maxlength="240"></div></div></div></div><div class="modal-foot"><button type="button" class="btn" data-close="equipmentModal">Cancelar</button><div class="equipment-step-nav"><button type="button" class="btn" id="equipmentPrev">Anterior</button><button type="button" class="btn btn-primary" id="equipmentNext">Próximo</button><button type="submit" class="btn btn-primary" id="equipmentSave">Salvar equipamento</button></div><button type="submit" class="btn btn-primary" id="equipmentSaveDesktop">Salvar equipamento</button></div></form></div>
+<div class="overlay" id="unitModal" role="dialog" aria-modal="true" aria-labelledby="unitModalTitle"><form class="modal" id="unitForm" style="width:min(580px,100%)"><div class="modal-head"><h2 id="unitModalTitle">Código DETIC da unidade</h2><button type="button" class="btn" data-close="unitModal">Fechar</button></div><div class="modal-body"><p class="shared-units-note">As unidades vêm das Tabelas Compartilhadas. Esta configuração não altera o nome nem o código oficial da unidade.</p><div class="form-field"><label for="unitName">Unidade compartilhada</label><select id="unitName" class="form-control" required></select></div><div class="form-field"><label for="unitCode">Código DETIC (3 dígitos)</label><input id="unitCode" class="form-control" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" required></div></div><div class="modal-foot"><button type="submit" class="btn btn-primary">Salvar código DETIC</button></div></form></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="label-preview-overlay" id="labelPreviewOverlay" role="dialog" aria-modal="true" aria-labelledby="labelPreviewTitle" aria-hidden="true">
+  <div class="label-preview-dialog">
+    <header class="label-preview-header">
+      <div><h2 id="labelPreviewTitle">Pré-visualização das etiquetas</h2><p id="labelPreviewSummary">Etiquetas prontas para revisão</p></div>
+      <button class="label-preview-close" id="closeLabelPreview" type="button" aria-label="Fechar pré-visualização">×</button>
+    </header>
+    <div class="label-preview-scroll" id="labelPreviewMount" tabindex="0" aria-label="Pré-visualização das páginas A4"></div>
+    <footer class="label-preview-footer">
+      <span>A4 paisagem · margens de 1 cm · 5 etiquetas por linha · 5 × 3 cm</span>
+      <div><button class="btn" id="cancelLabelPreview" type="button">Voltar</button><button class="btn btn-primary" id="confirmLabelPrint" type="button">Imprimir agora</button></div>
+    </footer>
+  </div>
+</div>
+<script src="./conferencia.js"></script>
+<script src="./catalogo.js"></script>
+<script type="module">
+import { requestPortal, applyPermissions, showFailure } from './portal-bridge.js';
+/*
+ * qrcode-generator 2.0.4 — https://github.com/kazuhikoarase/qrcode-generator
+ * Copyright (c) 2009 Kazuhiko Arase. Licensed under the MIT License.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript UTF8 Support (optional)
+//
+// Copyright (c) 2011 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+!function(qrcode) {
+
+  //---------------------------------------------------------------------
+  // overwrite qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+}(qrcode);
+
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const types=['Desktop','Notebook','Tablet','Impressora'];
+const CPU_OTHER='__other__';
+let cpuOptions = Object.create(null);
+const state = { units: [], equipment: [], labels: [], checks: [], catalog: [], pendingModels: [] };
+let committed;
+let toastTimer;
+let selectedLabelEquipment=new Set();
+let selectedLabelStock=new Set();
+let lastCreatedLabelBatch=null;
+let publicUrl = location.origin;
+let saving = false;
+
+async function requestJson(path, method = 'GET', body) {
+  return requestPortal(path,method,body);
+}
+
+function acceptState(data) {
+  committed = structuredClone(data);
+  Object.assign(state, data);
+  cpuOptions = catalog.selection();
+}
+
+async function save({ restore = null, check = null, catalogAction = null } = {}) {
+  if (saving || !committed) return false;
+  saving = true;
+  const controls = document.querySelectorAll('.app, #equipmentModal, #unitModal, #labelPreviewOverlay');
+  controls.forEach(element => { element.inert = true });
+  try {
+    const { revision, units, equipment, labels } = state;
+    const data = catalogAction
+      ? await requestJson('/api/catalog', 'POST', { ...catalogAction, revision })
+      : check
+        ? await requestJson('/api/checks', 'POST', { ...check, revision })
+        : await requestJson('/api/inventory', 'PUT', restore
+          ? { ...restore, revision, restore: true }
+          : { revision, units, equipment, labels });
+    acceptState(data);
+    return true;
+  } catch (error) {
+    Object.assign(state, structuredClone(committed));
+    cpuOptions = catalog.selection();
+    renderAll();
+    notify(error instanceof TypeError ? 'Falha na conexão. Atualize a página antes de tentar novamente.' : error.message);
+    return false;
+  } finally {
+    saving = false;
+    controls.forEach(element => { element.inert = false });
+  }
+}
+function uid(){return crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fillCpuSelect(select,placeholder,values,allowOther=false){select.replaceChildren(new Option(placeholder,''));values.forEach(value=>select.add(new Option(value,value)));if(allowOther)select.add(new Option('Outro / informar manualmente',CPU_OTHER))}
+function showCpuField(id,visible){$('#'+id).style.display=visible?'grid':'none'}
+function handleCpuModelChange(){const maker=$('#cpuMaker').value,family=$('#cpuFamily').value,model=$('#cpuModel').value;const custom=maker===CPU_OTHER||family===CPU_OTHER||model===CPU_OTHER;showCpuField('cpuModelOtherWrap',custom);$('#cpuModelOther').required=Boolean(maker&&custom);if(model!==CPU_OTHER&&!custom)$('#cpuModelOther').value=''}
+function isIntelMobileCpuModel(model){return /\d(?:HX|HK|HQ|U|H|P|Y|V)$/i.test(model)||/G[1-7]$/i.test(model)||['Celeron N4020','Celeron N4500','Celeron N5100','Pentium Silver N6000','Pentium Gold 7505'].includes(model)}
+function cpuModelsForDeviceType(maker,family) {
+  const models = cpuOptions[maker]?.[family] || [];
+  const deviceType = $('#eqType').value;
+  const mobile = maker === 'Intel' ? isIntelMobileCpuModel : model => /(?:HS|HX|U|H)$/i.test(model);
+  if (!['Intel', 'AMD'].includes(maker) || !['Desktop', 'Notebook', 'Tablet'].includes(deviceType)) return models;
+  const preferred = model => mobile(model) === (deviceType !== 'Desktop');
+  return [...models.filter(preferred), ...models.filter(model => !preferred(model))];
+}
+function cpuFamiliesForDeviceType(maker){return Object.keys(cpuOptions[maker] || {})}
+function handleCpuFamilyChange(resetModel=true){if(resetModel)$('#cpuModelOther').value='';const maker=$('#cpuMaker').value,family=$('#cpuFamily').value,models=cpuModelsForDeviceType(maker,family),hasModels=models.length>0;fillCpuSelect($('#cpuModel'),'Selecione o modelo',models,hasModels);$('#cpuModel').disabled=!hasModels;$('#cpuModel').required=hasModels;const customFamily=maker===CPU_OTHER||family===CPU_OTHER;showCpuField('cpuFamilyOtherWrap',customFamily);$('#cpuFamilyOther').required=Boolean(maker&&customFamily);if(!customFamily)$('#cpuFamilyOther').value='';handleCpuModelChange()}
+function handleCpuMakerChange(resetChildren=true){if(resetChildren){$('#cpuFamilyOther').value='';$('#cpuModelOther').value=''}const maker=$('#cpuMaker').value,known=Boolean(cpuOptions[maker]),families=cpuFamiliesForDeviceType(maker);fillCpuSelect($('#cpuFamily'),'Selecione a família',families,known);$('#cpuFamily').disabled=!known;$('#cpuFamily').required=known;showCpuField('cpuMakerOtherWrap',maker===CPU_OTHER);$('#cpuMakerOther').required=maker===CPU_OTHER;if(maker!==CPU_OTHER)$('#cpuMakerOther').value='';handleCpuFamilyChange(resetChildren)}
+function resetCpuFields(){fillCpuSelect($('#cpuMaker'),'Selecione o fabricante',Object.keys(cpuOptions),true);$('#cpuMaker').value='';$('#cpuMakerOther').value='';$('#cpuFamilyOther').value='';$('#cpuModelOther').value='';handleCpuMakerChange(true)}
+function cpuFieldValue(selectId,otherId,manualParent=false){const value=$('#'+selectId).value;return manualParent||value===CPU_OTHER?$('#'+otherId).value.trim():value}
+function setCpuValues(maker, family, model) {
+  resetCpuFields();
+  if (!maker && !family && !model) return;
+  const equivalent = (choices, value) => choices.find(choice => catalog.normalize(choice) === catalog.normalize(value));
+  const listedMaker = equivalent(Object.keys(cpuOptions), maker);
+  $('#cpuMaker').value = listedMaker || CPU_OTHER;
+  handleCpuMakerChange(false);
+  if (!listedMaker) $('#cpuMakerOther').value = maker;
+  const listedFamily = equivalent(cpuFamiliesForDeviceType(listedMaker), family);
+  if (listedMaker) {
+    $('#cpuFamily').value = listedFamily || CPU_OTHER;
+    handleCpuFamilyChange(false);
+  }
+  if (!listedFamily) $('#cpuFamilyOther').value = family;
+  const listedModel = equivalent(cpuModelsForDeviceType(listedMaker, listedFamily), model);
+  if (listedFamily) $('#cpuModel').value = listedModel || CPU_OTHER;
+  handleCpuModelChange();
+  if (!listedModel) $('#cpuModelOther').value = model;
+  // Backups antigos podem conter especificações parciais.
+  if (!maker) $('#cpuMakerOther').required = false;
+  if (!family) $('#cpuFamilyOther').required = false;
+  if (!model) $('#cpuModelOther').required = false;
+}
+function notify(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+function unitName(id){return state.units.find(x=>x.id===id)?.name||'Sem unidade'}
+function statusClass(s){return s==='Em uso'?'tag-ok':s==='Em manutenção'?'tag-maint':'tag-retired'}
+function statusTag(s){return `<span class="tag ${statusClass(s)}">${esc(s||'Em uso')}</span>`}
+function equipmentCell(e){return `<div class="asset-name">${esc(e.type)} · ${esc([e.brand,e.model].filter(Boolean).join(' ')||'Equipamento')}</div><div class="asset-sub">DETIC: ${esc(e.tag||'—')} · Patrimônio: ${esc(e.patrimony||'—')}</div>`}
+function optionList(selected){return '<option value="">Todas as unidades</option>'+state.units.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(u=>`<option value="${esc(u.id)}" ${u.id===selected?'selected':''}>${esc(u.name)}</option>`).join('')}
+function refreshUnitSelects(){const filter=$('#equipmentUnitFilter').value,report=$('#reportUnitFilter').value,labelUnit=$('#labelUnitFilter').value;$('#equipmentUnitFilter').innerHTML=optionList(filter);$('#reportUnitFilter').innerHTML=optionList(report);$('#eqUnit').innerHTML='<option value="">Selecione uma unidade</option>'+state.units.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('');$('#labelUnitFilter').innerHTML='<option value="">Selecione uma unidade</option>'+state.units.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(u=>`<option value="${esc(u.id)}" ${u.id===labelUnit?'selected':''}>${esc(u.code||'')} · ${esc(u.name)}</option>`).join('')}
+function emptyBlock(title,text){return `<div class="empty"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b>${esc(title)}</b><span>${esc(text)}</span></div>`}
+function inventoryTable(items,includeActions=true,report=false){if(!items.length)return emptyBlock('Nenhum equipamento encontrado',report?'Ajuste os filtros ou cadastre um equipamento.':'Adicione o primeiro equipamento para iniciar o inventário.');return `<div class="table-wrap"><table class="${report?'report-table':''}"><thead><tr><th>Equipamento</th><th>Unidade</th><th>Processador</th><th>RAM</th><th>Armazenamento</th><th>Situação</th>${includeActions?'<th>Ações</th>':''}</tr></thead><tbody>${items.map(e=>`<tr><td>${equipmentCell(e)}</td><td>${esc(unitName(e.unitId))}</td><td>${esc([e.cpuMaker,e.cpuFamily,e.cpuModel].filter(Boolean).join(' · ')||'—')}</td><td>${esc(e.ram||'—')}</td><td>${esc([e.storageType,e.capacity].filter(Boolean).join(' · ')||'—')}</td><td>${statusTag(e.status)}</td>${includeActions?`<td><div class="action-buttons"><button class="icon-btn" data-edit="${esc(e.id)}" title="Editar equipamento" aria-label="Editar equipamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></svg></button><button class="icon-btn" data-delete="${esc(e.id)}" title="Excluir equipamento" aria-label="Excluir equipamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg></button></div></td>`:''}</tr>`).join('')}</tbody></table></div>`}
+function renderDashboard(){const es=state.equipment;$('#statTotal').textContent=es.length;$('#statDesktop').textContent=es.filter(e=>e.type==='Desktop').length;$('#statNotebook').textContent=es.filter(e=>e.type==='Notebook').length;$('#statTablet').textContent=es.filter(e=>e.type==='Tablet').length;$('#statActive').textContent=es.filter(e=>e.status==='Em uso').length;$('#statMaintenance').textContent=es.filter(e=>e.status==='Em manutenção').length;$('#statUnits').textContent=new Set(es.filter(e=>e.unitId).map(e=>e.unitId)).size;$('#statUnassigned').textContent=es.filter(e=>!e.unitId).length;const max=Math.max(1,...types.map(t=>es.filter(e=>e.type===t).length));$('#typeChart').innerHTML=types.map(t=>{const n=es.filter(e=>e.type===t).length;return `<div class="type-row"><span class="type-name">${t}</span><div class="bar-track"><div class="bar-fill" style="width:${n?Math.max(4,n/max*100):0}%"></div></div><span class="type-number">${n}</span></div>`}).join('');$('#recentTable').innerHTML=inventoryTable(es.slice().sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,5),true)}
+function renderEquipment(){const q=$('#equipmentSearch').value.trim().toLocaleLowerCase('pt-BR'),u=$('#equipmentUnitFilter').value;const all=state.equipment.slice().sort((a,b)=>(a.tag||'').localeCompare(b.tag||'','pt-BR'));const rows=all.filter(e=>(!u||e.unitId===u)&&(!q||[e.tag,e.patrimony,e.type,e.brand,e.model,e.serial,e.cpuMaker,e.cpuFamily,e.cpuModel,unitName(e.unitId)].join(' ').toLocaleLowerCase('pt-BR').includes(q)));$('#equipmentCountText').textContent=`${rows.length} de ${all.length} equipamento${all.length===1?'':'s'}`;$('#equipmentTable').innerHTML=inventoryTable(rows,true)}
+function renderUnits(){const root=$('#unitsGrid');root.innerHTML=state.units.map(u=>`<article class="unit-card"><h3>${esc(u.name)}</h3><p>${state.equipment.filter(e=>e.unitId===u.id).length} equipamento(s)</p><p>Código oficial: ${esc(u.officialCode||'—')} · DETIC: <strong>${esc(u.code||'Não configurado')}</strong></p><button class="btn btn-sm" data-configure-unit="${esc(u.id)}">Configurar código DETIC</button></article>`).join('')||emptyBlock('Nenhuma unidade autorizada','Solicite a configuração de perfil e alcance no portal.');}
+function getReportRows(){const u=$('#reportUnitFilter').value,t=$('#reportTypeFilter').value,s=$('#reportStatusFilter').value;return state.equipment.filter(e=>(!u||e.unitId===u)&&(!t||e.type===t)&&(!s||e.status===s)).sort((a,b)=>unitName(a.unitId).localeCompare(unitName(b.unitId),'pt-BR')||(a.tag||'').localeCompare(b.tag||'','pt-BR'))}
+function renderReport(){const rows=getReportRows();$('#reportCountText').textContent=`${rows.length} equipamento${rows.length===1?'':'s'} no resultado`;$('#reportTable').innerHTML=inventoryTable(rows,false,true);const filterText=[`Unidade: ${$('#reportUnitFilter').selectedOptions[0]?.textContent||'Todas'}`,`Tipo: ${$('#reportTypeFilter').value||'Todos'}`,`Situação: ${$('#reportStatusFilter').value||'Todas'}`].join(' · ');$('#printReportMeta').textContent=`Emitido em ${new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date())} · ${rows.length} equipamento(s) · ${filterText}`}
+const reportHeaders=['Tipo','Etiqueta DETIC','Etiqueta Patrimônio','Unidade','Situação','Fabricante do equipamento','Modelo do equipamento','Número de série','Data de aquisição','Fabricante do processador','Família do processador','Modelo do processador','Memória RAM','Tipo de armazenamento','Capacidade','Observações'];
+function reportMatrix(rows){return [reportHeaders,...rows.map(e=>[e.type,e.tag,e.patrimony,unitName(e.unitId),e.status,e.brand,e.model,e.serial,e.date,e.cpuMaker,e.cpuFamily,e.cpuModel,e.ram,e.storageType,e.capacity,e.notes])].map(row=>row.map(v=>String(v??'')))}
+function xmlEscape(value){return String(value??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&apos;')}
+function excelColumn(n){let out='';for(n++;n;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out}
+function buildXlsxBytes(matrix){const encoder=new TextEncoder();const xmlRows=matrix.map((row,ri)=>`<row r="${ri+1}">${row.map((v,ci)=>`<c r="${excelColumn(ci)}${ri+1}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(v)}</t></is></c>`).join('')}</row>`).join('');const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${excelColumn(matrix[0].length-1)}${matrix.length}"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><sheetData>${xmlRows}</sheetData><pageMargins left="0.25" right="0.25" top="0.5" bottom="0.5" header="0.2" footer="0.2"/></worksheet>`;const files=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Relatório" sheetId="1" r:id="rId1"/></sheets></workbook>'],['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],['xl/worksheets/sheet1.xml',sheet]];const crcTable=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);crcTable[n]=c>>>0}const crc32=bytes=>{let c=0xFFFFFFFF;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};const chunks=[];let offset=0;const central=[];for(const [name,text] of files){const nameBytes=encoder.encode(name),data=encoder.encode(text),crc=crc32(data),local=new Uint8Array(30),ld=new DataView(local.buffer);ld.setUint32(0,0x04034B50,true);ld.setUint16(4,20,true);ld.setUint16(6,0x0800,true);ld.setUint16(8,0,true);ld.setUint32(14,crc,true);ld.setUint32(18,data.length,true);ld.setUint32(22,data.length,true);ld.setUint16(26,nameBytes.length,true);ld.setUint16(28,0,true);chunks.push(local,nameBytes,data);const cd=new Uint8Array(46),dd=new DataView(cd.buffer);dd.setUint32(0,0x02014B50,true);dd.setUint16(4,20,true);dd.setUint16(6,20,true);dd.setUint16(8,0x0800,true);dd.setUint16(10,0,true);dd.setUint32(16,crc,true);dd.setUint32(20,data.length,true);dd.setUint32(24,data.length,true);dd.setUint16(28,nameBytes.length,true);dd.setUint16(30,0,true);dd.setUint16(32,0,true);dd.setUint16(34,0,true);dd.setUint16(36,0,true);dd.setUint32(38,0,true);dd.setUint32(42,offset,true);central.push(cd,nameBytes);offset+=local.length+nameBytes.length+data.length}const centralSize=central.reduce((n,b)=>n+b.length,0),end=new Uint8Array(22),ed=new DataView(end.buffer);ed.setUint32(0,0x06054B50,true);ed.setUint16(8,files.length,true);ed.setUint16(10,files.length,true);ed.setUint32(12,centralSize,true);ed.setUint32(16,offset,true);const all=[...chunks,...central,end],total=all.reduce((n,b)=>n+b.length,0),result=new Uint8Array(total);let cursor=0;for(const part of all){result.set(part,cursor);cursor+=part.length}return result}
+function downloadXlsx(rows){const bytes=buildXlsxBytes(reportMatrix(rows));const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download='relatorio-equipamentos-'+new Date().toISOString().slice(0,10)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function getEquipmentLabel(equipmentId,unitCode,year){return state.labels.find(l=>l.equipmentId===equipmentId&&String(l.unitCode)===String(unitCode)&&String(l.year)===String(year))||null}
+function formatSemedNumber(unitCode,year,sequence){return `SEMED - ${String(unitCode).padStart(3,'0')} - ${String(year)} - ${String(sequence).padStart(6,'0')}`}
+function buildLabelQrText(label) {
+  const target = new URL('/modules/tecnoinventario/', publicUrl);
+  target.searchParams.set('etiqueta', label.number);
+  return target.href;
+}
+function renderLabelList(){const unitId=$('#labelUnitFilter').value,year=String($('#labelYear').value||'');const root=$('#labelEquipmentList');if(!unitId){$('#labelCountText').textContent='Selecione uma unidade para ver os equipamentos';root.innerHTML=emptyBlock('Escolha uma unidade','Os equipamentos cadastrados podem receber números de etiquetas e QR codes com os respetivos dados.');return}const unit=state.units.find(u=>u.id===unitId);if(!unit){$('#labelCountText').textContent='Unidade não encontrada';root.innerHTML=emptyBlock('Unidade indisponível','Atualize a lista de unidades.');return}const items=state.equipment.filter(e=>e.unitId===unitId).slice().sort((a,b)=>(a.tag||'').localeCompare(b.tag||'','pt-BR'));$('#labelCountText').textContent=`${items.length} equipamento${items.length===1?'':'s'} · Unidade ${unit.code||'—'} · ${year||'ano não informado'}`;if(!items.length){root.innerHTML=emptyBlock('Sem equipamentos cadastrados','Pode criar etiquetas em stock sem selecionar equipamentos.');return}root.innerHTML=`<div class="label-equipment-list">${items.map(e=>{const label=getEquipmentLabel(e.id,unit.code,year);const title=[e.type,[e.brand,e.model].filter(Boolean).join(' ')].filter(Boolean).join(' · ');return `<label class="label-equipment-row"><input class="label-check" type="checkbox" data-label-equipment="${esc(e.id)}" ${selectedLabelEquipment.has(e.id)?'checked':''} aria-label="Selecionar ${esc(e.tag||e.type)} para etiqueta"><span><span class="label-eq-main">${esc(title||'Equipamento')}</span><span class="label-eq-sub">DETIC: ${esc(e.tag||'—')} · Patrimônio: ${esc(e.patrimony||'—')} · ${esc(unit.name)}</span></span><span class="label-number-wrap"><span class="label-eq-sub">Numeração ${label?'':'(ainda não atribuída)'}</span><span class="label-number-chip">${label?esc(label.number):'—'}</span></span><span class="label-eq-sub">${esc([e.cpuMaker,e.cpuFamily,e.cpuModel].filter(Boolean).join(' · ')||'Processador não informado')} · ${esc(e.ram||'RAM —')} · ${esc([e.storageType,e.capacity].filter(Boolean).join(' · ')||'Armazenamento —')}</span></label>`}).join('')}</div>`}
+function renderLabelStockList(){const unitId=$('#labelUnitFilter').value,year=String($('#labelYear').value||''),unit=state.units.find(u=>u.id===unitId),root=$('#labelStockList');if(!unit){$('#labelStockCount').textContent='Selecione unidade, ano e crie um lote';root.innerHTML=emptyBlock('Sem unidade selecionada','Escolha uma unidade para criar ou consultar etiquetas numeradas.');return}const available=state.labels.filter(l=>!l.equipmentId&&String(l.unitCode)===String(unit.code)&&String(l.year)===year).sort((a,b)=>(Number(a.sequence)||0)-(Number(b.sequence)||0));const selected=available.filter(l=>selectedLabelStock.has(l.id)).length;$('#labelStockCount').textContent=`${available.length} etiqueta${available.length===1?'':'s'} em stock · ${selected} selecionada${selected===1?'':'s'} · Unidade ${unit.code} · ${year}`;if(!available.length){root.innerHTML=emptyBlock('Não há etiquetas em stock','Informe a quantidade acima e crie um lote, mesmo sem equipamentos cadastrados.');return}root.innerHTML=`<div class="label-equipment-list">${available.map(l=>`<label class="label-equipment-row label-stock-row"><input class="label-check" type="checkbox" data-label-stock="${esc(l.id)}" ${selectedLabelStock.has(l.id)?'checked':''} aria-label="Selecionar etiqueta ${esc(l.number)}"><span><span class="label-eq-main">${esc(l.number)}</span><span class="label-eq-sub">${esc(unit.name)} · Código ${esc(unit.code)} · Ano ${esc(l.year)}</span></span><span class="label-eq-sub">Em stock · sem equipamento associado</span></label>`).join('')}</div>`}
+function renderLabels(){renderLabelStockList();renderLabelList()}
+async function generateLabelBatch(){const unitId=$('#labelUnitFilter').value,unit=state.units.find(u=>u.id===unitId),year=String($('#labelYear').value||'').trim(),quantity=Number($('#labelQuantity').value);if(!unit){notify('Selecione uma unidade antes de criar o lote.');return null}if(!/^\d{4}$/.test(year)){notify('Informe o ano com quatro algarismos.');$('#labelYear').focus();return null}if(!Number.isInteger(quantity)||quantity<1||quantity>1000){notify('Informe uma quantidade entre 1 e 1000 etiquetas.');$('#labelQuantity').focus();return null}const samePeriod=state.labels.filter(l=>String(l.unitCode)===String(unit.code)&&String(l.year)===year);let sequence=Math.max(0,...samePeriod.map(l=>Number(l.sequence)||0));const batchId=uid(),batch=[];for(let i=0;i<quantity;i++){sequence++;batch.push({id:uid(),batchId,unitCode:String(unit.code||'').padStart(3,'0'),year,sequence,number:formatSemedNumber(unit.code,year,sequence),equipmentId:null,createdAt:new Date().toISOString()})}state.labels.push(...batch);if(!await save())return null;lastCreatedLabelBatch={batchId,unitCode:String(unit.code),year,quantity};selectedLabelEquipment.clear();selectedLabelStock.clear();batch.forEach(l=>selectedLabelStock.add(l.id));$('#selectAllStockLabels').textContent='Limpar seleção';renderLabels();notify(`Lote criado: ${quantity} etiqueta${quantity===1?'':'s'}, de ${state.labels.find(l=>l.id===batch[0].id)?.number} a ${state.labels.find(l=>l.id===batch.at(-1).id)?.number}.`);return state.labels.filter(l=>l.batchId===batchId)}
+async function generateSelectedLabels(){const unitId=$('#labelUnitFilter').value,unit=state.units.find(u=>u.id===unitId),year=String($('#labelYear').value||'').trim();if(!unit){notify('Selecione a unidade antes de atribuir etiquetas.');return}if(!/^\d{4}$/.test(year)){notify('Informe o ano com quatro algarismos.');$('#labelYear').focus();return}if(!selectedLabelEquipment.size){notify('Selecione equipamentos cadastrados ou crie um lote de etiquetas em branco.');return}const selected=state.equipment.filter(e=>selectedLabelEquipment.has(e.id)&&e.unitId===unit.id);if(!selected.length){notify('Não há equipamentos selecionados nesta unidade.');return}const samePeriod=state.labels.filter(l=>String(l.unitCode)===String(unit.code)&&String(l.year)===year);let sequence=Math.max(0,...samePeriod.map(l=>Number(l.sequence)||0));let changed=0;for(const e of selected){if(getEquipmentLabel(e.id,unit.code,year))continue;let label=state.labels.find(l=>!l.equipmentId&&String(l.unitCode)===String(unit.code)&&String(l.year)===year);if(label){label.equipmentId=e.id;selectedLabelStock.delete(label.id)}else{sequence++;label={id:uid(),unitCode:String(unit.code||'').padStart(3,'0'),year,sequence,number:formatSemedNumber(unit.code,year,sequence),equipmentId:e.id,createdAt:new Date().toISOString()};state.labels.push(label)}changed++}if(changed){if(!await save())return;renderLabels();notify(`${changed} etiqueta${changed===1?'':'s'} associada${changed===1?'':'s'} a equipamento${changed===1?'':'s'}. Pode imprimir o QR com os dados cadastrados.`)}else notify('Os equipamentos selecionados já têm etiquetas para esta unidade e ano.')}
+function selectAllLabelEquipment(){const boxes=$$('#labelEquipmentList [data-label-equipment]');if(!boxes.length){notify('Selecione uma unidade com equipamentos.');return}const allSelected=boxes.every(box=>selectedLabelEquipment.has(box.dataset.labelEquipment));boxes.forEach(box=>allSelected?selectedLabelEquipment.delete(box.dataset.labelEquipment):selectedLabelEquipment.add(box.dataset.labelEquipment));renderLabelList();$('#selectAllLabels').textContent=allSelected?'Selecionar todos':'Limpar seleção'}
+function selectAllStockLabels(){const boxes=$$('#labelStockList [data-label-stock]');if(!boxes.length){notify('Não existem etiquetas em stock para selecionar.');return}const allSelected=boxes.every(box=>selectedLabelStock.has(box.dataset.labelStock));boxes.forEach(box=>allSelected?selectedLabelStock.delete(box.dataset.labelStock):selectedLabelStock.add(box.dataset.labelStock));renderLabelStockList();$('#selectAllStockLabels').textContent=allSelected?'Selecionar disponíveis':'Limpar seleção'}
+function labelPrintCard(e,label,unit){const detail=e?[`<strong>${esc([e.type,[e.brand,e.model].filter(Boolean).join(' ')].filter(Boolean).join(' · ')||'Equipamento')}</strong>`,`<span>DETIC: ${esc(e.tag||'—')}</span>`,`<span>Patrimônio: ${esc(e.patrimony||'—')}</span>`,`<span>${esc(unit.name)}</span>`].join(''):[`<strong>Etiqueta de identificação</strong>`,`<span>${esc(unit.name)}</span>`,`<span>Unidade ${esc(unit.code)}</span>`,`<span>QR com número da etiqueta</span>`].join('');const qr=qrcode(0,'M');qr.addData(buildLabelQrText(label),'Byte');qr.make();return `<article class="label-print-card"><div class="label-print-number">${esc(label.number)}</div><div class="label-print-body"><div class="label-print-qr">${qr.createSvgTag({cellSize:1,margin:4,scalable:true})}</div><div class="label-print-info">${detail}</div></div></article>`}
+async function printRequestedLabels(){const unitId=$('#labelUnitFilter').value,unit=state.units.find(u=>u.id===unitId),year=String($('#labelYear').value||'').trim(),quantity=Number($('#labelQuantity').value);if(!unit){notify('Selecione uma unidade antes de imprimir.');return}if(!/^\d{4}$/.test(year)){notify('Informe o ano com quatro algarismos.');$('#labelYear').focus();return}if(!Number.isInteger(quantity)||quantity<1||quantity>1000){notify('Informe uma quantidade entre 1 e 1000 etiquetas.');$('#labelQuantity').focus();return}if(selectedLabelStock.size||selectedLabelEquipment.size){printSelectedLabels();return}let batch=null;if(lastCreatedLabelBatch&&lastCreatedLabelBatch.unitCode===String(unit.code)&&lastCreatedLabelBatch.year===year&&lastCreatedLabelBatch.quantity===quantity){const ids=new Set(state.labels.filter(l=>l.batchId===lastCreatedLabelBatch.batchId&&!l.equipmentId).map(l=>l.id));if(ids.size===quantity)batch=state.labels.filter(l=>ids.has(l.id))}if(!batch)batch=await generateLabelBatch();if(!batch)return;selectedLabelEquipment.clear();selectedLabelStock.clear();batch.filter(l=>!l.equipmentId).forEach(l=>selectedLabelStock.add(l.id));$('#selectAllStockLabels').textContent='Limpar seleção';renderLabelStockList();printSelectedLabels()}
+const labelPrintArea=$('#labelPrintArea');const labelPrintHomeMarker=document.createComment('label-print-area-home');labelPrintArea.parentNode.insertBefore(labelPrintHomeMarker,labelPrintArea);
+function closeLabelPreview(returnFocus=true){const overlay=$('#labelPreviewOverlay');if(labelPrintHomeMarker.parentNode)labelPrintHomeMarker.parentNode.insertBefore(labelPrintArea,labelPrintHomeMarker.nextSibling);labelPrintArea.setAttribute('aria-hidden','true');overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('label-preview-open');if(returnFocus)$('#printLabels').focus({preventScroll:true})}
+function confirmLabelPrint(){closeLabelPreview(false);document.body.classList.add('printing-labels');try{window.print()}catch(error){document.body.classList.remove('printing-labels');console.error(error);notify('Não foi possível abrir a janela de impressão.')}}
+function printSelectedLabels(){const unitId=$('#labelUnitFilter').value,unit=state.units.find(u=>u.id===unitId),year=String($('#labelYear').value||'');if(!unit){notify('Selecione a unidade das etiquetas.');return}if(!/^\d{4}$/.test(year)){notify('Informe o ano com quatro algarismos.');return}const stock=state.labels.filter(l=>selectedLabelStock.has(l.id)&&!l.equipmentId&&String(l.unitCode)===String(unit.code)&&String(l.year)===year).map(label=>({equipment:null,label}));const assigned=state.equipment.filter(e=>selectedLabelEquipment.has(e.id)&&e.unitId===unit.id).map(e=>({equipment:e,label:getEquipmentLabel(e.id,unit.code,year)})).filter(x=>x.label);const selected=[...stock,...assigned].sort((a,b)=>(Number(a.label.sequence)||0)-(Number(b.label.sequence)||0));if(!selected.length){notify('Selecione etiquetas em stock ou equipamentos já numerados para pré-visualizar.');return}try{const cards=selected.map(({equipment,label})=>labelPrintCard(equipment,label,unit));const pages=[];for(let i=0;i<cards.length;i+=30){const pageCards=cards.slice(i,i+30).join('');pages.push(`<section class="label-preview-page" aria-label="Página ${pages.length+1}"><div class="label-preview-grid">${pageCards}</div></section>`)}labelPrintArea.innerHTML=pages.join('');labelPrintArea.setAttribute('aria-hidden','false');$('#labelPreviewSummary').textContent=`${selected.length} etiqueta${selected.length===1?'':'s'} · ${unit.name} · ${year} · ${pages.length} página${pages.length===1?'':'s'}`;$('#labelPreviewMount').appendChild(labelPrintArea);const overlay=$('#labelPreviewOverlay');overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('label-preview-open');$('#closeLabelPreview').focus()}catch(error){console.error(error);notify('Não foi possível gerar a pré-visualização dos QR codes. Verifique os dados e tente novamente.')}}
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing-labels'));
+function renderAll(){refreshUnitSelects();renderDashboard();renderEquipment();renderUnits();renderReport();renderLabels();conference.renderReport();catalog.render();applyPermissions(state.permissions)}
+function openModal(id){const modal=$('#'+id);if(!modal)return;modal.classList.add('open');setTimeout(()=>modal.querySelector('input:not([type=hidden]),select')?.focus(),40)}
+function closeModal(id){$('#'+id)?.classList.remove('open')}
+function switchView(name){if(name==='catalog'&&!state.canManageCatalog)return;$$('.page-view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$$('.nav [data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));const labels={dashboard:'Dashboard',equipment:'Equipamentos',units:'Unidades',report:'Relatórios',labels:'Etiquetas',check:'Conferência',catalog:'Catálogo'};$('#crumbLabel').textContent=labels[name]||name;$('#sidebar').classList.remove('open');if(name==='equipment')renderEquipment();if(name==='report')renderReport();if(name==='labels')renderLabels();if(name==='report')conference.renderReport();window.scrollTo({top:0,behavior:'smooth'})}
+let equipmentStepIndex=0;
+const equipmentNotesField=$('#eqNotes').closest('.form-field');const equipmentNotesHome=document.createComment('equipment-notes-home');equipmentNotesField.parentNode.insertBefore(equipmentNotesHome,equipmentNotesField);
+function compactEquipmentForm(){return window.matchMedia('(max-width: 760px), (max-height: 620px)').matches}
+function setEquipmentStep(index){const steps=$$('#equipmentForm .equipment-step'),visible=steps.filter(step=>!step.hidden).map(step=>Number(step.dataset.equipmentStep)),position=Math.max(0,Math.min(visible.length-1,visible.indexOf(index)<0?0:visible.indexOf(index)));equipmentStepIndex=visible[position]??0;steps.forEach(step=>step.classList.toggle('active',Number(step.dataset.equipmentStep)===equipmentStepIndex));const indicators=$$('#equipmentForm .step-indicator').filter(item=>!item.hidden);indicators.forEach(item=>{const step=Number(item.dataset.stepIndicator);item.classList.toggle('active',step===equipmentStepIndex);item.classList.toggle('done',visible.indexOf(step)<position);if(step===equipmentStepIndex)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')});const compact=compactEquipmentForm(),last=visible.length-1;$('#equipmentPrev').hidden=!compact||position===0;$('#equipmentNext').hidden=!compact||position===last;$('#equipmentSave').hidden=!compact||position!==last;$('#equipmentSaveDesktop').hidden=compact}
+function validateEquipmentStep(index){const step=$$('[data-equipment-step]')[index];if(!step||step.hidden)return true;for(const field of step.querySelectorAll('input,select,textarea')){if(field.disabled||!field.required)continue;if(!field.checkValidity()){setEquipmentStep(index);field.reportValidity();return false}}return true}
+$('#equipmentPrev').addEventListener('click',()=>setEquipmentStep(equipmentStepIndex-1));
+$('#equipmentNext').addEventListener('click',()=>{if(validateEquipmentStep(equipmentStepIndex))setEquipmentStep(equipmentStepIndex+1)});
+window.addEventListener('resize',()=>setEquipmentStep(equipmentStepIndex));
+function refreshCpuOptionsForDeviceType() {
+  const model = $('#cpuModel');
+  const selected = model.value;
+  const options = cpuModelsForDeviceType($('#cpuMaker').value, $('#cpuFamily').value);
+  if (!options.length) return;
+  fillCpuSelect(model, 'Selecione o modelo', options, true);
+  model.value = selected;
+}
+function updateEquipmentTypeFields(){const isPrinter=$('#eqType').value==='Impressora',form=$('#equipmentForm'),wasPrinter=form.classList.contains('printer-mode'),hardware=$$('#cpuMaker,#cpuMakerOther,#cpuFamily,#cpuFamilyOther,#cpuModel,#cpuModelOther,#eqRam,#eqStorageType,#eqCapacity');form.classList.toggle('printer-mode',isPrinter);if(isPrinter){resetCpuFields();hardware.forEach(field=>field.disabled=true)}else if(wasPrinter){hardware.forEach(field=>field.disabled=false);resetCpuFields()}$$('[data-equipment-step="1"],[data-equipment-step="2"]').forEach(step=>step.hidden=isPrinter);$$('[data-step-indicator="1"],[data-step-indicator="2"]').forEach(step=>step.hidden=isPrinter);$('#printerSpecsNotice').hidden=!isPrinter;if(isPrinter){$('#eqRam').value='';$('#eqStorageType').value='';$('#eqCapacity').value='';$('#equipmentForm [data-equipment-step="0"]').append(equipmentNotesField);equipmentStepIndex=0}else if(equipmentNotesHome.parentNode){equipmentNotesHome.parentNode.insertBefore(equipmentNotesField,equipmentNotesHome.nextSibling)}setEquipmentStep(isPrinter?0:equipmentStepIndex)}
+function openNewEquipment(){if(!state.permissions?.create){notify('Cadastro não autorizado.');return}if(!state.units.length){notify('Cadastre ao menos uma unidade antes de incluir equipamentos.');switchView('units');openUnitConfig();return}$('#equipmentForm').reset();resetCpuFields();$('#equipmentId').value='';$('#equipmentModalTitle').textContent='Novo equipamento';$('#eqStatus').value='Em uso';updateEquipmentTypeFields();setEquipmentStep(0);openModal('equipmentModal')}
+function editEquipment(id){const e=state.equipment.find(x=>x.id===id);if(!e)return;$('#equipmentForm').reset();resetCpuFields();updateEquipmentTypeFields();$('#equipmentId').value=e.id;$('#equipmentModalTitle').textContent='Editar equipamento';$('#eqType').value=e.type||'';$('#eqTag').value=e.tag||'';$('#eqPatrimony').value=e.patrimony||'';$('#eqUnit').value=e.unitId||'';$('#eqStatus').value=e.status||'Em uso';$('#eqBrand').value=e.brand||'';$('#eqModel').value=e.model||'';$('#eqSerial').value=e.serial||'';$('#eqDate').value=e.date||'';if(e.type!=='Impressora'){setCpuValues(e.cpuMaker||'',e.cpuFamily||'',e.cpuModel||'');$('#eqRam').value=e.ram||'';$('#eqStorageType').value=e.storageType||'';$('#eqCapacity').value=e.capacity||''}$('#eqNotes').value=e.notes||'';updateEquipmentTypeFields();setEquipmentStep(0);openModal('equipmentModal')}
+function prepareAutomaticDeticLabel(record){const unit=state.units.find(u=>u.id===record.unitId);if(!unit)return null;const unitCode=String(unit.code||'').padStart(3,'0'),year=String(new Date().getFullYear()),numberOf=label=>label.number||formatSemedNumber(label.unitCode,label.year,label.sequence),normal=value=>String(value||'').trim().toLocaleLowerCase('pt-BR');const alreadyLinked=state.labels.find(label=>label.equipmentId===record.id&&String(label.unitCode).padStart(3,'0')===unitCode&&String(label.year)===year);if(alreadyLinked)return{label:alreadyLinked,existing:true};const usedEquipmentNumbers=new Set(state.equipment.filter(e=>e.id!==record.id).map(e=>normal(e.tag)).filter(Boolean));const stock=state.labels.filter(label=>!label.equipmentId&&String(label.unitCode).padStart(3,'0')===unitCode&&String(label.year)===year).sort((a,b)=>(Number(a.sequence)||0)-(Number(b.sequence)||0)).find(label=>!usedEquipmentNumbers.has(normal(numberOf(label))));if(stock)return{label:stock,fromStock:true};const period=state.labels.filter(label=>String(label.unitCode).padStart(3,'0')===unitCode&&String(label.year)===year);let sequence=Math.max(0,...period.map(label=>Number(label.sequence)||0));const usedNumbers=new Set([...state.labels.map(numberOf),...state.equipment.filter(e=>e.id!==record.id).map(e=>e.tag||'')].map(normal));let number='';do{sequence++;number=formatSemedNumber(unitCode,year,sequence)}while(usedNumbers.has(normal(number)));return{label:{id:uid(),unitCode,year,sequence,number,equipmentId:record.id,createdAt:new Date().toISOString()},created:true}}
+$('#equipmentForm').addEventListener('submit',async ev=>{ev.preventDefault();for(let step=0;step<3;step++)if(!validateEquipmentStep(step))return;const id=$('#equipmentId').value,isPrinter=$('#eqType').value==='Impressora';const record={id:id||uid(),type:$('#eqType').value,tag:$('#eqTag').value.trim(),patrimony:$('#eqPatrimony').value.trim(),unitId:$('#eqUnit').value,status:$('#eqStatus').value,brand:$('#eqBrand').value.trim(),model:$('#eqModel').value.trim(),serial:$('#eqSerial').value,date:$('#eqDate').value,cpuMaker:isPrinter?'':cpuFieldValue('cpuMaker','cpuMakerOther'),cpuFamily:isPrinter?'':cpuFieldValue('cpuFamily','cpuFamilyOther',$('#cpuMaker').value===CPU_OTHER),cpuModel:isPrinter?'':cpuFieldValue('cpuModel','cpuModelOther',$('#cpuMaker').value===CPU_OTHER||$('#cpuFamily').value===CPU_OTHER),ram:isPrinter?'':$('#eqRam').value,storageType:isPrinter?'':$('#eqStorageType').value,capacity:isPrinter?'':$('#eqCapacity').value,notes:$('#eqNotes').value.trim(),createdAt:id?(state.equipment.find(e=>e.id===id)?.createdAt||new Date().toISOString()):new Date().toISOString()};if(record.tag){const normalizedTag=record.tag.toLocaleLowerCase('pt-BR');if(state.equipment.some(e=>e.id!==id&&String(e.tag||'').trim().toLocaleLowerCase('pt-BR')===normalizedTag)){notify('Já existe um equipamento com essa Etiqueta DETIC.');setEquipmentStep(0);$('#eqTag').focus();return}if(state.labels.some(label=>label.equipmentId!==id&&String(label.number||formatSemedNumber(label.unitCode,label.year,label.sequence)).trim().toLocaleLowerCase('pt-BR')===normalizedTag)){notify('Essa Etiqueta DETIC já está reservada ou associada no criador de etiquetas. Informe outra etiqueta.');setEquipmentStep(0);$('#eqTag').focus();return}}let automaticLabel=null,automaticTag=false;if(!record.tag){automaticLabel=prepareAutomaticDeticLabel(record);if(!automaticLabel){notify('Selecione uma unidade válida para gerar a Etiqueta DETIC.');setEquipmentStep(0);$('#eqUnit').focus();return}record.tag=automaticLabel.label.number||formatSemedNumber(automaticLabel.label.unitCode,automaticLabel.label.year,automaticLabel.label.sequence);automaticTag=true}if(state.equipment.some(e=>e.id!==id&&record.patrimony&&e.patrimony&&e.patrimony.toLocaleLowerCase('pt-BR')===record.patrimony.toLocaleLowerCase('pt-BR'))){notify('Já existe um equipamento com essa Etiqueta Patrimônio.');setEquipmentStep(0);$('#eqPatrimony').focus();return}const existingIndex=id?state.equipment.findIndex(e=>e.id===id):-1;if(id){if(existingIndex>=0)state.equipment[existingIndex]=record}else state.equipment.push(record);if(automaticLabel?.created)state.labels.push(automaticLabel.label);else if(automaticLabel?.fromStock)automaticLabel.label.equipmentId=record.id;if(!await save())return;closeModal('equipmentModal');renderAll();notify(automaticTag?`Etiqueta DETIC ${record.tag} vinculada à unidade e reservada no criador de etiquetas. ${id?'Equipamento atualizado.':'Equipamento cadastrado.'}`:(id?'Equipamento atualizado.':'Equipamento cadastrado.'))});
+$('#eqType').addEventListener('change',()=>{updateEquipmentTypeFields();if($('#eqType').value!=='Impressora')refreshCpuOptionsForDeviceType()});
+$('#cpuMaker').addEventListener('change',()=>handleCpuMakerChange(true));
+$('#cpuFamily').addEventListener('change',()=>handleCpuFamilyChange(true));
+$('#cpuModel').addEventListener('change',handleCpuModelChange);
+$('#unitForm').addEventListener('submit',async ev=>{ev.preventDefault();const unit=state.units.find(u=>u.id===$('#unitName').value),code=$('#unitCode').value.trim();if(!unit||!/^\d{3}$/.test(code)){notify('Selecione a unidade e um código DETIC de três dígitos.');return}unit.code=code;if(!await save())return;closeModal('unitModal');renderAll();notify('Código DETIC atualizado. Cadastro oficial preservado.')});
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+function openUnitConfig(id=''){if(!state.permissions?.admin)return;$('#unitForm').reset();$('#unitName').replaceChildren(new Option('Selecione a unidade',''),...state.units.filter(u=>u.active).map(u=>new Option(u.name,u.id)));$('#unitName').value=id;$('#unitCode').value=state.units.find(u=>u.id===id)?.code||'';openModal('unitModal')}
+$$('[data-action="new-equipment"]').forEach(b=>b.addEventListener('click',openNewEquipment));$$('[data-action="new-unit"]').forEach(b=>b.addEventListener('click',()=>openUnitConfig()));document.addEventListener('click',ev=>{const button=ev.target.closest('[data-configure-unit]');if(button)openUnitConfig(button.dataset.configureUnit)});$('#unitName').addEventListener('change',()=>{$('#unitCode').value=state.units.find(u=>u.id===$('#unitName').value)?.code||''});
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));$$('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.overlay.open').forEach(x=>closeModal(x.id))});
+$('#equipmentSearch').addEventListener('input',renderEquipment);$('#equipmentUnitFilter').addEventListener('change',renderEquipment);['reportUnitFilter','reportTypeFilter','reportStatusFilter'].forEach(id=>$('#'+id).addEventListener('change',renderReport));
+document.addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]');if(edit){editEquipment(edit.dataset.edit);return}const del=e.target.closest('[data-delete]');if(del){const item=state.equipment.find(x=>x.id===del.dataset.delete);if(item&&confirm(`Excluir o equipamento ${item.tag}? Esta ação não pode ser desfeita.`)){state.equipment=state.equipment.filter(x=>x.id!==item.id);if(!await save())return;renderAll();notify('Equipamento excluído.')}return}const du=e.target.closest('[data-delete-unit]');if(du){const u=state.units.find(x=>x.id===du.dataset.deleteUnit);if(!u)return;if(state.equipment.some(x=>x.unitId===u.id)){notify('Transfira ou exclua os equipamentos vinculados antes de remover esta unidade.');return}if(confirm(`Excluir a unidade "${u.name}"?`)){state.units=state.units.filter(x=>x.id!==u.id);if(!await save())return;renderAll();notify('Unidade removida.')}}});
+function csvEscape(value){let s=String(value??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+$('#exportCsv').addEventListener('click',()=>{const rows=getReportRows();if(!rows.length){notify('Não há equipamentos para exportar com os filtros atuais.');return}const csv='\ufeff'+reportMatrix(rows).map(r=>r.map(csvEscape).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='relatorio-equipamentos-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Relatório CSV exportado.')});
+$('#exportExcel').addEventListener('click',()=>{const rows=getReportRows();if(!rows.length){notify('Não há equipamentos para exportar com os filtros atuais.');return}downloadXlsx(rows);notify('Relatório Excel exportado.')});
+$('#printReport').addEventListener('click',()=>window.print());
+$('#backupExport').addEventListener('click',()=>{const payload={app:'TecnoInventário - Secretaria de Educação',version:3,exportedAt:new Date().toISOString(),units:state.units,equipment:state.equipment,labels:state.labels,checks:state.checks,...(state.canManageCatalog?{catalog:state.catalog}:{})};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='backup-inventario-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Cópia de segurança exportada.')});
+$('#backupImport').addEventListener('click',()=>$('#importFile').click());
+$('#importFile').addEventListener('change', async ev => {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+    if (!Array.isArray(data?.units) || !Array.isArray(data?.equipment)) throw new Error();
+    if (!confirm('Restaurar ' + data.units.length + ' unidade(s) e ' + data.equipment.length +
+      ' equipamento(s)? Isso substituirá os cadastros e as conferências do servidor para todos os usuários.')) return;
+    const restored = { units: data.units, equipment: data.equipment, labels: data.labels ?? [], checks: data.checks ?? [] };
+    if (data.catalog !== undefined) restored.catalog = data.catalog;
+    if (await save({ restore: restored })) {
+      selectedLabelEquipment.clear();
+      selectedLabelStock.clear();
+      lastCreatedLabelBatch = null;
+      renderAll();
+      notify('Backup JSON restaurado no servidor.');
+    }
+  } catch {
+    notify('Selecione um backup JSON válido do TecnoInventário.');
+  } finally {
+    ev.target.value = '';
+  }
+});
+$('#labelUnitFilter').addEventListener('change',()=>{selectedLabelEquipment.clear();selectedLabelStock.clear();$('#selectAllLabels').textContent='Selecionar todos';$('#selectAllStockLabels').textContent='Selecionar disponíveis';renderLabels()});$('#labelYear').addEventListener('change',()=>{selectedLabelEquipment.clear();selectedLabelStock.clear();$('#selectAllLabels').textContent='Selecionar todos';$('#selectAllStockLabels').textContent='Selecionar disponíveis';renderLabels()});$('#createLabelBatch').addEventListener('click',generateLabelBatch);$('#labelQuantity').addEventListener('input',()=>{selectedLabelEquipment.clear();selectedLabelStock.clear();lastCreatedLabelBatch=null;$('#selectAllLabels').textContent='Selecionar todos';$('#selectAllStockLabels').textContent='Selecionar disponíveis';renderLabels()});$('#generateLabels').addEventListener('click',generateSelectedLabels);$('#selectAllLabels').addEventListener('click',selectAllLabelEquipment);$('#selectAllStockLabels').addEventListener('click',selectAllStockLabels);$('#printLabels').addEventListener('click',printRequestedLabels);$('#confirmLabelPrint').addEventListener('click',confirmLabelPrint);$('#cancelLabelPreview').addEventListener('click',()=>closeLabelPreview());$('#closeLabelPreview').addEventListener('click',()=>closeLabelPreview());$('#labelPreviewOverlay').addEventListener('click',event=>{if(event.target.id==='labelPreviewOverlay')closeLabelPreview()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#labelPreviewOverlay').classList.contains('open'))closeLabelPreview()});document.addEventListener('change',e=>{const stockBox=e.target.closest('[data-label-stock]');if(stockBox){if(stockBox.checked)selectedLabelStock.add(stockBox.dataset.labelStock);else selectedLabelStock.delete(stockBox.dataset.labelStock);const visibleStock=$$('#labelStockList [data-label-stock]');$('#selectAllStockLabels').textContent=visibleStock.length&&visibleStock.every(x=>selectedLabelStock.has(x.dataset.labelStock))?'Limpar seleção':'Selecionar disponíveis';return}const box=e.target.closest('[data-label-equipment]');if(!box)return;if(box.checked)selectedLabelEquipment.add(box.dataset.labelEquipment);else selectedLabelEquipment.delete(box.dataset.labelEquipment);const visible=$$('#labelEquipmentList [data-label-equipment]');$('#selectAllLabels').textContent=visible.length&&visible.every(x=>selectedLabelEquipment.has(x.dataset.labelEquipment))?'Limpar seleção':'Selecionar todos'});
+$('#mobileMenu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+$('#todayLabel').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium'}).format(new Date());
+$('#labelYear').value=String(new Date().getFullYear());
+resetCpuFields();
+setEquipmentStep(0);
+const conference = setupConference({ state, save, notify, esc, csvEscape });
+const catalog = setupCatalog({ state, save, notify, esc, renderAll, requestJson });
+new MutationObserver(()=>applyPermissions(state.permissions)).observe(document.body,{childList:true,subtree:true});
+$('.app').inert = true;
+requestJson('/api/inventory').then(data => {
+  publicUrl = data.publicUrl || location.origin;
+  acceptState(data);
+  renderAll();
+  $('.app').inert = false;
+  const scanned = new URLSearchParams(location.search).get('etiqueta');
+  if (scanned) {
+    switchView('check');
+    conference.find(scanned);
+  }
+}).catch(showFailure);
+
+})();
+</script>
+</body>
+</html>

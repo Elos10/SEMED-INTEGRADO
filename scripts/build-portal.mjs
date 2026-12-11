@@ -38,6 +38,7 @@ await Promise.all([
   cp(path.join(root, "modules", "logo-educacao-uberaba.png"), path.join(output, "modules", "logo-educacao-uberaba.png")),
   cp(path.join(root, "modules", "monitor"), path.join(output, "modules", "monitor"), { recursive: true }),
   cp(path.join(root, "modules", "inteligencia"), path.join(output, "modules", "inteligencia"), { recursive: true }),
+  cp(path.join(root, "modules", "tecnoinventario"), path.join(output, "modules", "tecnoinventario"), { recursive: true }),
 ]);
 
 const moduleFiles = await readdir(path.join(root, "modules"), { withFileTypes: true });

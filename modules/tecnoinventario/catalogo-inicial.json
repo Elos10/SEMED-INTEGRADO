@@ -1,0 +1,1064 @@
+[
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-10100",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-10110U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-1115G4",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-12100",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-1215U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-13100",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-1315U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i3",
+    "model": "Core i3-14100",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-8250U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-10210U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-10400",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-11400",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-1235U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-12400",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-12500H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-1335U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-13400",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i5",
+    "model": "Core i5-14400",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-8550U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-10510U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-10700",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-1165G7",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-11700",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-1255U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-12700",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-1355U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-13700",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i7",
+    "model": "Core i7-14700",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i9",
+    "model": "Core i9-10900K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i9",
+    "model": "Core i9-11900K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i9",
+    "model": "Core i9-12900K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i9",
+    "model": "Core i9-13900K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core i9",
+    "model": "Core i9-14900K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 125U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 125H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 135H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 225H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 225",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 225F",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 225T",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 235",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 235T",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 245",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 245T",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 245K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 245KF",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 250K Plus",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 5",
+    "model": "Core Ultra 5 250KF Plus",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 155U",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 155H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 165H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 255H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 260K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 265",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 265F",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 265T",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 265K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 265KF",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 7",
+    "model": "Core Ultra 7 270K Plus",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 9",
+    "model": "Core Ultra 9 185H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 9",
+    "model": "Core Ultra 9 285H",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 9",
+    "model": "Core Ultra 9 285",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 9",
+    "model": "Core Ultra 9 285T",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Core Ultra 9",
+    "model": "Core Ultra 9 285K",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Celeron",
+    "model": "Celeron N4020",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Celeron",
+    "model": "Celeron N4500",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Celeron",
+    "model": "Celeron N5100",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Celeron",
+    "model": "Celeron N5095",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Pentium",
+    "model": "Pentium Silver N6000",
+    "active": true
+  },
+  {
+    "maker": "Intel",
+    "family": "Pentium",
+    "model": "Pentium Gold 7505",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 3",
+    "model": "Ryzen 3 3200G",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 3",
+    "model": "Ryzen 3 4100",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 3",
+    "model": "Ryzen 3 5300U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 3",
+    "model": "Ryzen 3 7320U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 3600",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 4500U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 5500U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 5600G",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 5600U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 5600X",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 7530U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 7600",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 8640U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 5",
+    "model": "Ryzen 5 PRO 8500GE",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 3700X",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 5700U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 5700X",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 5800H",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 7730U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 7840U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 7",
+    "model": "Ryzen 7 7700",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 9",
+    "model": "Ryzen 9 5900X",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 9",
+    "model": "Ryzen 9 5900HX",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 9",
+    "model": "Ryzen 9 7900",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 9",
+    "model": "Ryzen 9 7900X",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Ryzen 9",
+    "model": "Ryzen 9 7940HS",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Athlon",
+    "model": "Athlon 3000G",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Athlon",
+    "model": "Athlon Silver 3050U",
+    "active": true
+  },
+  {
+    "maker": "AMD",
+    "family": "Athlon",
+    "model": "Athlon Gold 3150U",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M1",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M1 Pro",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M1 Max",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M1 Ultra",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M2",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M2 Pro",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M2 Max",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M2 Ultra",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M3",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M3 Pro",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M3 Max",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M3 Ultra",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M4",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M4 Pro",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple M Series",
+    "model": "M4 Max",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A12 Bionic",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A13 Bionic",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A14 Bionic",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A15 Bionic",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A16 Bionic",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A17 Pro",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A18",
+    "active": true
+  },
+  {
+    "maker": "Apple",
+    "family": "Apple A Series",
+    "model": "A18 Pro",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon X",
+    "model": "Snapdragon X Plus X1P-42-100",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon X",
+    "model": "Snapdragon X Plus X1P-64-100",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon X",
+    "model": "Snapdragon X Elite X1E-78-100",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon X",
+    "model": "Snapdragon X Elite X1E-80-100",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon X",
+    "model": "Snapdragon X Elite X1E-84-100",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 8",
+    "model": "Snapdragon 8cx Gen 3",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 8",
+    "model": "Snapdragon 8 Gen 1",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 8",
+    "model": "Snapdragon 8 Gen 2",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 8",
+    "model": "Snapdragon 8 Gen 3",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 7",
+    "model": "Snapdragon 7c Gen 2",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 7",
+    "model": "Snapdragon 7c+ Gen 3",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 7",
+    "model": "Snapdragon 7 Gen 1",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 7",
+    "model": "Snapdragon 7 Gen 3",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 6",
+    "model": "Snapdragon 6 Gen 1",
+    "active": true
+  },
+  {
+    "maker": "Qualcomm",
+    "family": "Snapdragon 6",
+    "model": "Snapdragon 6 Gen 3",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 700",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 800",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 900",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 1080",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 6100+",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 7050",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 8000",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 8100",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 8200",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 8300",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 9000",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 9200",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Dimensity",
+    "model": "Dimensity 9300",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Helio",
+    "model": "Helio P22",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Helio",
+    "model": "Helio P35",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Helio",
+    "model": "Helio G80",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Helio",
+    "model": "Helio G85",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Helio",
+    "model": "Helio G99",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Kompanio",
+    "model": "Kompanio 500",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Kompanio",
+    "model": "Kompanio 520",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Kompanio",
+    "model": "Kompanio 528",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Kompanio",
+    "model": "Kompanio 800",
+    "active": true
+  },
+  {
+    "maker": "MediaTek",
+    "family": "Kompanio",
+    "model": "Kompanio 900T",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 850",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 9611",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 980",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 1080",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 1280",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 1380",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 1480",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 2100",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 2200",
+    "active": true
+  },
+  {
+    "maker": "Samsung",
+    "family": "Exynos",
+    "model": "Exynos 2400",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T310",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T606",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T610",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T616",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T618",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T700",
+    "active": true
+  },
+  {
+    "maker": "Unisoc",
+    "family": "Tiger",
+    "model": "Tiger T820",
+    "active": true
+  }
+]

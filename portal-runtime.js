@@ -16,6 +16,7 @@ export const MODULE_ROUTES = Object.freeze({
   monitor: "/modules/monitor/",
   comunicacao: "/comunicacao/",
   inteligencia: "/modules/inteligencia/",
+  tecnoinventario: "/modules/tecnoinventario/",
 });
 
 const routeEntries = Object.entries(MODULE_ROUTES);
