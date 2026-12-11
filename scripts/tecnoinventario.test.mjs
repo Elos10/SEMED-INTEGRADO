@@ -60,3 +60,11 @@ test('portal card is inside systems grid and production build includes module',a
  assert.equal((grid.match(/class="system-card"/g)||[]).length,6);assert.match(grid,/data-system-code="tecnoinventario"/);
  const build=await readFile('scripts/build-portal.mjs','utf8');assert.match(build,/"modules", "tecnoinventario"/);
 });
+test('portal user manager and server accept identical inventory roles before account writes',async()=>{
+ const ui=await readFile('portal-admin.js','utf8');
+ const edge=await readFile('supabase/functions/manage-semed-user/index.ts','utf8');
+ const extract=source=>source.match(/tecnoinventario: (\[[^\n]+\])/)[1];
+ assert.equal(extract(ui),extract(edge));
+ assert.match(edge,/auth\.getUser\(token\)/);assert.match(edge,/String\(user.email \|\| ""\)\.toLowerCase\(\) !== DETIC_EMAIL/);
+ assert.ok(edge.indexOf('TecnoInventário: informe a unidade autorizada.')<edge.indexOf('admin.auth.admin.updateUserById'));
+});

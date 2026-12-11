@@ -19,6 +19,7 @@ const INSTITUTIONAL_STRUCTURE: Record<string, readonly string[]> = {
 const USER_AREAS = Object.keys(INSTITUTIONAL_STRUCTURE);
 const JOB_TITLES = ["Secretário(a)", "Secretário(a) Adjunto(a)", "Assessor(a)", "Diretor(a) de Diretoria", "Chefe de Departamento", "Chefe de Seção", "Diretor(a) de Unidade", "Vice-Diretor(a) de Unidade", "Coordenador(a) Pedagógico(a)", "Administrativo"];
 const MODULE_ROLES: Record<string, readonly string[]> = {
+  tecnoinventario: ["ADMINISTRADOR", "OPERADOR DE UNIDADE", "CONSULTA"],
   avaliacoes: ["ADMINISTRADOR", "GESTOR DA REDE", "GESTOR DE UNIDADE", "PROFESSOR", "OPERADOR", "CONSULTA"],
   monitor: ["administrador", "gabinete", "assessoria", "diretoria", "departamento", "secao", "servidor"],
   comunicacao: ["administrador", "gestor", "emissor", "destinatario", "auditoria", "publicador"],
@@ -128,6 +129,10 @@ Deno.serve(async (req) => {
       const configured = configuredValue && typeof configuredValue === "object" ? configuredValue as Record<string, any> : {};
       const scope = configured.scope && typeof configured.scope === "object" ? configured.scope : {};
       const scopeMode = String(scope.mode || "ALL");
+      if (moduleCode === "tecnoinventario" && configured.can_view) {
+        if (!["ALL", "UNIT", "READ_ONLY"].includes(scopeMode)) throw new Error("TecnoInventário: selecione alcance global, por unidade ou consulta por unidade.");
+        if (scopeMode !== "ALL" && !String(scope.value || "").trim()) throw new Error("TecnoInventário: informe a unidade autorizada.");
+      }
       if (!SCOPE_MODES.has(scopeMode)) throw new Error(`Alcance inválido para o sistema ${moduleCode}.`);
       if (configured.can_view && SCOPES_REQUIRING_REFERENCE.has(scopeMode) && !String(scope.value || "").trim()) throw new Error(`Informe a referência do alcance para o sistema ${moduleCode}.`);
       const elevated = ["can_create", "can_edit", "can_delete", "can_approve", "can_admin", "can_assign", "can_export", "can_view_sensitive"].some((key) => configured[key] === true);
