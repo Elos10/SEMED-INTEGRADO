@@ -47,6 +47,7 @@ test('technical CSV parsing works in browser without Buffer and duplicate models
 test('production module has no local/demo backend and QR routes to authenticated module',async()=>{
  const html=await readFile('modules/tecnoinventario/index.html','utf8');
  assert.match(html,/<div class="app" inert>/);assert.doesNotMatch(html,/preview-notice|preview-data|fetch\(path|\/preview-identity/);
+ assert.match(html,/<base href="\/modules\/tecnoinventario\/">/,'relative assets must survive Vercel trailingSlash:false');
  assert.match(html,/new URL\('\/modules\/tecnoinventario\//);
  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*?;\s*/m,'');
  new vm.Script(script);
