@@ -10,7 +10,7 @@ const base=()=>({revision:1,units:[{...unit}],equipment:[],labels:[],checks:[],c
 test('inventory translator preserves shared school IDs and refuses local school creation, rename or removal',()=>{
  const b=base();
  for(const units of [[],[{...unit,name:'Outra grafia'}],[{...unit,id:'new'}]]) assert.throws(()=>inventoryOperations(b,{...b,units}),/Tabelas Compartilhadas/);
- assert.deepEqual(inventoryOperations(b,{...b,units:[{...unit,code:'456'}]}),[{kind:'unit_code',unitId:unit.id,code:'456'}]);
+ assert.throws(()=>inventoryOperations(b,{...b,units:[{...unit,code:'456'}]}),/Tabelas Compartilhadas/);
 });
 test('label proposals omit client sequence, number and actor; automatic tags are server assigned',()=>{
  const b=base(); const equipment={id:'eq1',unitId:unit.id,tag:'FORGED'};
@@ -22,7 +22,7 @@ test('existing labels cannot be reassigned and unconfigured units cannot emit',(
  const b=base();b.labels=[{id:'label1',equipmentId:'old'}];
  assert.throws(()=>inventoryOperations(b,{...b,labels:[{id:'label1',equipmentId:'new'}]}),/reassociada/);
  const empty=base();empty.units[0].code='';
- assert.throws(()=>inventoryOperations(empty,{...empty,labels:[{id:'x',unitId:unit.id,year:'2026'}]}),/código DETIC/);
+ assert.throws(()=>inventoryOperations(empty,{...empty,labels:[{id:'x',unitId:unit.id,year:'2026'}]}),/código compartilhado/);
 });
 test('equipment deletion archives one row instead of replacing the server database',()=>{
  const b=base();b.equipment=[{id:'eq1',unitId:unit.id}];

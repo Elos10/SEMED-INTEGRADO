@@ -31,5 +31,5 @@ export function applyPermissions(permissions){
   const rules={create:'[data-action="new-equipment"],#createLabelBatch,#generateLabels,#checkForm button[type="submit"]',edit:'[data-edit]',delete:'[data-delete]',export:'#backupExport,#exportCsv,#exportExcel,#exportDivergences,#printReport,#printLabels,#confirmLabelPrint',admin:'[data-action="new-unit"],[data-configure-unit]'};
   for(const [operation,selector] of Object.entries(rules)) document.querySelectorAll(selector).forEach(el=>{el.hidden=!permissions?.[operation];el.disabled=!permissions?.[operation];});
   // Whole-server restore and school deletion are not valid portal operations.
-  document.querySelectorAll('#backupImport,[data-delete-unit]').forEach(el=>el.hidden=true);
+  document.querySelectorAll('#backupImport,[data-delete-unit],[data-action="new-unit"],[data-configure-unit],#unitModal').forEach(el=>el.hidden=true);
 }

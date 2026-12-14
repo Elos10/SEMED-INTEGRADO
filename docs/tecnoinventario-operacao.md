@@ -22,13 +22,13 @@ Nenhum usuário foi automaticamente associado aos novos perfis. O perfil já exi
 
 As unidades são as mesmas de `avalia_educational_units`, mantidas pelo cadastro compartilhado do portal. Não é possível criar, renomear ou excluir escolas dentro do inventário.
 
-Na opção Unidades, a administração configura o **código DETIC de três dígitos** para emissão de etiquetas. Esse código é único e separado do código oficial da unidade. Ele não é gerado a partir da ordem da lista nem inferido de abreviações. Depois de emitir etiquetas, não pode ser alterado silenciosamente.
+O inventário utiliza o **código compartilhado de três dígitos** cadastrado pelo administrador em Tabelas Compartilhadas do portal. Não existe mais atribuição paralela pelo TecnoInventário. O código deve ter de `001` a `999`, não é gerado automaticamente e, após atribuído, não pode ser alterado nem reutilizado. Referências anteriores são preservadas como aliases; o UUID da unidade não muda.
 
 As sequências são reservadas transacionalmente no banco e protegidas por unicidade. O servidor ignora números, sequências, autor e data propostos pelo navegador. O QR abre a rota autenticada do módulo; não contém ficha completa pública. Uma conferência registra o observado e a divergência, sem transferir ou mudar a situação cadastrada automaticamente. Transferências exigem permissão de direcionamento nas duas unidades.
 
 ## Persistência e histórico
 
-Tabelas patrimoniais: `tecno_equipment`, `tecno_unit_settings`, `tecno_labels`, `tecno_checks`, `tecno_movements` e `tecno_catalog`. Chaves de unidade e usuário referenciam cadastros centrais. Alterações passam por RPCs com checagem de permissão e alcance; a API de tabelas não permite escrita direta. As leituras diretas também têm RLS.
+Tabelas patrimoniais: `tecno_equipment`, `tecno_labels`, `tecno_checks`, `tecno_movements` e `tecno_catalog`. `tecno_unit_settings` permanece apenas para compatibilidade histórica, sem atribuição de código por esse caminho. Chaves de unidade e usuário referenciam cadastros centrais. Alterações passam por RPCs com checagem de permissão e alcance; a API de tabelas não permite escrita direta. As leituras diretas também têm RLS.
 
 Exclusão de equipamento é arquivamento lógico e não apaga etiquetas, conferências ou histórico. As operações são auditadas em `semed_audit`, e alterações/transferências preservam antes/depois em `tecno_movements`.
 

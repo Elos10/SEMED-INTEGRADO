@@ -12,6 +12,8 @@ on conflict(user_id) do update set active=true,account_status='ACTIVE',must_chan
 insert into public.semed_user_profiles(user_id,profile_id)
 select 'fe000000-0000-4000-8000-000000000001'::uuid,id from public.semed_profiles where code='TECNO_ADMIN';
 insert into public.semed_user_profiles(user_id,profile_id)
+select 'fe000000-0000-4000-8000-000000000001'::uuid,id from public.semed_profiles where code='ADMIN_GERAL';
+insert into public.semed_user_profiles(user_id,profile_id)
 select 'fe000000-0000-4000-8000-000000000002'::uuid,id from public.semed_profiles where code='TECNO_UNIDADE';
 insert into public.semed_user_module_roles(user_id,module_id,role_code,scope)
 select 'fe000000-0000-4000-8000-000000000002',id,'OPERADOR DE UNIDADE',jsonb_build_object('mode','UNIT','value',(select id::text from tecno_test_ids where n=1)) from public.semed_modules where code='tecnoinventario';
@@ -31,7 +33,10 @@ select pg_temp.tecno_denied('select public.tecno_inventory()');
 reset role;
 select set_config('request.jwt.claims','{"sub":"fe000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
 set local role authenticated;
-select public.tecno_mutate(0,(select jsonb_agg(jsonb_build_object('kind','unit_code','unitId',id,'code',case n when 1 then '991' else '992' end)) from tecno_test_ids));
+select public.save_semed_shared_unit(u.id,u.organization_id,u.name,case t.n when 1 then '991' else '992' end,true,null) from public.avalia_educational_units u join tecno_test_ids t on t.id=u.id;
+reset role;
+update private.tecno_revision set revision=1;
+set local role authenticated;
 select public.tecno_mutate(1,(select jsonb_agg(jsonb_build_object('kind','equipment','id',case n when 1 then 'ee000000-0000-4000-8000-000000000001' else 'ee000000-0000-4000-8000-000000000002' end,'data',jsonb_build_object('unitId',id,'type','Desktop','status','Em uso','tag',''))) from tecno_test_ids));
 select public.tecno_mutate(2,jsonb_build_array(jsonb_build_object('kind','label','id','ed000000-0000-4000-8000-000000000001','unitId',(select id from tecno_test_ids where n=1),'year',2026,'number','CLIENT-FORGED','sequence',9999,'equipmentId','ee000000-0000-4000-8000-000000000001')));
 select pg_temp.tecno_assert((select number='SEMED - 991 - 2026 - 000001' from public.tecno_labels where id='ed000000-0000-4000-8000-000000000001'),'server allocates label');

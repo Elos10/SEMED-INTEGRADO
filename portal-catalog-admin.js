@@ -3,7 +3,7 @@ const CATALOGS = {
   DIRECTORATE: ["Diretorias", "Organização institucional"],
   SECTOR: ["Setores e departamentos", "Estrutura operacional"],
   JOB_TITLE: ["Cargos e funções", "Vínculos de usuários"],
-  EDUCATIONAL_UNIT: ["Unidades educacionais", "Avaliações, Comunicação e CREI/SAE"],
+  EDUCATIONAL_UNIT: ["Unidades educacionais", "Avaliações, Comunicação, CREI/SAE e TecnoInventário"],
 };
 const CATALOG_GROUPS = {
   ORGANIZATION: ["Estrutura organizacional", ["AREA", "DIRECTORATE", "SECTOR", "EDUCATIONAL_UNIT"]],
@@ -15,7 +15,7 @@ const CATALOG_USAGE = {
   DIRECTORATE: ["Portal e usuários", "Comunicação", "Monitoramento"],
   SECTOR: ["Comunicação Interna", "Monitoramento"],
   JOB_TITLE: ["Portal e usuários", "Permissões"],
-  EDUCATIONAL_UNIT: ["Gestão de Avaliações", "Comunicação", "CREI/SAE"],
+  EDUCATIONAL_UNIT: ["Gestão de Avaliações", "Comunicação", "CREI/SAE", "TecnoInventário"],
 };
 const FORM_CATALOGS = {
   DIRECTORATE: ["Área / Diretoria"],
@@ -23,13 +23,22 @@ const FORM_CATALOGS = {
   EDUCATIONAL_UNIT: ["Unidade educacional"],
   JOB_TITLE: ["Cargo / Função"],
 };
-const PORTAL_SYSTEMS = ["Portal e usuários", "Gestão de Avaliações", "Comunicação", "Comunicação Interna", "Monitoramento", "CREI/SAE", "Permissões"];
+const PORTAL_SYSTEMS = ["Portal e usuários", "Gestão de Avaliações", "Comunicação", "Comunicação Interna", "Monitoramento", "CREI/SAE", "TecnoInventário", "Permissões"];
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 const codeFromLabel = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/^_|_$/g, "");
 const PARENT_CATALOG = { DIRECTORATE: "DIRECTORATE", SECTOR: "DIRECTORATE", EDUCATIONAL_UNIT: "DIRECTORATE" };
 
+export const validSharedUnitCode = value => /^[0-9]{3}$/.test(String(value || "")) && value !== "000";
+export const sharedCodeLabel = (item,catalog=item.catalog) => catalog === "EDUCATIONAL_UNIT" && !validSharedUnitCode(item.code) ? "Código de 3 dígitos pendente" : item.code;
+export function sharedUnitCodePolicy(item, catalog, admin) {
+  const unit = catalog === "EDUCATIONAL_UNIT";
+  const assigned = unit && validSharedUnitCode(item?.code);
+  return { unit, assigned, value: unit ? (assigned ? item.code : "") : (item?.code || ""), readOnly: unit && (assigned || !admin), required: unit && (assigned || admin), legacy: unit && !assigned ? item?.code || "" : "" };
+}
+
 export function initSharedCatalogAdmin({ supabase, context }) {
   const access = (context.modules || []).find((item) => item.code === "cadastros")?.permissions;
+  const unitCodeAdmin = context.portal_admin === true || access?.admin === true;
   if (!access?.view) return;
   const userArea = document.querySelector(".portal-user");
   if (!userArea || userArea.querySelector("[data-catalog-admin]")) return;
@@ -132,7 +141,7 @@ export function initSharedCatalogAdmin({ supabase, context }) {
     const structural=legacyTableCodes.has(table.code);
     content().innerHTML=`<div class="catalog-toolbar"><button class="catalog-secondary" data-back-tables>← Todas as tabelas</button><input data-option-search type="search" placeholder="Pesquisar opção…" value="${esc(search)}"><div></div>${structural?'<button class="catalog-primary" data-manage-structure>Gerenciar estrutura</button>':access.create?'<button class="catalog-primary" data-new-option>Nova opção</button>':""}</div><section class="catalog-card"><small>${esc(categoryLabel(table.category))}</small><h3>${esc(table.name)}</h3><p>${esc(table.description||"")}</p><div class="catalog-use-grid">${uses.map((use)=>`<div class="catalog-use-item on">${esc(moduleLabel(use.module_code))}<br><small>Campo: ${esc(use.field_code)}</small></div>`).join("")||'<div class="catalog-use-item">Sem campo consumidor cadastrado.</div>'}</div></section>
       <p class="catalog-note">Código permanente para integrações; descrição oficial para formulários; descrição curta para tabelas e relatórios.</p>
-      <div class="catalog-table"><table><thead><tr><th>Opção padronizada</th><th>Descrição curta</th><th>Vínculo superior</th><th>Ordem</th><th>Situação</th><th>Ação</th></tr></thead><tbody>${rows.map((option)=>{const parent=sharedOptions.find((item)=>item.id===option.parent_option_id);return `<tr><td><strong>${esc(option.label)}</strong><br><small>${esc(option.code)}</small></td><td>${esc(option.short_label||"—")}</td><td>${esc(parent?.label||"—")}</td><td>${option.sort_order}</td><td><span class="catalog-status ${option.active?"":"inactive"}">${option.active?"Ativa":"Inativa"}</span></td><td>${access.edit?`<button class="catalog-secondary" data-edit-option="${option.id}">Editar</button>`:"Consulta"}</td></tr>`}).join("")||'<tr><td colspan="6" class="catalog-empty">Nenhuma opção cadastrada.</td></tr>'}</tbody></table></div>`;
+      <div class="catalog-table"><table><thead><tr><th>Opção padronizada</th><th>Descrição curta</th><th>Vínculo superior</th><th>Ordem</th><th>Situação</th><th>Ação</th></tr></thead><tbody>${rows.map((option)=>{const parent=sharedOptions.find((item)=>item.id===option.parent_option_id);return `<tr><td><strong>${esc(option.label)}</strong><br><small>${esc(sharedCodeLabel(option,table.code))}</small></td><td>${esc(option.short_label||"—")}</td><td>${esc(parent?.label||"—")}</td><td>${option.sort_order}</td><td><span class="catalog-status ${option.active?"":"inactive"}">${option.active?"Ativa":"Inativa"}</span></td><td>${access.edit?`<button class="catalog-secondary" data-edit-option="${option.id}">Editar</button>`:"Consulta"}</td></tr>`}).join("")||'<tr><td colspan="6" class="catalog-empty">Nenhuma opção cadastrada.</td></tr>'}</tbody></table></div>`;
     content().querySelector("[data-back-tables]").addEventListener("click",()=>{screen="TABLES";search="";renderSharedTables()});
     content().querySelector("[data-option-search]").addEventListener("input",(event)=>{search=event.target.value.trim().toLocaleLowerCase("pt-BR");renderSharedOptions();const input=content().querySelector("[data-option-search]");input.focus();input.setSelectionRange(input.value.length,input.value.length)});
     content().querySelector("[data-new-option]")?.addEventListener("click",()=>editSharedOption(null));
@@ -160,7 +169,7 @@ export function initSharedCatalogAdmin({ supabase, context }) {
     if(screen==="SHARED_OPTIONS")return renderSharedOptions();
     const consolidated=displayItems();
     const visible = consolidated.filter((item) => (category === "ALL" || item.group === category) && (situation === "ALL" || String(item.active) === situation) && (!search || `${item.label} ${item.code}`.toLocaleLowerCase("pt-BR").includes(search)));
-    const table=`<div class="catalog-table"><table><thead><tr><th>Cadastro</th><th>Tipo</th><th>Vínculo superior</th><th>Utilizado em</th><th>Situação</th><th>Ação</th></tr></thead><tbody>${visible.length?visible.map((item)=>{const usages=usagesFor(item);return `<tr><td><strong>${esc(item.label)}</strong><br><small>${esc(item.code)}</small></td><td>${esc(typeLabel(item))}</td><td>${esc(parentLabel(item))}</td><td><button class="catalog-usage" data-usage="${item.id}" title="Ver sistemas consumidores">${usages.length} ${usages.length===1?"sistema":"sistemas"}</button></td><td><span class="catalog-status ${item.active?"":"inactive"}">${item.active?"Ativo":"Inativo"}</span></td><td>${access.edit?`<button class="catalog-secondary" data-edit="${item.id}">Editar</button>`:"Consulta"}</td></tr>`}).join(""):'<tr><td colspan="6" class="catalog-empty">Nenhum cadastro corresponde aos filtros.</td></tr>'}</tbody></table></div>`;
+    const table=`<div class="catalog-table"><table><thead><tr><th>Cadastro</th><th>Tipo</th><th>Vínculo superior</th><th>Utilizado em</th><th>Situação</th><th>Ação</th></tr></thead><tbody>${visible.length?visible.map((item)=>{const usages=usagesFor(item);return `<tr><td><strong>${esc(item.label)}</strong><br><small>${esc(sharedCodeLabel(item))}</small></td><td>${esc(typeLabel(item))}</td><td>${esc(parentLabel(item))}</td><td><button class="catalog-usage" data-usage="${item.id}" title="Ver sistemas consumidores">${usages.length} ${usages.length===1?"sistema":"sistemas"}</button></td><td><span class="catalog-status ${item.active?"":"inactive"}">${item.active?"Ativo":"Inativo"}</span></td><td>${access.edit?`<button class="catalog-secondary" data-edit="${item.id}">Editar</button>`:"Consulta"}</td></tr>`}).join(""):'<tr><td colspan="6" class="catalog-empty">Nenhum cadastro corresponde aos filtros.</td></tr>'}</tbody></table></div>`;
     content().innerHTML = `<section class="catalog-stats"><button class="catalog-card ${category === "ALL" ? "active" : ""}" data-category="ALL"><small>Todos os cadastros mestres</small><strong>${consolidated.length}</strong></button>${Object.entries(CATALOG_GROUPS).map(([key,value]) => `<button class="catalog-card ${category === key ? "active" : ""}" data-category="${key}"><small>${esc(value[0])}</small><strong>${consolidated.filter((item)=>item.group===key).length}</strong></button>`).join("")}</section>
       <div class="catalog-toolbar"><input data-search type="search" placeholder="Pesquisar por nome ou código…" value="${esc(search)}"><select data-category-select><option value="ALL">Todos os conjuntos mestres</option>${Object.entries(CATALOG_GROUPS).map(([key,value])=>`<option value="${key}" ${category===key?"selected":""}>${esc(value[0])}</option>`).join("")}</select><select data-situation><option value="ALL">Ativos e inativos</option><option value="true" ${situation==="true"?"selected":""}>Somente ativos</option><option value="false" ${situation==="false"?"selected":""}>Somente inativos</option></select>${access.create?'<button class="catalog-primary" data-new>Novo cadastro</button>':""}</div>
       <nav class="catalog-view-switch" aria-label="Forma de visualização"><button class="catalog-secondary catalog-view ${viewMode==="TABLE"?"active":""}" data-view="TABLE">Lista unificada</button><button class="catalog-secondary catalog-view ${viewMode==="TREE"?"active":""}" data-view="TREE">Hierarquia</button><button class="catalog-secondary catalog-view ${viewMode==="SYSTEM"?"active":""}" data-view="SYSTEM">Por sistema</button></nav>
@@ -182,7 +191,7 @@ export function initSharedCatalogAdmin({ supabase, context }) {
     wrap.className = "catalog-dialog-wrap";
     wrap.innerHTML = `<form class="catalog-dialog"><h3>${item?"Editar cadastro mestre":"Novo cadastro mestre"}</h3><p>Cadastre uma vez e reutilize a mesma informação em todos os sistemas integrados.</p><div class="catalog-form">
       <div class="catalog-step"><span>1</span><div><strong>Identificação</strong><small>Natureza, nome oficial e código único.</small></div></div>
-      <label>Natureza do cadastro<select name="catalog" ${item?"disabled":""} required><option value="">Selecione</option>${Object.entries(FORM_CATALOGS).map(([key,value])=>`<option value="${key}" ${item?.catalog===key?"selected":""}>${esc(value[0])}</option>`).join("")}</select></label><label>Código único<input name="code" value="${esc(item?.code)}" placeholder="Gerado automaticamente"></label><label class="catalog-wide">Nome / descrição oficial<input name="label" value="${esc(item?.label)}" required minlength="2" placeholder="Informe uma única vez, sem abreviações desnecessárias"></label>
+      <label>Natureza do cadastro<select name="catalog" ${item?"disabled":""} required><option value="">Selecione</option>${Object.entries(FORM_CATALOGS).map(([key,value])=>`<option value="${key}" ${item?.catalog===key?"selected":""}>${esc(value[0])}</option>`).join("")}</select></label><label>Código único<input name="code" value="${esc(item?.code)}" placeholder="Gerado automaticamente"><small data-unit-code-help></small></label><label class="catalog-wide">Nome / descrição oficial<input name="label" value="${esc(item?.label)}" required minlength="2" placeholder="Informe uma única vez, sem abreviações desnecessárias"></label>
       <div class="catalog-step"><span>2</span><div><strong>Organização</strong><small>Defina a posição hierárquica para evitar cadastros soltos ou repetidos.</small></div></div>
       <label>Vínculo superior<select name="parentCode"></select><small data-parent-help></small></label><label>Conjunto mestre<input data-master-group value="${esc(CATALOG_GROUPS[groupFor(item||{})]?.[0]||"Definido após selecionar a natureza")}" disabled></label>
       <div class="catalog-step"><span>3</span><div><strong>Utilização</strong><small>Confira onde este cadastro será apresentado. A integração é automática conforme a natureza.</small></div></div>
@@ -192,6 +201,14 @@ export function initSharedCatalogAdmin({ supabase, context }) {
     document.body.append(wrap);
     const form=wrap.querySelector("form");
     const parentSelect=form.elements.parentCode,parentHelp=wrap.querySelector("[data-parent-help]");
+    const updateCodeField=(catalog)=>{
+      const policy=sharedUnitCodePolicy(item,catalog,unitCodeAdmin),field=form.elements.code;
+      field.value=policy.value;field.readOnly=policy.readOnly;field.required=policy.required;
+      field.placeholder=policy.unit?"Ex.: 001":"Gerado automaticamente";
+      if(policy.unit){field.setAttribute("inputmode","numeric");field.setAttribute("maxlength","3");field.setAttribute("pattern","(?!000)[0-9]{3}");}
+      else{field.removeAttribute("inputmode");field.removeAttribute("maxlength");field.removeAttribute("pattern");}
+      wrap.querySelector("[data-unit-code-help]").textContent=policy.unit?(policy.assigned?"Código compartilhado permanente. Não pode ser alterado nem reutilizado.":`${unitCodeAdmin?"Informe 3 dígitos de 001 a 999. Somente o administrador atribui este código.":"Pendente: solicite o código ao administrador."}${policy.legacy?` Referência anterior preservada: ${policy.legacy}.`:""}`):"";
+    };
     const updateUsagePreview=(catalog)=>{
       const preview={catalog,sourceItems:[{catalog}]};
       const enabled=usagesFor(preview);
@@ -207,11 +224,14 @@ export function initSharedCatalogAdmin({ supabase, context }) {
       updateUsagePreview(catalog);
     };
     updateParentOptions(item?.catalog||"",item?.parent_code||"");
+    updateCodeField(item?.catalog||"");
+    form.elements.catalog?.addEventListener("change",(event)=>updateCodeField(event.target.value));
     form.elements.catalog?.addEventListener("change",(event)=>updateParentOptions(event.target.value));
     wrap.querySelector("[data-cancel]").addEventListener("click",()=>wrap.remove());
     if(item){const {data}=await supabase.from("semed_reference_catalog_history").select("operation,changed_at,new_data").eq("reference_id",item.id).order("changed_at",{ascending:false}).limit(5);wrap.querySelector("[data-history]").innerHTML=`<strong>Últimas alterações</strong>${data?.length?`<ul>${data.map((row)=>`<li>${new Date(row.changed_at).toLocaleString("pt-BR")} · ${row.operation==="INSERT"?"criado":"alterado"}</li>`).join("")}</ul>`:"<p>Ainda não há alterações registradas.</p>"}`}
-    form.addEventListener("submit",async(event)=>{event.preventDefault();const submit=form.querySelector(".catalog-primary"),error=form.querySelector("[data-error]"),values=new FormData(form),catalog=item?.catalog||String(values.get("catalog")),label=String(values.get("label")||"").trim(),code=String(values.get("code")||"").trim()||codeFromLabel(label),active=values.get("active")==="true",parent_code=String(values.get("parentCode")||"")||null;
+    form.addEventListener("submit",async(event)=>{event.preventDefault();const submit=form.querySelector(".catalog-primary"),error=form.querySelector("[data-error]"),values=new FormData(form),catalog=item?.catalog||String(values.get("catalog")),label=String(values.get("label")||"").trim(),code=catalog==="EDUCATIONAL_UNIT"?(validSharedUnitCode(item?.code)?item.code:unitCodeAdmin?String(values.get("code")||"").trim():null):String(values.get("code")||"").trim()||codeFromLabel(label),active=values.get("active")==="true",parent_code=String(values.get("parentCode")||"")||null;
       const normalizedLabel=label.toLocaleLowerCase("pt-BR"),sameLogicalCatalog=(candidate)=>candidate.catalog===catalog||catalog==="DIRECTORATE"&&candidate.catalog==="AREA";
+      if(catalog==="EDUCATIONAL_UNIT" && (unitCodeAdmin || !item || validSharedUnitCode(item.code)) && !validSharedUnitCode(code)){error.textContent="Informe exatamente três dígitos, de 001 a 999. O código 000 é reservado.";return}
       const duplicate=items.find((candidate)=>candidate.id!==item?.id&&sameLogicalCatalog(candidate)&&(candidate.code===code||candidate.label.trim().toLocaleLowerCase("pt-BR")===normalizedLabel)&&!(item&&["AREA","DIRECTORATE"].includes(item.catalog)&&candidate.code===item.code));
       if(duplicate){error.textContent=`Já existe ${duplicate.label} neste tipo de cadastro.`;return}
       if(parent_code===code){error.textContent="Um cadastro não pode ser vínculo superior dele mesmo.";return}
@@ -219,11 +239,7 @@ export function initSharedCatalogAdmin({ supabase, context }) {
       submit.disabled=true;error.textContent="Salvando…";let result;
       if(catalog==="EDUCATIONAL_UNIT") {
         const organization_id=item?.metadata?.organization_id||items.find((candidate)=>candidate.catalog==="EDUCATIONAL_UNIT")?.metadata?.organization_id;
-        const unitMutation=item
-          ?await supabase.from("avalia_educational_units").update({name:label,code,active}).eq("id",item.source_id).select("id").single()
-          :await supabase.from("avalia_educational_units").insert({name:label,code,active,organization_id}).select("id").single();
-        if(unitMutation.error) result=unitMutation;
-        else result=await supabase.from("semed_reference_catalogs").update({parent_code,updated_at:new Date().toISOString()}).eq("catalog","EDUCATIONAL_UNIT").eq("source_id",unitMutation.data.id);
+        result=await supabase.rpc("save_semed_shared_unit",{p_id:item?.source_id||null,p_organization_id:organization_id||null,p_label:label,p_code:code,p_active:active,p_parent_code:parent_code});
       }
       else result=item?await supabase.from("semed_reference_catalogs").update({label,code,parent_code,active,updated_at:new Date().toISOString()}).eq("id",item.id):await supabase.from("semed_reference_catalogs").insert({catalog,label,code,parent_code,active,sort_order:items.filter((candidate)=>candidate.catalog===catalog).length*10+10});
       if(result.error){error.textContent=result.error.message;submit.disabled=false;return} wrap.remove();await load();});

@@ -11,7 +11,7 @@ export function inventoryOperations(previous, next) {
   if (next.units.length !== previous.units.length || next.units.some(u => !units.has(u.id) || units.get(u.id).name !== u.name)) {
     throw new Error('As unidades pertencem às Tabelas Compartilhadas do portal.');
   }
-  for (const u of next.units) if (u.code !== units.get(u.id).code) operations.push({kind:'unit_code',unitId:u.id,code:u.code});
+  for (const u of next.units) if (u.code !== units.get(u.id).code) throw new Error('O código compartilhado deve ser cadastrado pelo administrador em Tabelas Compartilhadas.');
   const changedLabels = next.labels.filter(l => !labels.has(l.id) || l.equipmentId !== labels.get(l.id).equipmentId);
   for (const e of next.equipment) {
     if (equal(e,equipment.get(e.id))) continue;
@@ -27,7 +27,7 @@ export function inventoryOperations(previous, next) {
       operations.push({kind:'bind_label',id:l.id,equipmentId:l.equipmentId});
     } else {
       const unit = next.units.find(u=>u.id===l.unitId || u.code===l.unitCode);
-      if (!unit || !/^\d{3}$/.test(unit.code)) throw new Error('Configure o código DETIC da unidade antes de emitir etiquetas.');
+      if (!unit || !/^\d{3}$/.test(unit.code) || unit.code==='000') throw new Error('Solicite ao administrador o código compartilhado de três dígitos em Tabelas Compartilhadas.');
       operations.push({kind:'label',id:l.id,unitId:unit.id,year:Number(l.year),equipmentId:l.equipmentId,batchId:l.batchId});
     }
   }

@@ -1,0 +1,46 @@
+-- Transactional test; execute with proposed migration and always ROLLBACK.
+create temporary table unit_code_test_before as select u.id,u.name,u.organization_id,u.code,r.id reference_id,o.id option_id from public.avalia_educational_units u join public.semed_reference_catalogs r on r.source_id=u.id and r.catalog='EDUCATIONAL_UNIT' join public.semed_shared_options o on o.legacy_reference_id=r.id order by u.id limit 2;
+grant select on unit_code_test_before to authenticated;
+create temporary table unit_code_test_totals as select count(*) amount from public.semed_shared_options o join public.semed_shared_tables t on t.id=o.table_id where t.code='EDUCATIONAL_UNIT';
+grant select on unit_code_test_totals to authenticated;
+insert into auth.users(id,email,aud,role) values
+ ('fd000000-0000-4000-8000-000000000001','unit-code-admin@example.invalid','authenticated','authenticated'),
+ ('fd000000-0000-4000-8000-000000000002','unit-code-inventory-admin@example.invalid','authenticated','authenticated');
+insert into public.semed_people(user_id,email,full_name,active,account_status,must_change_password) select id,email,'Teste transacional código',true,'ACTIVE',false from auth.users where id in ('fd000000-0000-4000-8000-000000000001','fd000000-0000-4000-8000-000000000002') on conflict(user_id) do update set active=true,account_status='ACTIVE',must_change_password=false;
+insert into public.semed_user_profiles(user_id,profile_id) select 'fd000000-0000-4000-8000-000000000001',id from public.semed_profiles where code='ADMIN_GERAL';
+insert into public.semed_user_profiles(user_id,profile_id) select 'fd000000-0000-4000-8000-000000000002',id from public.semed_profiles where code='TECNO_ADMIN';
+create function pg_temp.code_assert(ok boolean,msg text) returns void language plpgsql as $$ begin if ok is distinct from true then raise exception 'FAIL: %',msg; end if; end $$;
+create function pg_temp.code_denied(stmt text,expected text default '22023') returns void language plpgsql as $$ begin begin execute stmt; exception when others then if sqlstate=expected then return; else raise; end if; end; raise exception 'FAIL: unexpected success: %',stmt; end $$;
+set local role anon;
+select pg_temp.code_denied('select public.save_semed_shared_unit(null,null,''Teste'',''001'',true,null)','42501');
+reset role;
+select set_config('request.jwt.claims','{"sub":"fd000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
+set local role authenticated;
+select pg_temp.code_denied(format('select public.save_semed_shared_unit(%L,%L,%L,%L,true,null)',b.id,b.organization_id,b.name,c), '22023') from (select * from unit_code_test_before order by id limit 1) b cross join unnest(array['','1','01','1000','000','ABC',' 001']) c;
+select public.save_semed_shared_unit(id,organization_id,name,null,true,null) from unit_code_test_before order by id desc limit 1;
+select pg_temp.code_assert((select u.code is not distinct from b.code from public.avalia_educational_units u join unit_code_test_before b on b.id=u.id order by u.id desc limit 1),'empty input preserves pending legacy code');
+select public.save_semed_shared_unit(id,organization_id,name,'001',true,null) from unit_code_test_before order by id limit 1;
+select pg_temp.code_assert((select bool_and(u.id=b.id and u.name=b.name and u.code='001' and b.code=any(u.legacy_codes)) from public.avalia_educational_units u join unit_code_test_before b on b.id=u.id where b.id=(select min(id::text)::uuid from unit_code_test_before)),'UUID, name and legacy alias preserved');
+select pg_temp.code_assert((select count(*)=1 from public.semed_shared_options where id=(select option_id from unit_code_test_before order by id limit 1) and code='001'),'shared option ID preserved');
+select pg_temp.code_assert((select count(*)=(select amount from unit_code_test_totals) from public.semed_shared_options o join public.semed_shared_tables t on t.id=o.table_id where t.code='EDUCATIONAL_UNIT'),'no duplicated options');
+select pg_temp.code_assert((select metadata->'legacy_codes' ? b.code from public.semed_reference_catalogs r join unit_code_test_before b on b.reference_id=r.id where r.code='001'),'legacy reference available to consumers');
+select pg_temp.code_denied(format('select public.save_semed_shared_unit(%L,%L,%L,''002'',true,null)',id,organization_id,name)) from unit_code_test_before order by id limit 1;
+select pg_temp.code_denied(format('select public.save_semed_shared_unit(%L,%L,%L,''001'',true,null)',id,organization_id,name),'23505') from unit_code_test_before order by id desc limit 1;
+select public.save_semed_shared_unit(id,organization_id,name,'001',false,null) from unit_code_test_before order by id limit 1;
+select pg_temp.code_denied(format('select public.save_semed_shared_unit(%L,%L,%L,''001'',true,null)',id,organization_id,name),'23505') from unit_code_test_before order by id desc limit 1;
+select public.save_semed_shared_unit(id,organization_id,name,'001',true,null) from unit_code_test_before order by id limit 1;
+select pg_temp.code_denied(format('update public.semed_reference_catalogs set code=''003'' where id=%L',reference_id)) from unit_code_test_before order by id limit 1;
+select pg_temp.code_denied(format('update public.semed_shared_options set code=''003'' where id=%L',option_id)) from unit_code_test_before order by id limit 1;
+select pg_temp.code_denied('delete from private.semed_unit_code_registry','42501');
+select pg_temp.code_assert((select count(*)>0 from public.semed_audit where module_code='cadastros' and action='ASSIGN_SHARED_UNIT_CODE' and user_id=auth.uid()),'assignment audited');
+select pg_temp.code_assert((select value->>'code'='001' from jsonb_array_elements(public.tecno_inventory()->'units') where value->>'id'=(select id::text from unit_code_test_before order by id limit 1)),'inventory consumes canonical code');
+select public.tecno_mutate((public.tecno_inventory()->>'revision')::bigint,jsonb_build_array(jsonb_build_object('kind','equipment','id','ec000000-0000-4000-8000-000000000001','data',jsonb_build_object('unitId',(select id from unit_code_test_before order by id limit 1),'type','Tablet','status','Em uso','tag',''))));
+select public.tecno_mutate((public.tecno_inventory()->>'revision')::bigint,jsonb_build_array(jsonb_build_object('kind','label','id','eb000000-0000-4000-8000-000000000001','unitId',(select id from unit_code_test_before order by id limit 1),'year',2026,'sequence',999,'equipmentId','ec000000-0000-4000-8000-000000000001')));
+select pg_temp.code_assert((select number='SEMED - 001 - 2026 - 000001' from public.tecno_labels where id='eb000000-0000-4000-8000-000000000001'),'label derives shared code without separate settings');
+reset role;
+select set_config('request.jwt.claims','{"sub":"fd000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
+set local role authenticated;
+select pg_temp.code_denied(format('select public.save_semed_shared_unit(%L,%L,%L,''002'',true,null)',id,organization_id,name),'42501') from unit_code_test_before order by id desc limit 1;
+select pg_temp.code_denied(format('select public.tecno_mutate(%s,%L::jsonb)',(public.tecno_inventory()->>'revision')::bigint,jsonb_build_array(jsonb_build_object('kind','unit_code','unitId',(select id from unit_code_test_before order by id desc limit 1),'code','002'))),'42501');
+reset role;
+select 'PASS: format, admin-only, UUID/name/option preservation, aliases, uniqueness including inactive, immutability, bypass protection, audit, shared inventory labels' result;
