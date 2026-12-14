@@ -3,14 +3,20 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/crei-auth.mjs": { "maxDuration": 20 },
+    "api/portal-auth.mjs": { "maxDuration": 20 }
+  },
   "headers": [
     { "source": "/integrations/:path*", "headers": [{ "key": "Cache-Control", "value": "private, no-store, max-age=0" }] }
   ],
   "rewrites": [
+    { "source": "/integrations/crei-backend/auth/v1/:endpoint", "destination": "/api/crei-auth?endpoint=:endpoint" },
+    { "source": "/integrations/portal-backend/auth/v1/:endpoint", "destination": "/api/portal-auth?endpoint=:endpoint" },
     { "source": "/integrations/crei-decision-metrics", "destination": "https://mqzaaelyiskwshqjwaxy.supabase.co/functions/v1/crei-decision-metrics" },
     { "source": "/integrations/crei-backend/:path*", "destination": "https://vurgswhwkscxkqkpbwxf.supabase.co/:path*" },
     { "source": "/integrations/portal-backend/:path*", "destination": "https://mqzaaelyiskwshqjwaxy.supabase.co/:path*" },
-    { "source": "/integrations/crei-session-exchange", "destination": "https://vurgswhwkscxkqkpbwxf.supabase.co/functions/v1/portal-session-exchange" },
+    { "source": "/integrations/crei-session-exchange", "destination": "/api/crei-auth?endpoint=exchange" },
     { "source": "/integrations/student-dossier-sources", "destination": "https://mqzaaelyiskwshqjwaxy.supabase.co/functions/v1/student-dossier-sources" },
     { "source": "/avaliacoes", "destination": "https://gest-o-de-avalia-es.vercel.app/" },
     { "source": "/avaliacoes/:path*", "destination": "https://gest-o-de-avalia-es.vercel.app/:path*" },
