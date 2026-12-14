@@ -25,3 +25,11 @@ test('unit save uses one atomic RPC and never generates a code from the school n
  const bridge=await readFile('modules/tecnoinventario/portal-bridge.js','utf8');
  assert.match(bridge,/#unitModal'\)\.forEach\(el=>el.hidden=true\)/);
 });
+test('API counter updates explicitly target the singleton primary key and never disable safeupdate',async()=>{
+ const migration=await readFile('supabase/migrations/20261214151833_scope_unit_code_and_inventory_revision_updates.sql','utf8');
+ const writes=migration.match(/update private\.tecno_revision\s+set[^;]+;/gi)||[];
+ assert.equal(writes.length,2);
+ for(const sql of writes)assert.match(sql,/where\s+id\s*=\s*true\s*;/i);
+ assert.doesNotMatch(migration,/safeupdate\.enabled\s*=|session_preload_libraries\s*=/i);
+ assert.match(migration,/Somente|O código da unidade é compartilhado/);
+});

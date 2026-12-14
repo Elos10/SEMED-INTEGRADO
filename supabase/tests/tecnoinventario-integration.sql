@@ -35,7 +35,7 @@ select set_config('request.jwt.claims','{"sub":"fe000000-0000-4000-8000-00000000
 set local role authenticated;
 select public.save_semed_shared_unit(u.id,u.organization_id,u.name,case t.n when 1 then '991' else '992' end,true,null) from public.avalia_educational_units u join tecno_test_ids t on t.id=u.id;
 reset role;
-update private.tecno_revision set revision=1;
+update private.tecno_revision set revision=1 where id=true;
 set local role authenticated;
 select public.tecno_mutate(1,(select jsonb_agg(jsonb_build_object('kind','equipment','id',case n when 1 then 'ee000000-0000-4000-8000-000000000001' else 'ee000000-0000-4000-8000-000000000002' end,'data',jsonb_build_object('unitId',id,'type','Desktop','status','Em uso','tag',''))) from tecno_test_ids));
 select public.tecno_mutate(2,jsonb_build_array(jsonb_build_object('kind','label','id','ed000000-0000-4000-8000-000000000001','unitId',(select id from tecno_test_ids where n=1),'year',2026,'number','CLIENT-FORGED','sequence',9999,'equipmentId','ee000000-0000-4000-8000-000000000001')));
@@ -49,7 +49,7 @@ set local role authenticated;
 select pg_temp.tecno_assert(jsonb_array_length(public.tecno_inventory()->'units')=1,'scoped shared units');
 select pg_temp.tecno_assert(jsonb_array_length(public.tecno_inventory()->'equipment')=1,'snapshot isolates schools');
 select pg_temp.tecno_assert((select count(*)=1 from public.tecno_equipment),'direct Data API table reads also isolate schools');
-select pg_temp.tecno_denied('update public.tecno_equipment set data=''{}''');
+select pg_temp.tecno_denied('update public.tecno_equipment set data=''{}'' where id=''ee000000-0000-4000-8000-000000000001''');
 select pg_temp.tecno_denied('select public.tecno_mutate(3,''[{"kind":"archive","id":"ee000000-0000-4000-8000-000000000001"}]'')');
 select pg_temp.tecno_denied('select public.tecno_mutate(3,''[{"kind":"equipment","id":"ee000000-0000-4000-8000-000000000002","data":{"unitId":"00000000-0000-0000-0000-000000000000","type":"Tablet","status":"Em uso"}}]'')');
 select pg_temp.tecno_denied('select public.tecno_mutate(3,''[{"kind":"catalog","data":{"maker":"X","family":"Y","model":"Z","active":true}}]'')');
