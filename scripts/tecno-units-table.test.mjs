@@ -39,3 +39,21 @@ test('empty expanded unit shows a message and removed units cannot remain expand
  vm.runInNewContext('toggleUnitEquipment("outside");',context);assert.equal(context.expandedUnits.has('outside'),false);
  context.state.units=[];vm.runInNewContext('renderUnits();',context);assert.equal(context.expandedUnits.size,0);
 });
+test('expanded equipment actions are rendered only for administrators, even when other users have edit/delete permissions',()=>{
+ const table=html.match(/^function inventoryTable\([^\n]+/m)[0];
+ const items=[{id:'pc-a',unitId:'a',type:'Desktop',status:'Em uso'}];
+ for(const admin of [false,true]){
+  const state={permissions:{admin,edit:true,delete:true}};
+  const context={state,esc,equipmentCell:()=>'<b>PC A</b>',unitName:()=> 'Escola A',statusTag:()=> 'Em uso'};
+  const markup=vm.runInNewContext(table+';inventoryTable('+JSON.stringify(items)+',true,false,true);',context);
+  if(admin){assert.match(markup,/data-admin-only="true"[^>]*data-edit="pc-a"/);assert.match(markup,/>Editar<\/button>/);assert.match(markup,/>Excluir<\/button>/);}
+  else{assert.doesNotMatch(markup,/data-edit|data-delete|<th>Ações<\/th>/);}
+ }
+ assert.match(renderer,/inventoryTable\(items,state.permissions\?\.admin===true,false,true\)/);
+});
+test('administrator-only controls are checked again by permission refresh and click handlers',async()=>{
+ const bridge=await readFile('modules/tecnoinventario/portal-bridge.js','utf8');
+ assert.match(bridge,/if\(permissions\?\.admin!==true\)document.querySelectorAll\('\[data-admin-only\]'\)/);
+ assert.match(html,/edit.hasAttribute\('data-admin-only'\)&&state.permissions\?\.admin!==true/);
+ assert.match(html,/del.hasAttribute\('data-admin-only'\)&&state.permissions\?\.admin!==true/);
+});
