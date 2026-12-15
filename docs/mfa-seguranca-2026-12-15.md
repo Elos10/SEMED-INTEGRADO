@@ -1,6 +1,12 @@
 # MFA do SEMED Integra — 15/12/2026
 
-Estado final: MFA ativado nos dois projetos, depois da conferência dos artefatos públicos. Publicação da interface principal confirmada no Vercel, revisão cbd42b4, implantação 4E1QHYaamTHxkkREemiBH8zgHuXx. Comunicação: revisão 5a7fc37, protocolo v2 conferido no JavaScript público. API Avaliações: revisão 0599867 com publicação confirmada.
+## Atualização: exigência suspensa por solicitação do usuário
+
+Em 15/12/2026, o usuário solicitou o retorno ao acesso por e-mail, senha e cadastro corporativo autorizado, pois ainda não possui autenticador. `PORTAL_MFA_REQUIRED=false` na interface e `private.portal_security_settings.mfa_required=false` nos dois projetos. Nenhum fator existente foi excluído. As políticas originais por perfil, operação e unidade, assim como o bloqueio por inatividade, permanecem. A suspensão reduz a proteção de entrada e deve ser reavaliada após disponibilização dos autenticadores.
+
+Validação desta alteração: 146 testes Node, 26 verificações PostgreSQL de MFA/RLS e build estático. As duas novas regressões verificam consulta das permissões corporativas sem MFA e recusa de autorização mesmo com MFA opcional.
+
+Histórico anterior: MFA ativado nos dois projetos, depois da conferência dos artefatos públicos. Publicação da interface principal confirmada no Vercel, revisão cbd42b4, implantação 4E1QHYaamTHxkkREemiBH8zgHuXx. Comunicação: revisão 5a7fc37, protocolo v2 conferido no JavaScript público. API Avaliações: revisão 0599867 com publicação confirmada. A exigência descrita abaixo foi substituída pela configuração acima.
 
 ## Controle entregue
 

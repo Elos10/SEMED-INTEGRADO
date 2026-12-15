@@ -3,7 +3,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "/supabase-config.js";
 import { installSuggestionLists } from "/suggestion-lists.js";
 import { loadAccessContext } from "/portal-access-policy.js";
 import { installIdleLock } from "/portal-idle-lock.js";
-import { createPortalMfaFlow } from "/portal-entry-state.js";
+import { createPortalMfaFlow, PORTAL_MFA_REQUIRED } from "/portal-entry-state.js";
 
 if (document.body) installSuggestionLists();
 else document.addEventListener("DOMContentLoaded", () => installSuggestionLists(), { once: true });
@@ -95,7 +95,7 @@ export async function getPortalSession() {
 export async function getAccessContext(session, { force = false, retry = true } = {}) {
   if (!session?.user?.id) return null;
   const assuranceGeneration = contextGeneration;
-  if (!(await createPortalMfaFlow(getPortalClient()).state(session.user.id)).verified) {
+  if (PORTAL_MFA_REQUIRED && !(await createPortalMfaFlow(getPortalClient()).state(session.user.id)).verified) {
     invalidateAccessContext();
     const error = new Error('Conclua a verificação em duas etapas no Portal.');
     error.code = 'MFA_REQUIRED';

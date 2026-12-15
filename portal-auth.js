@@ -1,6 +1,6 @@
 import { getPortalClient, getAccessContext, invalidateAccessContext, moduleAccess, moduleCodeFromHref, signOutPortal } from "/portal-runtime.js";
 import { safePortalReturn } from "/portal-access-policy.js";
-import { initializePortalEntry, createPortalMfaFlow, passwordSecurityMessage } from "/portal-entry-state.js";
+import { initializePortalEntry, createPortalMfaFlow, passwordSecurityMessage, PORTAL_MFA_REQUIRED } from "/portal-entry-state.js";
 
 const supabase = getPortalClient();
 const moduleByHref = {
@@ -97,6 +97,7 @@ function clearMfaSetup() {
   mfaForm.querySelector('[data-mfa-setup]').hidden = true;
 }
 async function requestMfa(session, continuation = session => recoverPortalAccess(session)) {
+  if (!PORTAL_MFA_REQUIRED) return false;
   const current = await mfaFlow.state(session.user.id);
   if (current.verified) { clearMfaSetup(); return false; }
   mfaIdentity = session.user.id;

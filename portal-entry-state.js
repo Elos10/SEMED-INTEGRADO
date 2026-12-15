@@ -1,3 +1,6 @@
+// MFA is optional during the approved password-only rollout. Server permissions remain authoritative.
+export const PORTAL_MFA_REQUIRED = false;
+
 // Never render credential controls while the existing session is unresolved.
 export async function initializePortalEntry({ recoveryRequested, establishRecoverySession, readSession, reveal, showUpdate, showRecovery, showLogin, showFailure }) {
   try {

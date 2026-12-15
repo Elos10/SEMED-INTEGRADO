@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 let counter=0;
-async function harness(t,rpc){
+async function harness(t,rpc,mfaRequired=true){
  const original={document:globalThis.document,sessionStorage:globalThis.sessionStorage};
  const clientKey=Symbol.for('semed.portal.supabase');
  const oldClient=globalThis[clientKey];
@@ -18,7 +18,7 @@ async function harness(t,rpc){
  let source=await readFile(new URL('../portal-runtime.js',import.meta.url),'utf8');
  source=source.replace(/^import .*createClient.*;$/m,`const createClient=()=>globalThis.${mockKey};`)
  .replace(/^import .*installIdleLock.*;$/m,'const installIdleLock=()=>{};')
- .replace(/^import .*createPortalMfaFlow.*;$/m,`const createPortalMfaFlow=()=>({state:async()=>({verified:globalThis.${mockKey}.mfaVerified!==false})});`)
+ .replace(/^import .*createPortalMfaFlow.*;$/m,`const PORTAL_MFA_REQUIRED=${mfaRequired};const createPortalMfaFlow=()=>({state:async()=>({verified:globalThis.${mockKey}.mfaVerified!==false})});`)
  .replace(/^import .*SUPABASE_URL.*;$/m,'const SUPABASE_URL="https://example.invalid";const SUPABASE_PUBLISHABLE_KEY="synthetic";')
  .replace(/^import .*installSuggestionLists.*;$/m,'const installSuggestionLists=()=>{};')
  .replace('"/portal-access-policy.js"',JSON.stringify(new URL('../portal-access-policy.js',import.meta.url).href));
@@ -27,6 +27,18 @@ async function harness(t,rpc){
 }
 const session=id=>({user:{id}});
 const context=id=>({user:{id,active:true},modules:[]});
+test('password-only rollout still loads authoritative corporate permissions without MFA',async t=>{
+ let calls=0;
+ const {runtime,mock}=await harness(t,async()=>{calls++;return {data:context('a')};},false);
+ mock.mfaVerified=false;
+ assert.deepEqual(await runtime.getAccessContext(session('a')),context('a'));
+ assert.equal(calls,1);
+});
+test('password-only rollout does not bypass corporate authorization failures',async t=>{
+ const {runtime,mock}=await harness(t,async()=>({error:{status:403}}),false);
+ mock.mfaVerified=false;
+ await assert.rejects(runtime.getAccessContext(session('a')),/autoriza/);
+});
 test('actual runtime deduplicates concurrent requests only for the same user',async t=>{
  let resolve,calls=0;const pending=new Promise(done=>{resolve=done;});
  const {runtime}=await harness(t,async()=>{calls++;return pending;});
