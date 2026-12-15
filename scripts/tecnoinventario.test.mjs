@@ -7,6 +7,24 @@ import {previewCatalogCsv,updateCatalog} from '../modules/tecnoinventario/catalo
 
 const unit={id:'11111111-1111-4111-8111-111111111111',name:'Unidade oficial',code:'123'};
 const base=()=>({revision:1,units:[{...unit}],equipment:[],labels:[],checks:[],catalog:[],permissions:{view:true}});
+
+test('permission observer is idempotent before loading and after redirecting a restricted view',async()=>{
+ const source=await readFile(new URL('../modules/tecnoinventario/portal-bridge.js',import.meta.url),'utf8');
+ const {inventoryViewAllowed}=await import('../modules/tecnoinventario/access-policy.mjs');
+ let mutations=0,active={id:'view-dashboard'},label='Dashboard';
+ const crumb={get textContent(){return label},set textContent(value){label=value;mutations++}};
+ const document={querySelectorAll:()=>[],querySelector:selector=>selector==='#crumbLabel'?crumb:active};
+ const scope={document,inventoryViewAllowed};
+ vm.createContext(scope);
+ vm.runInContext(source.slice(source.indexOf('export function applyPermissions')).replace('export function','function')+';this.apply=applyPermissions;',scope);
+ for(let i=0;i<5;i++)scope.apply(undefined);
+ assert.equal(mutations,0,'pending permissions must not rewrite the observed DOM');
+ active={id:'view-catalog'};label='Catálogo';
+ scope.apply({view:true,create:false});
+ assert.equal(label,'Dashboard');assert.equal(mutations,1);
+ for(let i=0;i<5;i++)scope.apply({view:true,create:false});
+ assert.equal(mutations,1,'repeated permission reconciliation must not trigger child-list mutations');
+});
 test('inventory translator preserves shared school IDs and refuses local school creation, rename or removal',()=>{
  const b=base();
  for(const units of [[],[{...unit,name:'Outra grafia'}],[{...unit,id:'new'}]]) assert.throws(()=>inventoryOperations(b,{...b,units}),/Tabelas Compartilhadas/);

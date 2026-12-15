@@ -30,10 +30,11 @@ export function showFailure(error){
 export function applyPermissions(permissions){
   document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=!inventoryViewAllowed(permissions,el.dataset.view);el.disabled=el.hidden;});
   const active=document.querySelector('.page-view.active');
-  if(active&&!inventoryViewAllowed(permissions,active.id.replace('view-',''))){
+  if(permissions?.view===true&&active&&!inventoryViewAllowed(permissions,active.id.replace('view-',''))){
     document.querySelectorAll('.page-view').forEach(el=>el.classList.toggle('active',el.id==='view-dashboard'));
     document.querySelectorAll('.nav [data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view==='dashboard'));
-    document.querySelector('#crumbLabel').textContent='Dashboard';
+    const crumb=document.querySelector('#crumbLabel');
+    if(crumb.textContent!=='Dashboard')crumb.textContent='Dashboard';
   }
   // Rendering convenience only. Every request is independently authorized in the database.
   const rules={create:'[data-action="new-equipment"],#createLabelBatch,#generateLabels,#checkForm button[type="submit"]',edit:'[data-edit]',delete:'[data-delete]',export:'#backupExport,#exportCsv,#exportExcel,#exportDivergences,#printReport,#printLabels,#confirmLabelPrint',admin:'[data-action="new-unit"],[data-configure-unit]'};
