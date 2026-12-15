@@ -71,7 +71,7 @@ window.supabaseReady = (async () => {
     async function worker() { while (next < tasks.length) { const task = tasks[next++]; await task(); } }
     await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, worker));
   }
-  function writeBatch() { const tasks = []; return { set: (target, data) => tasks.push(() => setDoc(target, data)), update: (target, data) => tasks.push(() => updateDoc(target, data)), commit: async () => runWriteTasks(tasks) }; }
+  function writeBatch() { const tasks = []; return { set: (target, data) => tasks.push(() => setDoc(target, data)), update: (target, data) => tasks.push(() => updateDoc(target, data)), commit: async () => { for(const task of tasks)await task(); } }; }
   const withUid = (user) => user ? { ...user, uid: user.id } : null;
   const auth = { currentUser: null, authStateReady: async () => { const { data } = await client.auth.getUser(); auth.currentUser = withUid(data.user); } };
   const authSdk = {
