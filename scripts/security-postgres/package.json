@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"test":"node test-priority.mjs && node test-assessments.mjs"},"dependencies":{"@electric-sql/pglite":"0.6.3"}}
