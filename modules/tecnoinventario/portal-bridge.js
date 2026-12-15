@@ -30,6 +30,7 @@ export function applyPermissions(permissions){
   // Rendering convenience only. Every request is independently authorized in the database.
   const rules={create:'[data-action="new-equipment"],#createLabelBatch,#generateLabels,#checkForm button[type="submit"]',edit:'[data-edit]',delete:'[data-delete]',export:'#backupExport,#exportCsv,#exportExcel,#exportDivergences,#printReport,#printLabels,#confirmLabelPrint',admin:'[data-action="new-unit"],[data-configure-unit]'};
   for(const [operation,selector] of Object.entries(rules)) document.querySelectorAll(selector).forEach(el=>{el.hidden=!permissions?.[operation];el.disabled=!permissions?.[operation];});
+  document.querySelectorAll('[data-delete-label]').forEach(el=>{el.hidden=permissions?.admin!==true;el.disabled=permissions?.admin!==true;});
   if(permissions?.admin!==true)document.querySelectorAll('[data-admin-only]').forEach(el=>{el.hidden=true;el.disabled=true;});
   // Whole-server restore and school deletion are not valid portal operations.
   document.querySelectorAll('#backupImport,[data-delete-unit],[data-action="new-unit"],[data-configure-unit],#unitModal').forEach(el=>el.hidden=true);

@@ -13,6 +13,11 @@ export function inventoryOperations(previous, next) {
   }
   for (const u of next.units) if (u.code !== units.get(u.id).code) throw new Error('O código compartilhado deve ser cadastrado pelo administrador em Tabelas Compartilhadas.');
   const changedLabels = next.labels.filter(l => !labels.has(l.id) || l.equipmentId !== labels.get(l.id).equipmentId);
+  for (const l of previous.labels) if (!next.labels.some(item=>item.id===l.id)) {
+    if (previous.permissions?.admin!==true) throw new Error('Exclusão de etiqueta restrita ao administrador.');
+    if (l.equipmentId) throw new Error('Etiqueta vinculada não pode ser excluída.');
+    operations.push({kind:'delete_label',id:l.id});
+  }
   for (const e of next.equipment) {
     if (equal(e,equipment.get(e.id))) continue;
     const data = {...e};
