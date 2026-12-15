@@ -49,7 +49,7 @@ test('production module has no local/demo backend and QR routes to authenticated
  assert.match(html,/<div class="app" inert>/);assert.doesNotMatch(html,/preview-notice|preview-data|fetch\(path|\/preview-identity/);
  assert.match(html,/<base href="\/modules\/tecnoinventario\/">/,'relative assets must survive Vercel trailingSlash:false');
  assert.match(html,/new URL\('\/modules\/tecnoinventario\//);
- const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*?;\s*/m,'');
+ const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace(/^import .*?;\s*/gm,'');
  new vm.Script(script);
  const bridge=await readFile('modules/tecnoinventario/portal-bridge.js','utf8');
  assert.match(bridge,/getAccessContext\(session,\{force:true\}\)/);assert.match(bridge,/canAccess\(context,'tecnoinventario'\)/);

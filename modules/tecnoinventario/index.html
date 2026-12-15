@@ -27,6 +27,7 @@
 .catalog-panel { margin-bottom: 16px; }
 .catalog-actions { margin-top: 14px; }
 #catalogLink .btn { justify-self: start; }
+[hidden] { display: none !important; }
 #catalogNav[hidden], #catalogCancel[hidden], #catalogLink[hidden] { display: none; }
 .catalog-csv-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .catalog-csv-controls input { max-width: 100%; height: auto; padding: 6px 10px; }
@@ -325,6 +326,7 @@ body.label-preview-open{overflow:hidden}
 <script src="./catalogo.js"></script>
 <script type="module">
 import { requestPortal, applyPermissions, showFailure } from './portal-bridge.js';
+import { inventoryViewAllowed } from './access-policy.mjs';
 /*
  * qrcode-generator 2.0.4 — https://github.com/kazuhikoarase/qrcode-generator
  * Copyright (c) 2009 Kazuhiko Arase. Licensed under the MIT License.
@@ -2840,7 +2842,7 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('printin
 function renderAll(){refreshUnitSelects();renderDashboard();renderEquipment();renderUnits();renderReport();renderLabels();conference.renderReport();catalog.render();applyPermissions(state.permissions)}
 function openModal(id){const modal=$('#'+id);if(!modal)return;modal.classList.add('open');setTimeout(()=>modal.querySelector('input:not([type=hidden]),select')?.focus(),40)}
 function closeModal(id){$('#'+id)?.classList.remove('open')}
-function switchView(name){if(name==='catalog'&&!state.canManageCatalog)return;$$('.page-view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$$('.nav [data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));const labels={dashboard:'Dashboard',equipment:'Equipamentos',units:'Unidades',report:'Relatórios',labels:'Etiquetas',check:'Conferência',catalog:'Catálogo'};$('#crumbLabel').textContent=labels[name]||name;$('#sidebar').classList.remove('open');if(name==='equipment')renderEquipment();if(name==='report')renderReport();if(name==='labels')renderLabels();if(name==='report')conference.renderReport();window.scrollTo({top:0,behavior:'smooth'})}
+function switchView(name){if(!inventoryViewAllowed(state.permissions,name))return;$$('.page-view').forEach(x=>x.classList.toggle('active',x.id==='view-'+name));$$('.nav [data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===name));const labels={dashboard:'Dashboard',equipment:'Equipamentos',units:'Unidades',report:'Relatórios',labels:'Etiquetas',check:'Conferência',catalog:'Catálogo'};$('#crumbLabel').textContent=labels[name]||name;$('#sidebar').classList.remove('open');if(name==='equipment')renderEquipment();if(name==='report')renderReport();if(name==='labels')renderLabels();if(name==='report')conference.renderReport();window.scrollTo({top:0,behavior:'smooth'})}
 let equipmentStepIndex=0;
 const equipmentNotesField=$('#eqNotes').closest('.form-field');const equipmentNotesHome=document.createComment('equipment-notes-home');equipmentNotesField.parentNode.insertBefore(equipmentNotesHome,equipmentNotesField);
 function compactEquipmentForm(){return window.matchMedia('(max-width: 760px), (max-height: 620px)').matches}

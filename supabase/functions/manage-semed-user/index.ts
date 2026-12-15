@@ -19,7 +19,7 @@ const INSTITUTIONAL_STRUCTURE: Record<string, readonly string[]> = {
 const USER_AREAS = Object.keys(INSTITUTIONAL_STRUCTURE);
 const JOB_TITLES = ["Secretário(a)", "Secretário(a) Adjunto(a)", "Assessor(a)", "Diretor(a) de Diretoria", "Chefe de Departamento", "Chefe de Seção", "Diretor(a) de Unidade", "Vice-Diretor(a) de Unidade", "Coordenador(a) Pedagógico(a)", "Administrativo"];
 const MODULE_ROLES: Record<string, readonly string[]> = {
-  tecnoinventario: ["ADMINISTRADOR", "OPERADOR DE UNIDADE", "CONSULTA"],
+  tecnoinventario: ["ADMINISTRADOR", "OPERADOR", "INVENTARISTA"],
   avaliacoes: ["ADMINISTRADOR", "GESTOR DA REDE", "GESTOR DE UNIDADE", "PROFESSOR", "OPERADOR", "CONSULTA"],
   monitor: ["administrador", "gabinete", "assessoria", "diretoria", "departamento", "secao", "servidor"],
   comunicacao: ["administrador", "gestor", "emissor", "destinatario", "auditoria", "publicador"],
@@ -27,6 +27,21 @@ const MODULE_ROLES: Record<string, readonly string[]> = {
 };
 const SCOPE_MODES = new Set(["ALL", "DIRECTORATE", "AREA", "UNIT", "TEAM", "OWN", "ASSIGNED", "READ_ONLY"]);
 const SCOPES_REQUIRING_REFERENCE = new Set(["DIRECTORATE", "AREA", "UNIT"]);
+
+function validateTecnoTier(profiles: string[], roles: Record<string, any>, overrides: Record<string, any>) {
+  const tier = profiles.includes("ADMIN_GERAL") || profiles.includes("TECNO_ADMIN") ? "ADMINISTRADOR"
+    : profiles.includes("TECNO_UNIDADE") ? "OPERADOR" : profiles.includes("TECNO_CONSULTA") ? "INVENTARISTA" : "";
+  const configured = roles.tecnoinventario;
+  if (configured?.roleCode === "OPERADOR DE UNIDADE") configured.roleCode = "OPERADOR";
+  if (configured?.roleCode === "CONSULTA") configured.roleCode = "INVENTARISTA";
+  if (configured?.roleCode && configured.roleCode !== tier) throw new Error("TecnoInventário: o papel deve corresponder ao perfil selecionado.");
+  const grant = overrides.tecnoinventario || {};
+  const allowed = tier === "ADMINISTRADOR" ? ["can_view","can_create","can_edit","can_delete","can_approve","can_admin","can_assign","can_export","can_view_sensitive"]
+    : tier === "OPERADOR" ? ["can_view","can_create","can_export"] : tier === "INVENTARISTA" ? ["can_view","can_export"] : [];
+  for (const key of ["can_view","can_create","can_edit","can_delete","can_approve","can_admin","can_assign","can_export","can_view_sensitive"]) {
+    if (grant[key] === true && !allowed.includes(key)) throw new Error("TecnoInventário: permissão incompatível com o nível " + (tier || "sem acesso") + ".");
+  }
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -117,6 +132,7 @@ Deno.serve(async (req) => {
     if (!uid && !strongPassword(temporaryPassword)) throw new Error("A senha temporária deve ter 8 caracteres, letra, número e símbolo.");
     if (uid && temporaryPassword && !strongPassword(temporaryPassword)) throw new Error("A nova senha temporária não atende aos requisitos de segurança.");
     if (email !== DETIC_EMAIL && requestedProfiles.includes("ADMIN_GERAL")) throw new Error("O perfil Administrador Geral é exclusivo do usuário DETIC.");
+    validateTecnoTier(requestedProfiles, requestedRoles, requestedOverrides);
     if (uid === user.id && (!active || email !== DETIC_EMAIL || !requestedProfiles.includes("ADMIN_GERAL"))) {
       throw new Error("O administrador DETIC não pode remover o próprio acesso administrativo.");
     }

@@ -1,5 +1,5 @@
 const MODULE_ROLES = {
-  tecnoinventario: ["ADMINISTRADOR", "OPERADOR DE UNIDADE", "CONSULTA"],
+  tecnoinventario: ["ADMINISTRADOR", "OPERADOR", "INVENTARISTA"],
   avaliacoes: ["ADMINISTRADOR", "GESTOR DA REDE", "GESTOR DE UNIDADE", "PROFESSOR", "OPERADOR", "CONSULTA"],
   monitor: ["administrador", "gabinete", "assessoria", "diretoria", "departamento", "secao", "servidor"],
   comunicacao: ["administrador", "gestor", "emissor", "destinatario", "auditoria", "publicador"],
@@ -27,6 +27,9 @@ const JOB_TITLES = ["Secretário(a)", "Secretário(a) Adjunto(a)", "Assessor(a)"
 const LEGACY_AREA_MAP = { "Gestão SEMED": "Gabinete", "Arte e Cultura": "Diretoria de Apoio à Educação Básica", "Formação - Casa do Educador": "Diretoria de Ensino", "Formação - Polo UAB": "Diretoria de Ensino", "Inclusão": "Diretoria de Apoio à Educação Básica", "Infraestrutura": "Diretoria de Logística", "Planejamento Financeiro": "Diretoria de Planejamento, Gestão e Finanças", "Tecnologia": "Diretoria de Ensino", "Transporte": "Diretoria de Logística", "Diretoria de Planejamento Gestão e Finanças": "Diretoria de Planejamento, Gestão e Finanças" };
 const normalizedArea = (value) => USER_AREAS.includes(value) ? value : LEGACY_AREA_MAP[value] || "";
 const ACCESS_KITS = [
+  { code: "TECNO_ADMIN", name: "TecnoInventário — Administrador", description: "Acesso total ao TecnoInventário.", profiles: ["TECNO_ADMIN"], roles: { tecnoinventario: "ADMINISTRADOR" }, scope: "ALL" },
+  { code: "TECNO_UNIDADE", name: "TecnoInventário — Operador", description: "Cadastra equipamentos, registra presença/conferência, cria etiquetas e emite relatórios.", profiles: ["TECNO_UNIDADE"], roles: { tecnoinventario: "OPERADOR" }, scope: "UNIT" },
+  { code: "TECNO_CONSULTA", name: "TecnoInventário — Inventarista", description: "Somente Dashboard e Relatórios, sem alteração de registros.", profiles: ["TECNO_CONSULTA"], roles: { tecnoinventario: "INVENTARISTA" }, scope: "UNIT" },
   { code: "PRONTUARIO_CONSULTA", name: "Prontuário — Consulta", description: "Consulta individual de alunos no alcance informado, preservando o acesso de cada sistema de origem.", profiles: ["PRONTUARIO_CONSULTA"], roles: {}, scope: "UNIT" },
   { code: "BUSCA_ATIVA_REGISTRO", name: "Busca Ativa — Registro", description: "Registra frequência escolar e justificativas.", profiles: ["BUSCA_ATIVA_REGISTRO"], roles: {}, scope: "OWN" },
   { code: "BUSCA_ATIVA_ACOMPANHAMENTO", name: "Busca Ativa — Acompanhamento DAEB/CREI", description: "Consulta solicitações enviadas, devolutivas e impressão, sem gestão ou notas internas SAE.", profiles: ["BUSCA_ATIVA_ACOMPANHAMENTO"], roles: {}, scope: "ALL" },
@@ -317,6 +320,7 @@ export function initPortalAdmin({ supabase, context }) {
         ["can_view","can_create","can_edit","can_delete","can_approve","can_assign","can_export","can_view_sensitive","can_admin"].forEach((key) => { const input = form.elements[`access:${module.code}:${key}`]; if (input) input.checked = grants.some((grant) => grant[key]); });
       }
       if (kit.temporary && !form.elements.accessEndsAt.value) { const date = new Date(); date.setDate(date.getDate() + 30); form.elements.accessEndsAt.value = date.toISOString().slice(0, 10); }
+      syncTecnoTier();
       updateAccessSummary(form);
     };
     const syncPermissionsFromProfiles = () => {
@@ -328,6 +332,24 @@ export function initPortalAdmin({ supabase, context }) {
         const state = form.querySelector(`[data-module-card="${module.code}"] [data-module-state]`);
         if (state) state.textContent = grants.some((grant) => grant.can_view) ? "Sistema liberado" : "Sem acesso";
       }
+    };
+    const syncTecnoTier = (fromRole = false) => {
+      const role = form.elements["role:tecnoinventario"];
+      if (!role) return;
+      const codes = ["TECNO_ADMIN","TECNO_UNIDADE","TECNO_CONSULTA"];
+      if (fromRole) {
+        const selected = { ADMINISTRADOR:"TECNO_ADMIN", OPERADOR:"TECNO_UNIDADE", INVENTARISTA:"TECNO_CONSULTA" }[role.value];
+        form.querySelectorAll('[name="profiles"]').forEach(input=>{if(codes.includes(input.value))input.checked=input.value===selected;});
+      }
+      const selected = new Set([...form.querySelectorAll('[name="profiles"]:checked')].map(input=>input.value));
+      const tier = selected.has("ADMIN_GERAL") || selected.has("TECNO_ADMIN") ? "ADMINISTRADOR" : selected.has("TECNO_UNIDADE") ? "OPERADOR" : selected.has("TECNO_CONSULTA") ? "INVENTARISTA" : "";
+      role.value = tier;
+      const maximum = tier === "ADMINISTRADOR" ? ["can_view","can_create","can_edit","can_delete","can_approve","can_assign","can_export","can_view_sensitive","can_admin"]
+        : tier === "OPERADOR" ? ["can_view","can_create","can_export"] : tier === "INVENTARISTA" ? ["can_view","can_export"] : [];
+      ["can_view","can_create","can_edit","can_delete","can_approve","can_assign","can_export","can_view_sensitive","can_admin"].forEach(key=>{
+        const input=form.elements["access:tecnoinventario:"+key];
+        if(input){input.checked=maximum.includes(key)&&(fromRole||input.checked);input.disabled=!maximum.includes(key);}
+      });
     };
     const validateCurrentStep = () => {
       const fields = [...form.querySelectorAll(`[data-step-panel="${currentStep}"] [required]`)];
@@ -343,9 +365,12 @@ export function initPortalAdmin({ supabase, context }) {
     form.addEventListener("change", (event) => {
       if (event.target.name === "profiles") {
         syncPermissionsFromProfiles();
+        syncTecnoTier();
       }
+      if (event.target.name === "role:tecnoinventario") syncTecnoTier(true);
       updateAccessSummary(form);
     });
+    syncTecnoTier();
     updateAccessSummary(form);
     form.addEventListener("submit", save);
   }
