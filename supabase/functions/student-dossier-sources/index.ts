@@ -45,11 +45,11 @@ Deno.serve(async req => {
   // privileges. The OTP is consumed only server-side; no source token is returned.
   const url=sourceUrl;
   const key=sourceKey;
-  const exchange=await fetch(`${url}/functions/v1/portal-session-exchange`,{method:"POST",headers:{Authorization:`Bearer ${token}`,apikey:key,"Content-Type":"application/json"},body:"{}"});
+  const exchange=await fetch(`${url}/functions/v1/portal-session-exchange`,{method:"POST",headers:{Authorization:`Bearer ${token}`,apikey:key,"Content-Type":"application/json"},body:JSON.stringify({session_version:2})});
   const temporary=await exchange.json();
-  if(!exchange.ok || !temporary.token_hash) return reply({error:cleanError},403);
+  if(!exchange.ok || !temporary.session) return reply({error:cleanError},403);
   local=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
-  const {data:login,error:loginError}=await local.auth.verifyOtp({token_hash:temporary.token_hash,type:"magiclink"});
+  const {data:login,error:loginError}=await local.auth.setSession(temporary.session);
   if(loginError || login.user?.email?.toLowerCase()!==user.user.email.toLowerCase()) return reply({error:cleanError},403);
   const {data:profile}=await local.from("profiles").select("role,email,active").eq("id",login.user.id).single();
   const cpAllowed=profile?.active && (profile.role==="administrador" || ["assistenciaaoeducando@edu.uberabadigital.com.br","daeb@uberabadigital.com.br"].includes(profile.email?.toLowerCase()));

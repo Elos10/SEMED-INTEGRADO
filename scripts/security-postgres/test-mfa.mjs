@@ -1,0 +1,77 @@
+import {PGlite} from '@electric-sql/pglite';
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const actor='fe300000-0000-4000-8000-000000000001',other='fe300000-0000-4000-8000-000000000002';
+const sid='fe300000-0000-4000-8000-000000000003';
+let checks=0;
+async function setup(){
+ const pg=new PGlite();
+ await pg.exec(`create role anon;create role authenticated;create role authenticator;create role service_role bypassrls;
+ create schema private;create schema auth;create schema storage;
+ grant usage on schema private,auth,public,storage to authenticated;
+ create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+ create function auth.uid() returns uuid language sql stable as $$select (auth.jwt()->>'sub')::uuid$$;
+ create table auth.users(id uuid primary key);
+ create table auth.sessions(id uuid primary key,user_id uuid references auth.users(id),not_after timestamptz);
+ create table auth.mfa_factors(id uuid primary key,user_id uuid,status text,factor_type text);
+ insert into auth.users values('${actor}'),('${other}');
+ insert into auth.sessions values('${sid}','${actor}',now()+interval '1 hour');
+ create table public.records(id int primary key,user_id uuid);
+ insert into public.records values(1,'${actor}'),(2,'${other}');
+ alter table public.records enable row level security;
+ grant select,insert on public.records to authenticated;
+ create policy own_record on public.records for all to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
+ create table storage.objects(id int);
+ alter table storage.objects enable row level security;
+ grant select on storage.objects to authenticated;
+ create policy object_read on storage.objects for select to authenticated using(true);
+ insert into storage.objects values(1);`);
+ return pg;
+}
+async function claims(pg,aal='aal1',user=actor,session=sid){await pg.query(`select set_config('request.jwt.claims',$1,false)`,[JSON.stringify({sub:user,session_id:session,role:'authenticated',aal,user_metadata:{aal:'aal2'}})]);}
+async function allowed(pg,expected){const r=await pg.query('select private.portal_mfa_allowed() as allowed');assert.equal(r.rows[0].allowed,expected);checks++;}
+async function asAuth(pg,sql){await pg.exec('set role authenticated');try{return await pg.query(sql);}finally{await pg.exec('reset role');}}
+const central=await setup();
+await central.exec(`create table public.semed_people(user_id uuid,email text,active boolean,account_status text);
+ insert into public.semed_people values('${actor}','actor@example.invalid',true,'ACTIVE');
+ grant select on public.semed_people to authenticated;
+ create function public.get_my_access_context() returns jsonb language sql stable as $$with person as(select * from public.semed_people where user_id=(select auth.uid()) and active and account_status='ACTIVE') select jsonb_build_object('portal_admin',lower(person.email)='actor@example.invalid') from person$$;
+ create function private.semed_can_module(text,text) returns boolean language sql security definer as $$select exists(select 1 from public.semed_people person where person.user_id=auth.uid())$$;
+ create function private.is_detic_portal_admin() returns boolean language sql security definer as $$select exists(select 1 from public.semed_people where user_id=auth.uid())$$;`);
+await central.exec(await readFile('../../supabase/migrations/20261215182457_stage_portal_mfa_enforcement.sql','utf8'));
+await claims(central);await allowed(central,true);
+await central.exec('update private.portal_security_settings set mfa_required=true where singleton');
+await allowed(central,false);
+assert.equal((await asAuth(central,'select * from public.records')).rows.length,0);checks++;
+assert.equal((await asAuth(central,'select * from storage.objects')).rows.length,0);checks++;
+await assert.rejects(asAuth(central,'select private.portal_require_mfa()'));checks++;
+await claims(central,'aal2');await allowed(central,false);
+await central.exec(`insert into auth.mfa_factors values(gen_random_uuid(),'${actor}','verified','totp')`);
+await allowed(central,true);
+assert.equal((await asAuth(central,'select * from public.records')).rows.length,1);checks++;
+assert.equal((await asAuth(central,'select * from storage.objects')).rows.length,1);checks++;
+await asAuth(central,'select private.portal_require_mfa()');checks++;
+assert.equal((await central.query('select public.get_my_access_context() c')).rows[0].c.security.mfa_verified,true);checks++;
+await claims(central,'aal1');assert.equal((await central.query('select public.get_my_access_context() c')).rows[0].c,null);checks++;
+assert.equal((await central.query("select private.semed_can_module('x','view') ok")).rows[0].ok,false);checks++;
+await claims(central,'aal2',other);await allowed(central,false);
+await claims(central,'aal2');await central.exec(`update auth.sessions set not_after=now()-interval '1 minute' where id='${sid}'`);await allowed(central,false);
+await central.exec(`update auth.sessions set not_after=null where id='${sid}';delete from auth.mfa_factors where user_id='${actor}'`);await allowed(central,false);
+await central.close();
+
+const source=await setup();
+await source.exec(await readFile('../../supabase/security/source-project/20261215182503_stage_portal_mfa_session_binding.sql','utf8'));
+await claims(source);await allowed(source,true);
+await source.exec('update private.portal_security_settings set mfa_required=true where singleton');
+await allowed(source,false);
+await assert.rejects(asAuth(source,`select public.register_portal_mfa_session('${sid}','${actor}','${other}',now()+interval '5 minutes')`));checks++;
+await source.exec('set role service_role');
+await source.exec(`select public.register_portal_mfa_session('${sid}','${actor}','${other}',now()+interval '1 hour')`);
+await source.exec('reset role');await allowed(source,true);
+assert.equal((await asAuth(source,'select * from public.records')).rows.length,1);checks++;
+assert.equal((await source.query("select valid_until<=now()+interval '5 minutes' ok from private.portal_mfa_sessions")).rows[0].ok,true);checks++;
+await claims(source,'aal2',other);await allowed(source,false);
+await claims(source);await source.exec(`update private.portal_mfa_sessions set valid_until=now()-interval '1 second' where session_id='${sid}'`);await allowed(source,false);
+await source.exec(`update private.portal_mfa_sessions set valid_until=now()+interval '1 minute' where session_id='${sid}';delete from auth.sessions where id='${sid}'`);await allowed(source,false);
+await source.close();
+console.log(`PASS: ${checks} PostgreSQL MFA checks, central/source session proof, RLS/Storage and RPC guard; no production connection.`);

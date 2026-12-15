@@ -126,6 +126,7 @@ window.SEMED_MODULE_ACCESS = (async () => {
   try {
     data = await getAccessContext(session);
   } catch (error) {
+    if (error?.code === 'MFA_REQUIRED') { location.replace(portalUrl); return null; }
     document.documentElement.classList.remove("semed-auth-check");
     if (document.body) document.body.style.visibility = "visible";
     semedUi.error(`Não foi possível validar o acesso agora: ${error?.message || "falha de conexão"}. Atualize a página para tentar novamente.`);

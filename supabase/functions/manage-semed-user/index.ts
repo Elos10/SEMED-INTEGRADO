@@ -60,6 +60,10 @@ Deno.serve(async (req) => {
     if (userError || !user || String(user.email || "").toLowerCase() !== DETIC_EMAIL) {
       return respond({ error: "Apenas o administrador DETIC pode gerenciar usuários." }, 403);
     }
+    const { data: context, error: contextError } = await userClient.rpc('get_my_access_context');
+    if (contextError || context?.user?.id !== user.id || context?.portal_admin !== true || context.user.must_change_password || (context.security?.mfa_required && context.security?.mfa_verified !== true)) {
+      return respond({ error: 'Conclua a verificação de segurança no Portal antes de gerenciar usuários.' }, 403);
+    }
 
     const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const { data: actor } = await admin.from("semed_people").select("active,account_status,access_starts_at,access_ends_at").eq("user_id", user.id).maybeSingle();

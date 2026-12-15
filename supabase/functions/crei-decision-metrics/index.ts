@@ -15,10 +15,10 @@ Deno.serve(async req=>{
   const {data:context,error:contextError}=await portal.rpc('get_my_access_context');
   if(contextError||!context?.user?.active||!(context.portal_admin||context.modules?.some((m:any)=>m.code==='inteligencia'&&m.permissions?.view)))return reply({error:'Consulta gerencial não autorizada.'},403);
   const {year,scope='crei'}=await req.json();if(!Number.isInteger(year)||year<2000||year>2100||!['crei','communication'].includes(scope))return reply({error:'Filtro inválido.'},400);
-  const exchange=await fetch(`${source}/functions/v1/portal-session-exchange`,{method:'POST',headers:{Authorization:`Bearer ${token}`,apikey:sourceKey,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(20000)});
-  const temporary=await exchange.json();if(!exchange.ok||!temporary.token_hash)return reply({error:'Seu acesso ao CREI/SAE não pôde ser validado.'},403);
+  const exchange=await fetch(`${source}/functions/v1/portal-session-exchange`,{method:'POST',headers:{Authorization:`Bearer ${token}`,apikey:sourceKey,'Content-Type':'application/json'},body:JSON.stringify({session_version:2}),signal:AbortSignal.timeout(20000)});
+  const temporary=await exchange.json();if(!exchange.ok||!temporary.session)return reply({error:'Seu acesso ao CREI/SAE não pôde ser validado.'},403);
   local=createClient(source,sourceKey,{auth:{persistSession:false,autoRefreshToken:false}});
-  const {data:login,error:loginError}=await local.auth.verifyOtp({token_hash:temporary.token_hash,type:'magiclink'});
+  const {data:login,error:loginError}=await local.auth.setSession(temporary.session);
   if(loginError||login.user?.email?.toLowerCase()!==user.user.email?.toLowerCase())return reply({error:'Falha na validação da origem.'},403);
   const {data:profile,error:profileError}=await local.from('profiles').select('role,active,protected_access,protected_manager,incident_access,incident_reports,sae_access,sae_reports,active_search_monitor').eq('id',login.user.id).single();
   if(profileError||!profile?.active)return reply({error:'Perfil de origem indisponível.'},403);

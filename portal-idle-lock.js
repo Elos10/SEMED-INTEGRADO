@@ -84,7 +84,7 @@ export function installIdleLock({ client, url, key, fetcher = globalThis.fetch.b
       if (Date.now() < retryAfter) { errorBox.textContent = 'Aguarde alguns segundos antes de tentar novamente.'; return; }
       const expectedId = user.id;
       busy = true; form.querySelector('button').disabled = true; errorBox.textContent = 'Validando…';
-      let credential, adopted = false;
+      let credential;
       try {
         await captchaReady;
         if (captchaError) throw new Error('A verificação de segurança não carregou. Atualize a página e tente novamente.');
@@ -101,10 +101,10 @@ export function installIdleLock({ client, url, key, fetcher = globalThis.fetch.b
         if (current.error || current.data.session?.user?.id !== expectedId || user?.id !== expectedId) throw new Error('Sua sessão mudou ou expirou. Entre novamente no Portal.');
         const verified = await client.auth.getUser(credential.access_token);
         if (verified.error || verified.data.user?.id !== expectedId || user?.id !== expectedId) throw new Error('Não foi possível confirmar sua identidade. Tente novamente.');
-        // Renew rather than revoke the verified session: supports single-session policies.
-        const renewed = await client.auth.setSession({ access_token: credential.access_token, refresh_token: credential.refresh_token });
+        // Password verification is isolated. Refresh the ORIGINAL session so its
+        // MFA assurance is preserved instead of adopting a new password-only AAL1.
+        const renewed = await client.auth.refreshSession();
         if (renewed.error || renewed.data.session?.user?.id !== expectedId || user?.id !== expectedId) throw new Error('Não foi possível renovar sua sessão. Entre novamente no Portal.');
-        adopted = true;
         state = { userId: expectedId, lastActivity: Date.now(), locked: false }; write();
         attempts = 0; restore();
         document.dispatchEvent(new CustomEvent('semed:privacy-unlock'));
@@ -113,7 +113,7 @@ export function installIdleLock({ client, url, key, fetcher = globalThis.fetch.b
         errorBox.textContent = error.message || 'Não foi possível validar. Tente novamente.';
       } finally {
         input.value = ''; captcha?.reset(); busy = false; form.querySelector('button').disabled = false;
-        if (!adopted && credential?.access_token) {
+        if (credential?.access_token) {
           void fetcher(`${verificationUrl}/auth/v1/logout?scope=local`, { method: 'POST', headers: { apikey: key, Authorization: `Bearer ${credential.access_token}` } }).catch(() => {});
         }
         credential = null;

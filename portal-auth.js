@@ -1,6 +1,6 @@
 import { getPortalClient, getAccessContext, invalidateAccessContext, moduleAccess, moduleCodeFromHref, signOutPortal } from "/portal-runtime.js";
 import { safePortalReturn } from "/portal-access-policy.js";
-import { initializePortalEntry } from "/portal-entry-state.js";
+import { initializePortalEntry, createPortalMfaFlow, passwordSecurityMessage } from "/portal-entry-state.js";
 
 const supabase = getPortalClient();
 const moduleByHref = {
@@ -80,6 +80,92 @@ overlay.querySelectorAll("[data-toggle-password]").forEach((button) => {
 const loginForm = overlay.querySelector('[data-auth-view="login"]');
 const recoveryForm = overlay.querySelector('[data-auth-view="recovery"]');
 const updateForm = overlay.querySelector('[data-auth-view="update"]');
+const mfaFlow = createPortalMfaFlow(supabase);
+const mfaForm = document.createElement('form');
+mfaForm.className = 'portal-login';
+mfaForm.dataset.authView = 'mfa';
+mfaForm.hidden = true;
+mfaForm.innerHTML = `<span class="auth-eyebrow">Segurança da conta</span><h2>Verificação em duas etapas</h2><p data-mfa-help></p><label data-mfa-factor hidden>Autenticador<select name="factor" style="max-width:100%;padding:12px"></select></label><button type="button" data-mfa-enroll>Configurar aplicativo autenticador</button><div data-mfa-setup hidden><img data-mfa-qr alt="QR code de configuração do seu autenticador" width="200" height="200" style="display:block;max-width:100%;margin:auto"><label>Chave para configuração manual<input name="secret" readonly autocomplete="off"></label><small>Não compartilhe nem envie o QR code ou a chave. Cadastre no seu aplicativo autenticador.</small></div><label>Código do aplicativo<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><div class="auth-error" role="alert"></div><button type="submit">Verificar e continuar</button><p>Perdeu o autenticador? Solicite recuperação à equipe responsável, que deverá conferir sua identidade. Recuperar a senha não remove o segundo fator.</p><button type="button" class="auth-link" data-mfa-exit>Sair da conta</button>`;
+overlay.querySelector('.portal-auth-access').append(mfaForm);
+let mfaIdentity;
+let afterMfa = session => recoverPortalAccess(session);
+function clearMfaSetup() {
+  mfaFlow.clear();
+  mfaForm.elements.code.value = '';
+  mfaForm.elements.secret.value = '';
+  mfaForm.querySelector('[data-mfa-qr]').removeAttribute('src');
+  mfaForm.querySelector('[data-mfa-setup]').hidden = true;
+}
+async function requestMfa(session, continuation = session => recoverPortalAccess(session)) {
+  const current = await mfaFlow.state(session.user.id);
+  if (current.verified) { clearMfaSetup(); return false; }
+  mfaIdentity = session.user.id;
+  afterMfa = continuation;
+  clearMfaSetup();
+  const select = mfaForm.elements.factor;
+  select.replaceChildren();
+  current.factors.forEach(factor => {
+    const option = document.createElement('option');
+    option.value = factor.id;
+    option.textContent = factor.friendly_name || 'Aplicativo autenticador';
+    select.append(option);
+  });
+  mfaForm.querySelector('[data-mfa-factor]').hidden = current.factors.length < 2;
+  mfaForm.querySelector('[data-mfa-enroll]').hidden = current.factors.length > 0 || current.pending.length > 0;
+  restartMfa.hidden = !current.pending.length || current.factors.length > 0;
+  mfaForm.querySelector('[data-mfa-help]').textContent = current.factors.length
+    ? 'Digite o código de 6 números gerado no seu aplicativo autenticador.'
+    : 'Antes de acessar os sistemas, configure a verificação em duas etapas com um aplicativo autenticador.';
+  mfaForm.querySelector('.auth-error').textContent = '';
+  showAuthView('mfa');
+  return true;
+}
+mfaForm.querySelector('[data-mfa-enroll]').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  try {
+    const factor = await mfaFlow.enroll(mfaIdentity);
+    const qr = factor.totp.qr_code;
+    if (!qr.startsWith('data:image/svg+xml;') && !qr.trimStart().startsWith('<svg')) throw new Error('Invalid QR');
+    mfaForm.querySelector('[data-mfa-qr]').src = qr.startsWith('data:') ? qr : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr)}`;
+    mfaForm.elements.secret.value = factor.totp.secret;
+    const option = document.createElement('option'); option.value = factor.id; option.textContent = 'Novo autenticador';
+    mfaForm.elements.factor.replaceChildren(option);
+    mfaForm.querySelector('[data-mfa-setup]').hidden = false;
+    button.hidden = true;
+    mfaForm.elements.code.focus();
+  } catch { mfaForm.querySelector('.auth-error').textContent = 'Não foi possível configurar o autenticador. Tente novamente ou contate o suporte.'; }
+  finally { button.disabled = false; }
+});
+mfaForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = mfaForm.querySelector('[type="submit"]');
+  if (button.disabled) return;
+  button.disabled = true;
+  mfaForm.querySelector('.auth-error').textContent = '';
+  try {
+    const session = await mfaFlow.verify(mfaIdentity, mfaForm.elements.factor.value, mfaForm.elements.code.value.trim());
+    clearMfaSetup(); invalidateAccessContext();
+    await afterMfa(session);
+  } catch { mfaForm.querySelector('.auth-error').textContent = 'Código inválido, expirado ou serviço indisponível. Confira o aplicativo e tente novamente.'; }
+  finally { mfaForm.elements.code.value = ''; button.disabled = false; }
+});
+mfaForm.querySelector('[data-mfa-exit]').addEventListener('click', async () => { clearMfaSetup(); await signOutPortal(); location.replace('/'); });
+const restartMfa = document.createElement('button');
+restartMfa.type = 'button'; restartMfa.className = 'auth-link'; restartMfa.hidden = true;
+restartMfa.textContent = 'Reiniciar configuração não concluída';
+mfaForm.querySelector('[data-mfa-enroll]').after(restartMfa);
+restartMfa.addEventListener('click', async () => {
+  if (!window.confirm('Reiniciar apenas a configuração não confirmada deste portal? Nenhum autenticador já confirmado será removido.')) return;
+  restartMfa.disabled = true;
+  try {
+    await mfaFlow.discardPending(mfaIdentity);
+    const { data, error } = await supabase.auth.getSession();
+    if (error || !data.session) throw new Error('Session expired');
+    await requestMfa(data.session, afterMfa);
+  } catch { mfaForm.querySelector('.auth-error').textContent = 'Não foi possível reiniciar. Atualize a página ou contate o suporte.'; }
+  finally { restartMfa.disabled = false; }
+});
 const emptyCaptcha = { enabled: false, token: () => undefined, reset() {} };
 let loginCaptcha = emptyCaptcha;
 let recoveryCaptcha = emptyCaptcha;
@@ -261,6 +347,7 @@ function initPortalInteractions() {
 }
 
 async function revealPortal(session, forceRefresh = false) {
+  if (await requestMfa(session)) return;
   const context = await accessContext(session, forceRefresh);
   if (context.user?.must_change_password) {
     updateForm.querySelector("h2").textContent = "Troca obrigatória de senha";
@@ -420,7 +507,7 @@ updateForm.addEventListener("submit", async (event) => {
   if (error) {
     errorBox.textContent = /session missing|invalid.*session|expired/i.test(error.message || "")
       ? "O link de recuperação é inválido ou expirou. Volte ao login e solicite um novo link."
-      : "Não foi possível atualizar a senha. Verifique os requisitos e tente novamente.";
+      : passwordSecurityMessage(error);
     return;
   }
   const { error: confirmationError } = await supabase.rpc("confirm_my_password_change");
@@ -436,7 +523,8 @@ supabase.auth.onAuthStateChange((event, authSession) => {
   const userId = authSession?.user?.id || null;
   if (event === "SIGNED_OUT" || (observedUserId !== undefined && observedUserId !== userId)) invalidateAccessContext();
   observedUserId = userId;
-  if (event === "PASSWORD_RECOVERY" && authSession) showAuthView("update");
+  // Do not call Auth again within its state-change lock. Initialization below
+  // routes recovery through MFA before presenting the password-change form.
 });
 
 const parameters = new URLSearchParams(location.search);
@@ -445,7 +533,11 @@ const recoveryRequested = parameters.get("recovery") === "1" || parameters.has("
 await initializePortalEntry({
   recoveryRequested, establishRecoverySession,
   readSession: () => supabase.auth.getSession(), reveal: recoverPortalAccess,
-  showUpdate: () => showAuthView("update"),
+  showUpdate: async () => {
+    const session = await establishRecoverySession();
+    if (!session) throw new Error('A sessão de recuperação expirou. Solicite um novo link.');
+    if (!(await requestMfa(session, async () => showAuthView('update')))) showAuthView('update');
+  },
   showRecovery: () => {
     recoveryForm.querySelector(".auth-error").textContent = "O link de recuperação é inválido ou expirou. Informe seu e-mail para receber um novo link.";
     showAuthView("recovery");

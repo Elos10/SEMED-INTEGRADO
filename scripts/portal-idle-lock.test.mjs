@@ -22,7 +22,7 @@ function harness(saved, {authOk=true,credentialUser='a'}={}) {
  const body=element('body'), content=element(); body.append(content);
  const document={body,activeElement:content,createElement:element,dispatchEvent(e){events[e.type]?.(e);},addEventListener(k,f){events[k]=f;}};
  const window={addEventListener(k,f){events[k]=f;}};
- const client={auth:{onAuthStateChange(f){callback=f;},getSession:async()=>({data:{session:{user:{id:'a',email:'a@example.test'}}}}),getUser:async()=>({data:{user:{id:'a'}}}),setSession:async()=>({data:{session:{user:{id:'a'}}}})}};
+ const client={auth:{onAuthStateChange(f){callback=f;},getSession:async()=>({data:{session:{user:{id:'a',email:'a@example.test'}}}}),getUser:async()=>({data:{user:{id:'a'}}}),refreshSession:async()=>({data:{session:{user:{id:'a'}}}})}};
  const context=vm.createContext({document,window,location:{origin:'https://portal.test',replace(){}},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},
   Date:class extends Date{static now(){return now;}},setInterval:f=>{interval=f;},queueMicrotask,MutationObserver:class{observe(){}},CustomEvent:class{constructor(type){this.type=type;}},
   fetch:async()=>{sent++;return {ok:authOk,json:async()=>({user:{id:credentialUser},access_token:'synthetic'})};},URL,console});
@@ -72,6 +72,11 @@ test('incorrect password does not release content or retain password',async()=>{
 });
 test('credentials for a different identity do not release the lock',async()=>{
  const h=harness(null,{credentialUser:'b'});await h.flush();h.advance(120000);
+ const form=h.body.children.at(-1).querySelector('form');await form.listeners.submit({preventDefault(){}});assert.equal(h.api.locked,true);
+});
+test('failed refresh of original session keeps the document locked',async()=>{
+ const h=harness();await h.flush();h.advance(120000);
+ h.client.auth.refreshSession=async()=>({error:new Error('expired')});
  const form=h.body.children.at(-1).querySelector('form');await form.listeners.submit({preventDefault(){}});assert.equal(h.api.locked,true);
 });
 test('signing out removes the previous lock so a new login does not ask for the password twice',async()=>{

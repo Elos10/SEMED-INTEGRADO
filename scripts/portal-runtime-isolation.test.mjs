@@ -18,11 +18,12 @@ async function harness(t,rpc){
  let source=await readFile(new URL('../portal-runtime.js',import.meta.url),'utf8');
  source=source.replace(/^import .*createClient.*;$/m,`const createClient=()=>globalThis.${mockKey};`)
  .replace(/^import .*installIdleLock.*;$/m,'const installIdleLock=()=>{};')
+ .replace(/^import .*createPortalMfaFlow.*;$/m,`const createPortalMfaFlow=()=>({state:async()=>({verified:globalThis.${mockKey}.mfaVerified!==false})});`)
  .replace(/^import .*SUPABASE_URL.*;$/m,'const SUPABASE_URL="https://example.invalid";const SUPABASE_PUBLISHABLE_KEY="synthetic";')
  .replace(/^import .*installSuggestionLists.*;$/m,'const installSuggestionLists=()=>{};')
  .replace('"/portal-access-policy.js"',JSON.stringify(new URL('../portal-access-policy.js',import.meta.url).href));
  const runtime=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
- return {runtime,values,handlers};
+ return {runtime,values,handlers,mock};
 }
 const session=id=>({user:{id}});
 const context=id=>({user:{id,active:true},modules:[]});
@@ -31,6 +32,7 @@ test('actual runtime deduplicates concurrent requests only for the same user',as
  const {runtime}=await harness(t,async()=>{calls++;return pending;});
  const first=runtime.getAccessContext(session('a'));
  const second=runtime.getAccessContext(session('a'));
+ await new Promise(resolve=>setImmediate(resolve));
  assert.equal(calls,1);resolve({data:context('a')});
  assert.deepEqual(await first,await second);
 });
@@ -61,4 +63,11 @@ test('identity switch invalidates pending context without signing out',async t=>
  handlers[0]('SIGNED_IN',session('a'));handlers[0]('SIGNED_IN',session('b'));
  resolve({data:context('a')});
  await assert.rejects(request,/sessão mudou/);assert.equal(values.size,0);
+});
+test('MFA downgrade refuses even an unexpired cached context',async t=>{
+ const {runtime,values,mock}=await harness(t,async()=>({data:context('a')}));
+ await runtime.getAccessContext(session('a'));assert.equal(values.size,1);
+ mock.mfaVerified=false;
+ await assert.rejects(runtime.getAccessContext(session('a')),error=>error.code==='MFA_REQUIRED');
+ assert.equal(values.size,0);
 });
