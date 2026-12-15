@@ -39,6 +39,8 @@ await central.exec(`create table public.semed_people(user_id uuid,email text,act
  create function private.semed_can_module(text,text) returns boolean language sql security definer as $$select exists(select 1 from public.semed_people person where person.user_id=auth.uid())$$;
  create function private.is_detic_portal_admin() returns boolean language sql security definer as $$select exists(select 1 from public.semed_people where user_id=auth.uid())$$;`);
 await central.exec(await readFile('../../supabase/migrations/20261215182457_stage_portal_mfa_enforcement.sql','utf8'));
+await central.exec(await readFile('../../supabase/migrations/20261215191500_preserve_service_client_mfa_gate_resolution.sql','utf8'));
+await central.exec(`select set_config('request.jwt.claims','{"role":"service_role"}',false);set role service_role;select private.portal_require_mfa();reset role;`);checks++;
 await claims(central);await allowed(central,true);
 await central.exec('update private.portal_security_settings set mfa_required=true where singleton');
 await allowed(central,false);

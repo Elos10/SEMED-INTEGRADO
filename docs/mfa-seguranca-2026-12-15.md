@@ -1,5 +1,7 @@
 # MFA do SEMED Integra — 15/12/2026
 
+Estado final: MFA ativado nos dois projetos, depois da conferência dos artefatos públicos. Publicação da interface principal confirmada no Vercel, revisão cbd42b4, implantação 4E1QHYaamTHxkkREemiBH8zgHuXx. Comunicação: revisão 5a7fc37, protocolo v2 conferido no JavaScript público. API Avaliações: revisão 0599867 com publicação confirmada.
+
 ## Controle entregue
 
 TOTP (aplicativo autenticador) no acesso ao portal, com configuração individual explícita, escolha entre fatores verificados e confirmação de código. QR/chave não são enviados a geradores externos, gravados em arquivos nem mantidos no armazenamento do navegador. Senha e código nunca devem ser informados ao suporte.
@@ -19,8 +21,9 @@ Desbloqueio por inatividade e confirmação de senha para abertura da Comunicaç
 - 144 testes Node do portal, incluindo reinício explícito de configuração abandonada sem remover autenticador confirmado.
 - 100 testes Vitest de Avaliações e build de produção.
 - 98 testes Node da Comunicação/CREI, incluindo a ponte em execução simulada; build Next de produção.
-- 60 verificações PostgreSQL local: 35 da etapa anterior e 25 de MFA, sessão, prova de origem, RLS, Storage e RPC.
+- 61 verificações PostgreSQL local: 35 da etapa anterior e 26 de MFA, sessão, prova de origem, RLS, Storage, RPC e resolução do gate pelo cliente técnico.
 - 11 verificações no Supabase Auth real, com conta fictícia sem perfis/módulos: entrada AAL1, configuração TOTP, código incorreto/expirado recusado, elevação AAL2, nova entrada só com senha novamente AAL1 e remoção do fator de ensaio.
+- Depois da ativação, 16 verificações reais aprovadas: AAL1 recusado no contexto, tabela corporativa e API Avaliações; AAL2 aceito para o próprio cadastro fictício, sem consulta a dados escolares.
 - Dois testes transacionais nos bancos reais, com ativação apenas dentro da transação e ROLLBACK: bloqueios AAL1, contexto AAL2, metadados editáveis ignorados, remoção do fator, prova de origem exclusiva do servidor e expiração.
 - Conferência de carregamento anônimo no navegador local. Não equivale a teste manual autenticado de cada conta/tela. Nenhuma conta real recebeu autenticador cadastrado pelo agente.
 
@@ -32,6 +35,10 @@ As migrações stage criam os controles com mfa_required=false. Depois de testes
 
 Migração central: 20261215182457_stage_portal_mfa_enforcement.
 Migração de origem: 20261215182503_stage_portal_mfa_session_binding. A cópia em supabase/security/source-project é arquivo de referência, NÃO migração do projeto central.
+
+Ativação central: 20261215191028_activate_portal_mfa_requirement. Ativação da origem: 20261215191033_activate_portal_mfa_requirement. A publicação automática do portal não iniciou a partir do push; foi feita pelo painel Vercel com a referência exata do commit testado, sem mudar configurações ou plano.
+
+Conferência final: exigência ativa nos dois projetos; 53 gates restritivos no central e 39 na origem. A migração central 20261215191500 preserva a resolução do pre-request pelo cliente técnico service_role, sem novos privilégios de tabela/EXECUTE. Sua execução foi verificada sob esse papel. A conta Auth fictícia e seus fatores foram removidos; a conta fictícia da origem existiu apenas em transação revertida. Logs de auditoria de infraestrutura são preservados conforme o serviço.
 
 ## Recuperação de autenticador
 

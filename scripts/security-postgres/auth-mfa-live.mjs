@@ -10,6 +10,7 @@ if(!password)throw new Error('Disposable test password is required');
 const make=()=>createClient('https://mqzaaelyiskwshqjwaxy.supabase.co','sb_publishable_qz1ZoagSgKJSwBbRarSOMQ_hapL8htu',{auth:{persistSession:false,autoRefreshToken:false}});
 const credentials={email:'mfa-security-fixture@example.invalid',password};
 const client=make(),second=make();
+const enforced=process.argv.includes('--enforced');
 let clockOffset=0;
 function totp(secret,time=Date.now()+clockOffset){
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='';
@@ -27,6 +28,11 @@ try{
  if(login.error)throw new Error(`sign-in ${login.error.name}:${login.error.status}:${login.error.code||'no-code'}`);
  assert.equal(login.data.user.id,'fe400000-0000-4000-8000-000000000001');checks++;
  assert.equal((await client.auth.mfa.getAuthenticatorAssuranceLevel()).data.currentLevel,'aal1');checks++;
+ if(enforced){
+  const denied=await client.rpc('get_my_access_context');assert.equal(denied.error?.code,'42501');checks++;
+  const rows=await client.from('semed_people').select('user_id').eq('user_id','fe400000-0000-4000-8000-000000000001');assert.equal(rows.error?.code,'42501');checks++;
+  const api=await fetch('https://semed-integrado.vercel.app/api/me',{headers:{Authorization:`Bearer ${login.data.session.access_token}`}});assert.equal(api.status,403);checks++;
+ }
  const enrollment=await client.auth.mfa.enroll({factorType:'totp',issuer:'SEMED Security Test',friendlyName:`Disposable test ${Date.now()}`});
  assert.ifError(enrollment.error);checks++;
  const valid=totp(enrollment.data.totp.secret),invalid=String((Number(valid)+1)%1000000).padStart(6,'0');
@@ -35,6 +41,10 @@ try{
  const verified=await client.auth.mfa.challengeAndVerify({factorId:enrollment.data.id,code:totp(enrollment.data.totp.secret)});
  assert.ifError(verified.error);checks++;
  assert.equal((await client.auth.mfa.getAuthenticatorAssuranceLevel()).data.currentLevel,'aal2');checks++;
+ if(enforced){
+  const allowed=await client.rpc('get_my_access_context');assert.ifError(allowed.error);assert.equal(allowed.data?.security?.mfa_verified,true);checks++;
+  const rows=await client.from('semed_people').select('user_id').eq('user_id','fe400000-0000-4000-8000-000000000001');assert.ifError(rows.error);assert.equal(rows.data.length,1);checks++;
+ }
  const again=await second.auth.signInWithPassword(credentials);assert.ifError(again.error);checks++;
  const assurance=await second.auth.mfa.getAuthenticatorAssuranceLevel();
  assert.equal(assurance.data.currentLevel,'aal1');assert.equal(assurance.data.nextLevel,'aal2');checks++;
